@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VELUNOTI — Digital Forensics & Cold Case Evidence Portal</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --card: #111722;
+    --gold: #e5b352;
+    --crimson: #dc3c3c;
+    --ink: #f1f4f9;
+    --muted: #93a0b6;
+    --border: rgba(255,255,255,0.12);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #1a2335 0%, #06080d 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .shell { max-width: 500px; width: 100%; }
+  .badge {
+    display: inline-block; font-family: "SF Mono", Menlo, monospace;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.4px;
+    color: #fff; background: var(--crimson); padding: 5px 12px;
+    border-radius: 999px; margin-bottom: 14px;
+  }
+  h1 { font-family: Georgia, serif; font-size: 32px; line-height: 1.15; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 14px; line-height: 1.55; margin-bottom: 24px; }
+  .case-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 20px 18px; margin-bottom: 14px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .file-tag { font-family: "SF Mono", Menlo, monospace; font-size: 11.5px; color: var(--gold); font-weight: 800; margin-bottom: 6px; }
+  .case-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .case-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    padding: 12px 10px; border-radius: 12px; font-size: 13px; font-weight: 800;
+    transition: transform 0.12s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold { background: var(--gold); color: #090c12; }
+  .btn-outline { background: rgba(255,255,255,0.07); color: var(--ink); border: 1px solid var(--border); }
+  .footer { text-align: center; margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+  .footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <span class="badge">CLASSIFIED EVIDENCE SERVER</span>
+    <h1>Velunoti Mystery &amp; Forensics Portal</h1>
+    <p class="sub">Select your active case dossier below to access mirrored phones, WhatsApp router logs, precinct audio vaults, and District Attorney arrest warrants.</p>
+
+    <div class="case-card">
+      <div class="file-tag">CASE FILE #26-0408 · HARBORVIEW HOMICIDE</div>
+      <div class="case-title">Room 408 / Oda 408</div>
+      <div class="case-desc">Dr. Julian Mercer — Locked iPhone Passcode Terminal, Live WhatsApp Logs, 911 &amp; Corridor Audio Vault (Code: 0408).</div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="./room-408.html">🇺🇸 Open English Portal</a>
+        <a class="btn btn-outline" href="./oda-408.html">🇹🇷 Türkçe Portalı Aç</a>
+      </div>
+    </div>
+
+    <div class="footer">
+      Don't have the printable 10-page dossier yet? <a href="https://velunotistore.etsy.com" target="_blank" rel="noopener">Get Case Files on Etsy →</a>
+    </div>
+  </div>
+</body>
+</html>

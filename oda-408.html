@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>CASE #26-0408 — Digital Evidence & Forensics Portal</title>
+<style>
+  :root {
+    --bg: #0a0d12;
+    --panel: #121720;
+    --panel2: #19202c;
+    --ink: #eef1f6;
+    --muted: #8f9bb0;
+    --gold: #e5b352;
+    --crimson: #e04848;
+    --green: #25d366;
+    --wa-bg: #0b141a;
+    --wa-in: #202c33;
+    --wa-out: #005c4b;
+    --border: rgba(255,255,255,0.11);
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: "SF Mono", "Menlo", "Consolas", monospace;
+    --serif: "Georgia", serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #182030 0%, #07090d 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding-bottom: 84px;
+  }
+
+  /* Top Precinct Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10, 13, 18, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 11px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .case-id {
+    font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+    color: var(--gold); letter-spacing: 1px;
+  }
+  .case-sub { font-size: 11px; color: var(--muted); }
+
+  .lang-pill {
+    display: flex; background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border); border-radius: 999px; overflow: hidden;
+  }
+  .lang-pill button {
+    background: none; border: none; color: var(--muted);
+    padding: 5px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .lang-pill button.active { background: var(--gold); color: #0a0d12; }
+
+  .wrap { max-width: 520px; margin: 0 auto; padding: 16px 14px; }
+
+  /* Bottom Navigation Tabs */
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    background: rgba(12, 16, 23, 0.96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: center;
+  }
+  .nav-inner {
+    width: 100%; max-width: 520px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .nav-btn {
+    background: none; border: none; color: var(--muted);
+    padding: 10px 4px 12px; font-size: 10.5px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    cursor: pointer; transition: color 0.2s;
+  }
+  .nav-btn .ic { font-size: 19px; }
+  .nav-btn.active { color: var(--gold); }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.45);
+  }
+
+  /* ======================================================
+     IPHONE LOCK SCREEN & UNLOCKED APPS
+     ====================================================== */
+  .iphone-shell {
+    background: linear-gradient(165deg, #1b2436 0%, #0b0f18 100%);
+    border: 3px solid #2d3648;
+    border-radius: 34px;
+    padding: 20px 16px 24px;
+    box-shadow: 0 24px 65px rgba(0,0,0,0.65);
+    position: relative;
+    overflow: hidden;
+  }
+  .notch {
+    width: 110px; height: 22px; background: #05070a;
+    border-radius: 999px; margin: 0 auto 18px;
+  }
+  .lock-time {
+    text-align: center; font-size: 46px; font-weight: 200; letter-spacing: -1px;
+  }
+  .lock-date {
+    text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 20px;
+  }
+  .pin-dots {
+    display: flex; justify-content: center; gap: 14px; margin: 14px 0 8px;
+  }
+  .pin-dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1.8px solid rgba(255,255,255,0.65);
+    transition: background 0.15s;
+  }
+  .pin-dot.filled { background: #fff; }
+  .pin-dots.shake { animation: shake 0.36s linear; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-9px)} 75%{transform:translateX(9px)}
+  }
+
+  .pin-msg {
+    text-align: center; font-size: 12px; color: var(--gold);
+    min-height: 18px; margin-bottom: 14px;
+  }
+
+  .keypad {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; max-width: 260px; margin: 0 auto;
+  }
+  .k-btn {
+    aspect-ratio: 1 / 1; border-radius: 50%;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.14);
+    color: #fff; font-size: 24px; font-weight: 500;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background 0.12s;
+  }
+  .k-btn:active { background: rgba(255,255,255,0.30); }
+
+  /* Phone App Switcher Pills */
+  .app-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-bottom: 14px;
+  }
+  .app-tab {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--ink); border-radius: 12px; padding: 9px 6px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .app-tab.active { background: var(--green); color: #061c10; border-color: var(--green); }
+  .app-tab.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .app-tab.active-gold { background: var(--gold); color: #0c1017; border-color: var(--gold); }
+
+  /* WhatsApp Clone */
+  .wa-box {
+    background: var(--wa-bg);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 18px; overflow: hidden;
+  }
+  .wa-header {
+    background: #202c33; padding: 11px 14px;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .wa-back {
+    background: rgba(255,255,255,0.1); border: none; color: #fff;
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .wa-chat-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .wa-chat-row:hover { background: rgba(255,255,255,0.05); }
+  .wa-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 15px; flex-shrink: 0;
+  }
+  .wa-preview { flex: 1; min-width: 0; }
+  .wa-name { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; }
+  .wa-time { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .wa-snip { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+  .wa-msgs {
+    padding: 14px 12px; display: flex; flex-direction: column; gap: 10px;
+    max-height: 410px; overflow-y: auto;
+  }
+  .bubble {
+    max-width: 85%; padding: 9px 12px; border-radius: 14px;
+    font-size: 13.5px; line-height: 1.45; position: relative;
+  }
+  .bubble.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 4px; }
+  .bubble.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 4px; }
+  .bubble .sender { font-size: 11px; font-weight: 800; color: #53bdeb; margin-bottom: 3px; }
+  .bubble .meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-top: 5px; font-size: 10.5px; color: rgba(255,255,255,0.65);
+  }
+  .info-chip {
+    background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.22);
+    color: #ffe08a; padding: 2px 7px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; cursor: pointer;
+  }
+  .net-drawer {
+    margin-top: 6px; padding: 7px 9px; border-radius: 8px;
+    background: rgba(0,0,0,0.42); font-family: var(--mono);
+    font-size: 10.5px; color: #a5f3fc; line-height: 1.45;
+    border-left: 3px solid var(--gold);
+  }
+  .net-drawer.sus { border-left-color: var(--crimson); color: #fecaca; background: rgba(127,29,29,0.45); }
+
+  /* Audio Player Box */
+  .audio-box {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 12px;
+  }
+  .audio-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .play-btn {
+    background: var(--gold); color: #0a0d12; border: none;
+    padding: 8px 15px; border-radius: 999px; font-size: 12px; font-weight: 900; cursor: pointer;
+  }
+  .bars {
+    display: flex; align-items: center; gap: 3px; height: 24px; margin: 8px 0;
+  }
+  .bar {
+    flex: 1; background: rgba(229,179,82,0.32); height: 6px; border-radius: 3px;
+    transition: height 0.15s ease;
+  }
+  .bars.playing .bar {
+    background: var(--gold);
+    animation: eq 0.55s ease-in-out infinite alternate;
+  }
+  @keyframes eq { from { height: 5px; } to { height: 22px; } }
+  .transcript {
+    font-size: 13px; line-height: 1.55; color: #dbe2ee;
+    background: rgba(0,0,0,0.26); padding: 11px 12px; border-radius: 10px;
+    border-left: 3px solid var(--gold); margin-top: 8px;
+  }
+
+  /* Telemetry Timeline */
+  .log-row {
+    display: flex; gap: 10px; padding: 9px 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-family: var(--mono); font-size: 11.5px; line-height: 1.4;
+  }
+  .log-row.crit { background: rgba(224,72,72,0.16); color: #fecaca; border-radius: 8px; }
+  .log-t { color: var(--gold); font-weight: 800; flex-shrink: 0; }
+
+  /* Warrant Form */
+  select, input[type="text"] {
+    width: 100%; background: var(--panel2); color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    padding: 12px 13px; border-radius: 12px; font-size: 13.5px;
+    margin: 6px 0 14px; font-family: var(--sans);
+  }
+  .btn-gold {
+    width: 100%;
+    background: linear-gradient(135deg, #f3c868 0%, #c88d22 100%);
+    color: #0b0e14; border: none; padding: 14px 18px;
+    border-radius: 14px; font-size: 15px; font-weight: 900; cursor: pointer;
+  }
+
+  .hint-item {
+    background: var(--panel2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 13px 14px; margin-bottom: 10px;
+  }
+  .hint-btn {
+    background: rgba(229,179,82,0.14); color: var(--gold);
+    border: 1px solid rgba(229,179,82,0.35);
+    padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  .victory-banner {
+    background: linear-gradient(155deg, #102a1f 0%, #091510 100%);
+    border: 2px solid #34d399; border-radius: 20px; padding: 20px 18px;
+    margin-top: 14px;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <div class="case-id">FILE #26-0408 · HARBORVIEW HOMICIDE</div>
+    <div class="case-sub" id="topSub">Dedektif Clara Vance — Özel Dijital Kanıt Aynası</div>
+  </div>
+  <div class="lang-pill">
+    <button class="active" id="btnTR">🇹🇷 TR</button>
+    <button id="btnEN">🇺🇸 EN</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ========================================================
+       TAB 1: JULIAN'S CLONED iPHONE (PIN: 4719)
+       ======================================================== -->
+  <section id="tabPhone">
+    <!-- LOCKED STATE -->
+    <div class="iphone-shell" id="phoneLocked">
+      <div class="notch"></div>
+      <div class="lock-time">23:40</div>
+      <div class="lock-date" id="lockDate">14 Ekim Perşembe · Dr. Julian Mercer</div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+        <div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-msg" id="pinMsg">4 Haneli Telefon Şifresini Girin</div>
+      <div class="keypad" id="keypad"></div>
+      <p style="text-align:center; font-size:11.5px; color:var(--muted); margin-top:16px; line-height:1.45;" id="pinClueNote">
+        İpucu: Şifre Dr. Mercer'ın cep not defterindeki (Sayfa 4) 3 parçalı hatırlatmadan bulunur.
+      </p>
+    </div>
+
+    <!-- UNLOCKED STATE -->
+    <div id="phoneUnlocked" class="hidden">
+      <div class="app-tabs">
+        <button class="app-tab active" id="subTabWA">💬 WhatsApp (5)</button>
+        <button class="app-tab" id="subTabVoice">🎙️ Ses Kaydı</button>
+        <button class="app-tab" id="subTabHealth">❤️ Saat & Wi-Fi</button>
+      </div>
+
+      <!-- WHATSAPP APP -->
+      <div class="wa-box" id="appWA">
+        <div class="wa-header">
+          <button class="wa-back hidden" id="btnWaBack">←</button>
+          <div>
+            <div style="font-size:14px; font-weight:800;" id="waHeaderTitle">WhatsApp · Dr. Julian Mercer</div>
+            <div style="font-size:11px; color:#8696a0;" id="waHeaderSub">Mesajların "ⓘ Ağ Bilgisi" etiketine dokunarak Wi-Fi/Baz istasyonunu inceleyin</div>
+          </div>
+        </div>
+        <div id="waChatList"></div>
+        <div id="waThreadView" class="wa-msgs hidden"></div>
+      </div>
+
+      <!-- VOICE MEMOS APP -->
+      <div class="card hidden" id="appVoice">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="vmTag">KAYDEDİLMİŞ TASLAK SES NOTU</div>
+        <h3 style="font-size:17px; margin-bottom:10px;" id="vmTitle">14 Ekim · 21:42 — "Yarın Sabah 08:00"</h3>
+        <div class="audio-box">
+          <div class="audio-top">
+            <span style="font-size:12px; color:var(--muted);">Julian_iPhone_Memo_042.m4a (00:34)</span>
+            <button class="play-btn" id="btnPlayMemo">▶ Dinle</button>
+          </div>
+          <div class="bars" id="barsMemo"></div>
+          <div class="transcript" id="vmTranscript"></div>
+        </div>
+      </div>
+
+      <!-- APPLE WATCH & WIFI TELEMETRY -->
+      <div class="card hidden" id="appHealth">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--crimson); font-weight:800; margin-bottom:6px;" id="hlEyebrow">
+          APPLE WATCH SERIES 9 + iOS AĞ SENKRONİZASYONU
+        </div>
+        <h3 style="font-size:16px; margin-bottom:10px;" id="hlTitle">14 Ekim Gece Biyometrik & Wi-Fi Kaydı</h3>
+        <div id="healthLogs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TAB 2: PRECINCT AUDIO EVIDENCE LOCKER (CODE: 0408)
+       ======================================================== -->
+  <section id="tabAudio" class="hidden">
+    <div class="card" id="audioLockCard">
+      <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="audEyebrow">EMNİYET SES ARŞİVİ</div>
+      <h2 style="font-size:20px; margin-bottom:8px;" id="audLockTitle">Ses Kayıtları Kasası (Şifre: Oda No)</h2>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:12px;" id="audLockSub">
+        Clara'nın mektubunda belirttiği 4 haneli otel oda numarasını girerek 911 çağrısını ve koridor interkom kaydını açın *(Örn: 0408)*:
+      </p>
+      <input type="text" id="audCodeInput" maxlength="4" placeholder="0408" style="text-align:center; font-family:var(--mono); font-size:20px; letter-spacing:6px;" />
+      <button class="btn-gold" id="btnUnlockAudio">SES KAYITLARINI AÇ →</button>
+      <div id="audErr" style="color:var(--crimson); font-size:12.5px; text-align:center; margin-top:8px;"></div>
+    </div>
+
+    <div id="audioUnlockedBox" class="hidden">
+      <div class="audio-box">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--crimson); font-weight:800; margin-bottom:4px;" id="t911Eyebrow">KAYIT #A1 · 911 ACİL ÇAĞRI MERKEZİ</div>
+        <div class="audio-top">
+          <strong style="font-size:14px;" id="t911Title">14 Ekim · 23:40:12 — Arayan: Dr. Nora Halstead</strong>
+          <button class="play-btn" id="btnPlay911">▶ Dinle</button>
+        </div>
+        <div class="bars" id="bars911"></div>
+        <div class="transcript" id="t911Text"></div>
+      </div>
+
+      <div class="audio-box">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--gold); font-weight:800; margin-bottom:4px;" id="tIntEyebrow">KAYIT #A2 · HARBORVIEW OTEL 4. KAT SERVİS İNTERKOMU</div>
+        <div class="audio-top">
+          <strong style="font-size:14px;" id="tIntTitle">14 Ekim · 22:03:40 — Oda 408 Ön Antre</strong>
+          <button class="play-btn" id="btnPlayInt">▶ Dinle</button>
+        </div>
+        <div class="bars" id="barsInt"></div>
+        <div class="transcript" id="tIntText"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TAB 3: PROGRESSIVE NON-SPOILER HINTS
+       ======================================================== -->
+  <section id="tabHints" class="hidden">
+    <div class="card">
+      <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="hintsEyebrow">CLARA'NIN NOTLARI</div>
+      <h2 style="font-size:20px; margin-bottom:6px;" id="hintsHdr">Takıldığın Yerde Adım Adım İpucu Al</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" id="hintsSub">
+        Cevabı doğrudan ele vermez; sadece gerçek bir dedektif ortağı gibi doğru belgeye bakmanı sağlar.
+      </p>
+      <div id="hintsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================
+       TAB 4: SUBMIT FINAL ARREST WARRANT
+       ======================================================== -->
+  <section id="tabSolve" class="hidden">
+    <div class="card">
+      <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="solveEyebrow">SAVCILIK TUTUKLAMA TALEBİ</div>
+      <h2 style="font-size:21px; margin-bottom:6px;" id="solveHdr">Nihai Tutuklama Emrini Düzenle</h2>
+      <p style="font-size:13.5px; color:var(--muted); margin-bottom:16px;" id="solveSub">
+        Başsavcının dosyayı yeniden açıp tutuklama kararını imzalaması için 3 soruyu da kanıtlara dayanarak eksiksiz yanıtlamalısın:
+      </p>
+
+      <label style="font-size:12px; font-weight:800; color:var(--gold);" id="q1Lbl">1. DR. JULIAN MERCER'I KİM ÖLDÜRDÜ?</label>
+      <select id="selKiller"></select>
+
+      <label style="font-size:12px; font-weight:800; color:var(--gold);" id="q2Lbl">2. KATİLİN ALİBİSİNİ ÇÖKERTEN KESİN KANIT NEDİR?</label>
+      <select id="selProof"></select>
+
+      <label style="font-size:12px; font-weight:800; color:var(--gold);" id="q3Lbl">3. CİNAYETİN GERÇEK SEBEBİ (MOTİVASYON) NEDİR?</label>
+      <select id="selMotive"></select>
+
+      <button class="btn-gold" id="btnSubmitWarrant">⚖️ TUTUKLAMA EMRİNİ SAVCILIĞA SUN</button>
+
+      <div id="warrantFeedback" class="hidden" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-tab="tabPhone"><span class="ic">📱</span><span id="nav1">Julian iPhone</span></button>
+    <button class="nav-btn" data-tab="tabAudio"><span class="ic">📼</span><span id="nav2">Ses Kasası</span></button>
+    <button class="nav-btn" data-tab="tabHints"><span class="ic">💡</span><span id="nav3">İpuçları</span></button>
+    <button class="nav-btn" data-tab="tabSolve"><span class="ic">⚖️</span><span id="nav4">Tutuklama</span></button>
+  </div>
+</nav>
+
+<script>
+// =========================================================================
+// BILINGUAL FULL CASE DATA (TR & EN) — CASE #26-0408: ROOM 408
+// =========================================================================
+let lang = "tr";
+let enteredPin = "";
+let phoneUnlocked = false;
+let audioUnlocked = false;
+let activeAudioId = null;
+
+const DATA = {
+  tr: {
+    topSub: "Dedektif Clara Vance — Özel Dijital Kanıt Aynası",
+    nav: ["Julian iPhone", "Ses Kasası", "İpuçları", "Tutuklama"],
+    lockDate: "14 Ekim Perşembe · Dr. Julian Mercer",
+    pinPrompt: "4 Haneli Telefon Şifresini Girin",
+    pinWrong: "Hatalı Şifre! Sayfa 4'teki cep not defteri formülünü kontrol et.",
+    pinClue: "İpucu: Şifre Dr. Mercer'ın cep not defterindeki (Sayfa 4) 3 parçalı hatırlatmadan bulunur.",
+    waHeaderSub: "Mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunarak Wi-Fi / Baz kaydını inceleyin!",
+    vmTag: "KAYDEDİLMİŞ TASLAK SES NOTU (GÖNDERİLMEDİ)",
+    vmTitle: "14 Ekim · 21:42 — 'Yarın Sabah 08:00'",
+    vmText: "“Ben Dr. Julian Mercer. Saat 21:42. İki yıldır küçük Lily Chen'in ölümünden kendimi sorumlu tutup vicdan azabıyla yaşadım... Ama dün gece emekli ameliyathane hemşiresi Martha'nın gönderdiği orijinal pompa kaydı her şeyi değiştirdi. Benim neşterim hata yapmamış; güvendiğim biri OR-7'de dozu 10 katına çıkarmış ve kaydı silmiş. Saat 22:15'te Oda 408'e gelecek. Ona tek bir şans vereceğim: Yarın sabah 08:00'de Tıp Kurulu'na ve savcılığa kendisi itiraf edecek—yoksa dosyayı bizzat ben teslim edeceğim.”",
+    hlTitle: "14 Ekim Gece Biyometrik & Wi-Fi Senkronizasyonu",
+    healthLogs: [
+      { t: "22:14", txt: "Kalp Atışı: 76 bpm · Bağlı Wi-Fi: Harborview_Guest_5G (Oda 408)", crit: false },
+      { t: "22:24", txt: "Kalp Atışı: 108 bpm (Ani stres artışı) · Harborview_Guest_5G", crit: false },
+      { t: "22:33", txt: "Kalp Atışı: 41 bpm (Ağır sedasyon / bradikardi)", crit: true },
+      { t: "22:38:14", txt: "⚠️ NABIZ KAYBI (0 BPM — KALP DURMASI). Saat bilekten hiç çıkarılmadı.", crit: true },
+      { t: "22:43", txt: "iPhone Hareket Sensörü: Hızlı yürüme & asansör inişi algılandı (Saat Oda 408'de sabit kaldı!)", crit: true },
+      { t: "23:11:52", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: METRO_HOSP_STAFF_WIFI (Metro Hastanesi Otopark B2)", crit: true },
+      { t: "23:38:40", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: Harborview_Guest_5G (Otel 4. Kat)", crit: false }
+    ],
+    chats: [
+      {
+        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
+        snip: "Forgive me Nora. I can't live with what...",
+        msgs: [
+          { out: true, t: "14 Eki · 17:20", txt: "Nora, yarınki vakıf galası konuşmamda onur konuğu olarak seni kürsüye çağıracağım. (Not: İngilizce aslı: 'honour' ve 'colour' — Oxford imlası)", net: "Wi-Fi: Harborview_Guest_5G · Oda 408", sus: false },
+          { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, her şeyimi size borçluyum. Gece hastanede nöbetteyim ama sabah erkenden yanınızdayım.", net: "Hücresel: Metro Hastanesi Kulesi", sus: false },
+          { out: true, t: "14 Eki · 21:48", txt: "Nora. Nöbetini 30 dakikalığına devret ve 22:15'te Oda 408'e gel. OR-7 arşiv kaydını gördüm. Konuşmamız şart.", net: "Wi-Fi: Harborview_Guest_5G · Oda 408", sus: false },
+          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Küçük Lily'ye olanların yüküyle daha fazla yaşayamam. Ruhumun rengi griye döndü. Elveda. [İngilizce orijinal metinde Amerikan imlasıyla 'color' ve 'gray' yazılmış!]", net: "⚠️ Bağlı Wi-Fi: METRO_HOSP_STAFF_WIFI (Metro Hastanesi Personel Ağı — B2 Otopark!)", sus: true }
+        ]
+      },
+      {
+        id: "martha", name: "Martha Bell (Emekli Hemşire)", color: "#2d6a4f", initials: "MB", time: "Dün",
+        snip: "Dr. Mercer, vicdanım elvermedi, OR-7...",
+        msgs: [
+          { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, emekli olduğumdan beri bu sırrı taşıyamıyorum. 19 Mart'ta Lily Chen ameliyatında perfüzyon pompasının kağıt yedeği dolabımda kalmıştı.", net: "Hücresel: Kuzey Yakası", sus: false },
+          { out: false, t: "13 Eki · 21:16", txt: "Dijital sistem silinmeden önceki çıktıya bakın: Dozu 10 katına çıkaran kişi siz değilsiniz! Sisteme 'NH-44' şifresiyle giren asistanınız Dr. Nora Halstead! O gece nöbette uyarıcı hap almıştı, elleri titriyordu!", net: "Hücresel: Kuzey Yakası", sus: true },
+          { out: true, t: "13 Eki · 21:30", txt: "Aman Tanrım Martha... İki yıldır çocuğun ailesinin yüzüne bakamadım. Yarın gece bunu yüzüne vurup savcılığa teslim edeceğim.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+        ]
+      },
+      {
+        id: "group", name: "Kardiyoloji Gece Nöbeti (Grup)", color: "#1d4e89", initials: "KG", time: "22:42",
+        snip: "Samir: Kartınızı okutup tepsileri aldım hocam!",
+        msgs: [
+          { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir, benim RFID yaka kartım temassızlık yapıyor. Yedek bordo önlüğümü ve yaka kartımı alıp saat 22:15 ve 22:40'ta 3. Kat Yoğun Bakım deposundan heparin tepsilerini benim adıma geçirir misin? Ben Nöbet Odası B'de 45 dk uyuyacağım, kimse rahatsız etmesin.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Tabii Nora hocam! Bordo önlüğünüzü ve kartınızı kapıdan aldım, maskemi takıp iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: false },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "22:18 ve 22:41'de kartınızı okutup tepsileri aldım hocam, önlüğü kapınıza astım!", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true }
+        ]
+      },
+      {
+        id: "elena", name: "Elena Mercer", color: "#7b2cbf", initials: "EM", time: "22:48",
+        snip: "Julian lütfen telefonu aç...",
+        msgs: [
+          { out: false, t: "14 Eki · 19:10", txt: "Avukatın yine aradı Julian! Hayat sigortası maddesini bahane edip beni oyalama.", net: "Hücresel: Batı Yakası (Kız kardeşinin evi)", sus: false },
+          { out: false, t: "14 Eki · 22:48", txt: "Julian lütfen telefonu aç. Kızgınlıkla ağır konuştum, özür dilerim. Boşansak bile yarınki galada yanında olmak istiyorum. (Okunmadı)", net: "Hücresel: Batı Yakası (Otelden 28 km uzakta)", sus: false }
+        ]
+      },
+      {
+        id: "marcus", name: "Marcus Kline (CFO)", color: "#b5651d", initials: "MK", time: "21:05",
+        snip: "Pazartesi öğlene kadar her kuruşu...",
+        msgs: [
+          { out: false, t: "14 Eki · 20:50", txt: "Julian, yalvarırım yarınki gala öncesi 680.000$'lık açığı yönetim kuruluna bildirme! Pazartesi sabahı kendi hisselerimi satıp kapatacağım!", net: "Wi-Fi: Harborview_Lobby", sus: false },
+          { out: true, t: "14 Eki · 21:05", txt: "Pazartesi saat 12:00'ye kadar her kuruş çocuk fonuna geri yatacak Marcus. Aksi halde öğleden sonra savcılıktayım. Bu gece gözüme görünme.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+        ]
+      }
+    ],
+    audLockTitle: "Ses Kayıtları Kasası (Şifre: Oda No)",
+    audLockSub: "Clara'nın mektubunda verdiği 4 haneli oda kodunu girin (0408):",
+    audWrong: "Geçersiz Arşiv Kodu! Oda 408 için 4 haneli kodu girin (0408).",
+    t911Title: "14 Ekim · 23:40:12 — 911 Çağrısı (Dr. Nora Halstead)",
+    t911Text: "“[Hıçkırarak ağlama sesleri] Lütfen yardım edin! Harborview Grand Otel, Oda 408! Hocam Dr. Julian Mercer tepki vermiyor, teni buz gibi! Bana saat 23:12'de veda mesajı attı, hastaneden deli gibi çıkıp otele koştum, gece şefi David'e kapıyı açtırdım... Masasında veda mektubu ve viski bardağı var, Tanrım ne olur çabuk gelin!”",
+    tIntTitle: "14 Ekim · 22:03:40 — 4. Kat Koridor İnterkomu (Hareket Sensörlü Kayıt)",
+    tIntText: "“[Kapı açılma sesi — 22:02] JULIAN: İçeri gel David, lütfen... Sana bu 150.000 dolarlık banka çekini sus payı olarak vermiyorum. Dün gece öğrendim ki kızın Lily'yi ameliyatta kaybeden benim hatam değilmiş; güvendiğim biri pompayı yanlış ayarlamış! Yarın sabah 08:00'de gerçek suçluyu savcılığa teslim edeceğim.\nDAVID CHEN [Ağlayarak]: Doktor... İki yıldır her gece o acıyla uyudum ama sizin ne kadar dürüst bir insan olduğunuzu biliyordum. Sizi affediyorum Doktor. Gerçek sorumluyu adalete teslim edin.\n[22:08 — El sıkışma ve kapı kapanma sesi. Julian tamamen sağlıklı ve hayatta!]”",
+    hintsHdr: "Takıldığın Yerde Adım Adım İpucu Al",
+    hintsSub: "Sadece ihtiyacın olan ipucu kutusunu aç:",
+    hints: [
+      { q: "İpucu 1: Julian'ın 4 haneli iPhone şifresini nereden bulacağım?", a: "Sayfa 4'teki cep not defterine bak: [1. Hane = Otel Odasının Katı (Sayfa 2)] + [2. Hane = Lily'nin ameliyat olduğu OR salon numarası (Sayfa 9)] + [Son 2 Hane = Lily'nin vefat ettiği Mart günü (Sayfa 9)]." },
+      { q: "İpucu 2: Bunun intihar OLMADIĞINI hangi fiziksel deliller kanıtlıyor?", a: "Sayfa 3 Otopsi Raporundaki 'ALERJİ UYARI BİLEKLİĞİ'ne ve Sayfa 4'teki Laptop Enter tuşu sürüntü analizine bak! Julian'ın ölümcül alerjisi olan cerrahi dezenfektan (%4 Klorheksidin) laptop klavyesine nasıl bulaştı?" },
+      { q: "İpucu 3: Hastane CCTV ve kart okuyucu alibisi nasıl sahte olabilir?", a: "Julian'ın telefonundaki 'Kardiyoloji Gece Nöbeti' WhatsApp grubunu oku ve Sayfa 8'deki Otel Vale Fişi (#0891) plakasını şüphelilerin araç plakalarıyla (Sayfa 5) karşılaştır!" },
+      { q: "İpucu 4: 23:12'deki 'veda mesajı' katili nasıl ele veriyor?", a: "Saat 22:38'de kalbi duran bir adam 23:12'de mesaj atamaz! WhatsApp'ta 23:12 mesajının 'ⓘ Ağ Bilgisi'ne tıkla — telefon o an hangi binanın Wi-Fi ağına bağlanmış?!" }
+    ],
+    solveHdr: "Nihai Tutuklama Emrini Düzenle",
+    solveSub: "Başsavcının dosyayı yeniden açması için 3 soruyu da kanıtlara dayanarak doğru seçmelisin:",
+    q1: "1. DR. JULIAN MERCER'I KİM ÖLDÜRDÜ?",
+    q2: "2. KATİLİN ALİBİSİNİ VE İNTİHAR SÜSÜNÜ ÇÖKERTEN KESİN KANIT NEDİR?",
+    q3: "3. CİNAYETİN GERÇEK SEBEBİ (MOTİVASYON) NEDİR?",
+    killers: [
+      ["", "— Şüpheli Seçin —"],
+      ["marcus", "Marcus Kline (Vakıf CFO'su)"],
+      ["elena", "Elena Mercer (Eşi)"],
+      ["david", "David Chen (Gece Bakım Şefi)"],
+      ["nora", "Dr. Nora Halstead (Başasistan Cerrah)"]
+    ],
+    proofs: [
+      ["", "— Temel Kanıt Zincirini Seçin —"],
+      ["bridge", "Köprü geçiş fişi saati ile banka dekontunun uyuşmaması"],
+      ["insurance", "Hayat sigortasındaki 2 yıllık intihar maddesinin 4 gün önce dolması"],
+      ["wifi_watch", "22:38 Apple Watch kalp durması + 23:12 sahte mesajın METRO_HOSP_STAFF_WIFI ağından atılması + Klorheksidin alerjisi ve 7KPV-412 vale fişi"],
+      ["keycard", "22:02'de Oda 408'in ana bakım kartıyla açılması"]
+    ],
+    motives: [
+      ["", "— Gerçek Cinayet Sebebini Seçin —"],
+      ["embezzle", "680.000 dolarlık vakıf zimmetini gizlemek"],
+      ["policy", "2,5 milyon dolarlık hayat sigortasını almak"],
+      ["revenge", "Lily Chen'in ölümünün intikamını almak"],
+      ["or7", "OR-7 ameliyatında Lily Chen'in ölümüne yol açan 10 kat doz hatasını (NH-44) sabah savcılığa bildirmesini engellemek"]
+    ],
+    rejectMsg: "❌ SAVCILIK REDDİ: Seçtiğin şüpheli, kanıt veya motivasyon dosyadaki adli zaman çizelgesiyle çelişiyor! Apple Watch ölüm saatini, WhatsApp ağ bilgisini ve Otel Vale fişini tekrar karşılaştır Dedektif!",
+    winTitle: "🏆 TUTUKLAMA EMRİ ONAYLANDI — VAKA ÇÖZÜLDÜ!",
+    winEpilogue: "<strong>Dedektif Clara Vance'ten Mesaj (06:14):</strong><br><br>“İNANILMAZSIN! Başsavcı sunduğun kanıt zincirini görünce sabah 05:45'te Dr. Nora Halstead için yakalama kararı çıkardı! Nora saat 22:11'de 7KPV-412 plakalı aracıyla otele gelip (Vale Fişi #0891) hastanede stajyer Samir'e kendi önlüğünü ve kartını okutturmuş! Julian'ın burbonuna Zolpidem damlatıp laptopta sahte intihar notunu yazarken elindeki %4 Klorheksidin cerrahi dezenfektanını Enter tuşuna bulaştırmış—oysa Julian'ın Klorheksidin'e ölümcül alerjisi vardı!<br><br>En dahice yakaladığın detay ise şuydu: Julian 22:38'de hayatını kaybettikten sonra Nora onun telefonunu çantasına atıp hastaneye dönmüş, saat 23:12'de hastane otoparkında (telefon otomatik olarak <strong>METRO_HOSP_STAFF_WIFI</strong> ağına bağlıyken!) kendine sahte veda mesajı atmış ve 23:40'ta otele dönüp gözyaşları içinde 'cesedi bulan kişi' rolünü oynamış! Masum baba David Chen de sayende aklandı. Sen gerçek bir efsanesin!”"
+  },
+  en: {
+    topSub: "Det. Clara Vance — Private Forensic Mirror",
+    nav: ["Julian iPhone", "Audio Vault", "Hints", "Arrest Warrant"],
+    lockDate: "Thursday, October 14 · Dr. Julian Mercer",
+    pinPrompt: "Enter 4-Digit Passcode",
+    pinWrong: "Incorrect Passcode! Check Julian's pocket notebook formula on Page 4.",
+    pinClue: "Clue: Deduce the 4-digit passcode from Julian's 3-part reminder note on Page 4.",
+    waHeaderSub: "Tap 'ⓘ Net Info' on messages to inspect router SSID & cell tower logs!",
+    vmTag: "SAVED UNSENT VOICE MEMO",
+    vmTitle: "Oct 14 · 21:42 — 'Tomorrow at 8:00 AM'",
+    vmText: "“This is Dr. Julian Mercer, 9:42 PM. For two years I lived in quiet agony blaming myself for losing seven-year-old Lily Chen... Last night, retired scrub nurse Martha sent me the paper backup from OR-7. My scalpel didn't fail her—someone I trusted overrode the perfusion pump by tenfold and wiped the digital log. They are coming to Suite 408 at 10:15 PM. I will give them one chance to confess to the Medical Board and District Attorney at 8 AM—or I hand this file over myself.”",
+    hlTitle: "Oct 14 Biometric & Wi-Fi Sync Log",
+    healthLogs: [
+      { t: "22:14", txt: "Heart Rate: 76 bpm · Connected Wi-Fi: Harborview_Guest_5G (Suite 408)", crit: false },
+      { t: "22:24", txt: "Heart Rate: 108 bpm (Acute stress spike) · Harborview_Guest_5G", crit: false },
+      { t: "22:33", txt: "Heart Rate: 41 bpm (Heavy sedation / bradycardia)", crit: true },
+      { t: "22:38:14", txt: "⚠️ WRIST PULSE LOST (0 BPM — CARDIAC STANDSTILL). Watch remained clasped on wrist.", crit: true },
+      { t: "22:43", txt: "iPhone Accelerometer: Brisk walking & elevator descent (Watch remained motionless in Suite 408!)", crit: true },
+      { t: "23:11:52", txt: "📡 iPhone Auto-Joined Wi-Fi: METRO_HOSP_STAFF_WIFI (Metro Hospital Garage B2)", crit: true },
+      { t: "23:38:40", txt: "📡 iPhone Auto-Joined Wi-Fi: Harborview_Guest_5G (Hotel 4th Floor)", crit: false }
+    ],
+    chats: [
+      {
+        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
+        snip: "Forgive me Nora. I can't live with what...",
+        msgs: [
+          { out: true, t: "Oct 14 · 17:20", txt: "Nora, it will be my honour to introduce you at tomorrow's gala. Keep the theatre schedule clear—true colour returns to our ward this year.", net: "Wi-Fi: Harborview_Guest_5G · Suite 408", sus: false },
+          { out: false, t: "Oct 14 · 17:24", txt: "Thank you so much Dr. Mercer—I owe my entire career to you. I'm on night shift at Metro ICU tonight, see you bright and early!", net: "Cell Tower: Metro Hospital", sus: false },
+          { out: true, t: "Oct 14 · 21:48", txt: "Nora. Hand off your pager for 30 minutes and be at Suite 408 at 22:15 sharp. I have the paper OR-7 log. Do not test me.", net: "Wi-Fi: Harborview_Guest_5G · Suite 408", sus: false },
+          { out: true, t: "Oct 14 · 23:12", txt: "Forgive me Nora. I can't live with what happened to little Lily anymore. The color of my soul is gray. Goodbye.", net: "⚠️ Connected Wi-Fi: METRO_HOSP_STAFF_WIFI (Metro Hospital Staff Network — Garage B2!)", sus: true }
+        ]
+      },
+      {
+        id: "martha", name: "Martha Bell (Ret. OR Nurse)", color: "#2d6a4f", initials: "MB", time: "Yesterday",
+        snip: "Dr. Mercer, I kept the paper strip from OR-7...",
+        msgs: [
+          { out: false, t: "Oct 13 · 21:14", txt: "Dr. Mercer, my conscience won't let me sleep anymore. I kept the thermal paper printout from Lily Chen's March 19 surgery in OR-7.", net: "Cell Tower: Northside", sus: false },
+          { out: false, t: "Oct 13 · 21:16", txt: "Look at the override code before the digital crash: YOU didn't miscalculate! Code 'NH-44'—Dr. Nora Halstead—entered a 10.0x perfusion rate while shaking on unprescribed stimulants!", net: "Cell Tower: Northside", sus: true },
+          { out: true, t: "Oct 13 · 21:30", txt: "Dear God, Martha... I carried that child's death on my soul for two years. I will confront her tomorrow night and take this to the District Attorney.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+        ]
+      },
+      {
+        id: "group", name: "Cardio Night Shift (Group)", color: "#1d4e89", initials: "CN", time: "22:42",
+        snip: "Samir: Badged in at 22:18 & 22:41 for you!",
+        msgs: [
+          { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 21:55", txt: "@Samir Patel Samir, my RFID badge is glitching—grab my spare burgundy scrub coat & badge off my hook and swipe into Floor 3 ICU Supply at 22:15 and 22:40 for the heparin trays? I'm sleeping in On-Call Room B for 45 min, do NOT knock.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true },
+          { out: false, sender: "Dr. Samir Patel (Intern)", t: "Oct 14 · 21:57", txt: "Sure thing Dr. Halstead! Grabbed your coat and badge, masking up and heading down.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: false },
+          { out: false, sender: "Dr. Samir Patel (Intern)", t: "Oct 14 · 22:42", txt: "Swiped your badge at 22:18 and 22:41 and hung your coat back on your door!", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true }
+        ]
+      },
+      {
+        id: "elena", name: "Elena Mercer", color: "#7b2cbf", initials: "EM", time: "22:48",
+        snip: "Julian please pick up...",
+        msgs: [
+          { out: false, t: "Oct 14 · 19:10", txt: "Your divorce lawyer called again Julian! Stop hiding behind foundation paperwork.", net: "Cell Tower: Westside (18 miles away)", sus: false },
+          { out: false, t: "Oct 14 · 22:48", txt: "Julian please pick up. I'm sorry I snapped earlier. Even if we're divorcing, don't shut me out before tomorrow's gala. (Unread)", net: "Cell Tower: Westside (18 miles away)", sus: false }
+        ]
+      },
+      {
+        id: "marcus", name: "Marcus Kline (CFO)", color: "#b5651d", initials: "MK", time: "21:05",
+        snip: "Every penny goes back by Monday noon...",
+        msgs: [
+          { out: false, t: "Oct 14 · 20:50", txt: "Julian, please don't expose the $680k bridge transfer before tomorrow's gala! I'm liquidating my personal shares Monday morning to pay back every cent!", net: "Wi-Fi: Harborview_Lobby", sus: false },
+          { out: true, t: "Oct 14 · 21:05", txt: "Every penny goes back into the children's fund by Monday noon, Marcus, or I walk into the prosecutor's office at 1 PM. Stay out of my sight tonight.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+        ]
+      }
+    ],
+    audLockTitle: "Precinct Audio Locker (Code: Suite #)",
+    audLockSub: "Enter the 4-digit hotel room code from Clara's letter (0408):",
+    audWrong: "Invalid Locker Code! Enter 4-digit room code (0408).",
+    t911Title: "Oct 14 · 23:40:12 — 911 Emergency Call (Dr. Nora Halstead)",
+    t911Text: "“[Uncontrollable sobbing] Please hurry—Harborview Grand Hotel, Suite 408! My mentor Dr. Julian Mercer isn't breathing, he's ice cold! He texted me a goodbye message at 11:12 PM, I drove straight from Metro Hospital and begged Night Supervisor David to open the door... There's a suicide note and whiskey glass right beside him, oh God please hurry!”",
+    tIntTitle: "Oct 14 · 22:03:40 — 4th Floor Corridor Intercom (Motion Activated)",
+    tIntText: "“[Door latch clicks — 22:02] JULIAN: Step inside a second, David... This $150,000 cashier's check isn't hush money. I learned last night my scalpel wasn't what killed your daughter Lily in OR-7—someone I trusted tampered with the perfusion pump. Give me until 8 AM tomorrow to hand the real culprit to the District Attorney.\nDAVID CHEN [Choked up, weeping]: Doctor... I hated the world for two years, yet I knew in my heart you cared for Lily. I forgive you, Dr. Mercer. Make them pay in court tomorrow.\n[22:08 — Footsteps & door clicks shut. Julian is completely lucid and alive!]”",
+    hintsHdr: "Step-by-Step Detective Hints",
+    hintsSub: "Tap only the hint tier you need—zero direct spoilers:",
+    hints: [
+      { q: "Hint 1: How do I find Julian's 4-digit iPhone passcode?", a: "Check Julian's pocket notebook on Page 4: [1st Digit = Hotel Suite Floor (Page 2)] + [2nd Digit = Lily's Operating Room OR-# (Page 9)] + [Last 2 Digits = Day in March Lily died (Page 9)]." },
+      { q: "Hint 2: What proves Julian did NOT commit suicide?", a: "Compare Julian's Medical Alert Allergy Wristband on Page 3 (Autopsy) with the forensic swab of the Laptop Enter Key on Page 4 (4% Chlorhexidine surgical scrub—anaphylactic to Julian!). Also check his British spelling ('colour') vs the 23:12 text ('color')!" },
+      { q: "Hint 3: How could someone fake the Metro Hospital badge & CCTV alibi?", a: "Read the 'Cardio Night Shift' WhatsApp group inside Julian's phone, then compare the license plate on crumpled Hotel Valet Stub #0891 (Page 8) against the 4 Suspect Profiles (Page 5)!" },
+      { q: "Hint 4: What is the ultimate smoking gun on the 23:12 text?", a: "Julian's Apple Watch flatlined at 22:38! Tap 'ⓘ Net Info' on the 23:12 WhatsApp message to Nora—which building's Wi-Fi network was Julian's phone connected to when that fake text was sent?!" }
+    ],
+    solveHdr: "Submit Official Arrest Warrant",
+    solveSub: "Select all 3 elements accurately for the District Attorney to sign the indictment:",
+    q1: "1. WHO MURDERED DR. JULIAN MERCER?",
+    q2: "2. WHICH FORENSIC PROOF SHATTERS THEIR ALIBI & STAGED SUICIDE?",
+    q3: "3. WHAT WAS THE TRUE MOTIVE?",
+    killers: [
+      ["", "— Select Suspect —"],
+      ["marcus", "Marcus Kline (Foundation CFO)"],
+      ["elena", "Elena Mercer (Estranged Wife)"],
+      ["david", "David Chen (Night Maintenance Supervisor)"],
+      ["nora", "Dr. Nora Halstead (Chief Resident Surgeon)"]
+    ],
+    proofs: [
+      ["", "— Select Primary Forensic Proof —"],
+      ["bridge", "Discrepancy between EZ-Pass toll receipt and bank transfer"],
+      ["insurance", "2-year suicide exclusion expiring 4 days before death"],
+      ["wifi_watch", "22:38 Watch flatline + 23:12 fake text sent via METRO_HOSP_STAFF_WIFI + Chlorhexidine allergy & Valet Stub 7KPV-412"],
+      ["keycard", "Master maintenance keycard opening Suite 408 at 22:02"]
+    ],
+    motives: [
+      ["", "— Select True Motive —"],
+      ["embezzle", "Hiding the $680,000 foundation embezzlement"],
+      ["policy", "Collecting the $2.5M life insurance payout"],
+      ["revenge", "Avenging 7-year-old Lily Chen's death"],
+      ["or7", "Stopping Julian from exposing her OR-7 10x perfusion overdose (NH-44) at 8 AM"]
+    ],
+    rejectMsg: "❌ WARRANT REJECTED BY DA: Your suspect, evidence, or motive contradicts the forensic timeline. Cross-check the 22:38 Apple Watch flatline, the 23:12 WhatsApp Wi-Fi router log, and Valet Stub #0891!",
+    winTitle: "🏆 ARREST WARRANT SIGNED — CASE SOLVED!",
+    winEpilogue: "<strong>Encrypted Message from Det. Clara Vance (06:14 AM):</strong><br><br>“YOU ABSOLUTE GENIUS! The District Attorney signed the warrant at 5:45 AM and arrested Dr. Nora Halstead in the hospital parking deck!<br><br>Here is the exact reconstruction you uncovered: At 9:55 PM, Nora tricked intern Samir Patel into wearing her spare burgundy coat and swiping her RFID badge on CCTV, while she drove her Silver Mazda (<strong>7KPV-412</strong>, Valet Stub #0891) to the Harborview Hotel at 10:11 PM. She laced Julian's bourbon with Zolpidem, typed the fake suicide note (leaving <strong>4% Chlorhexidine surgical scrub</strong> on the Enter key—a substance Julian was fatally allergic to!), and left at 10:46 PM <strong>carrying Julian's iPhone</strong>.<br><br>At 11:12 PM—34 minutes AFTER Julian's Apple Watch flatlined at 10:38 PM—she texted herself the fake goodbye note using American spelling ('color') while Julian's phone automatically joined <strong>METRO_HOSP_STAFF_WIFI</strong> in the hospital garage! Then she drove back at 11:39 PM, slipped the phone into Julian's pocket, and wept on 911. Innocent grieving father David Chen is cleared. Best detective work I've ever seen!”"
+  }
+};
+
+// =========================================================================
+// BUILD UI & KEYPAD
+// =========================================================================
+const keypad = document.getElementById("keypad");
+["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
+  const b = document.createElement("button");
+  b.className = "k-btn";
+  b.textContent = k;
+  b.addEventListener("click", () => handlePinKey(k));
+  keypad.appendChild(b);
+});
+
+function buildEqBars(id) {
+  const el = document.getElementById(id);
+  el.innerHTML = "";
+  for (let i = 0; i < 24; i++) {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.animationDelay = (i * 0.04) + "s";
+    el.appendChild(bar);
+  }
+}
+["barsMemo", "bars911", "barsInt"].forEach(buildEqBars);
+
+function playBeep(freq, dur) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = freq; g.gain.value = 0.05;
+    o.connect(g); g.connect(ac.destination);
+    o.start(); o.stop(ac.currentTime + dur);
+  } catch (_) {}
+}
+
+function handlePinKey(k) {
+  if (k === "C") enteredPin = "";
+  else if (k === "⌫") enteredPin = enteredPin.slice(0, -1);
+  else if (enteredPin.length < 4) { enteredPin += k; playBeep(620, 0.04); }
+
+  const dots = document.querySelectorAll("#pinDots .pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+
+  if (enteredPin.length === 4) {
+    if (enteredPin === "4719") {
+      phoneUnlocked = true;
+      playBeep(880, 0.14);
+      setTimeout(() => playBeep(1174, 0.22), 120);
+      document.getElementById("phoneLocked").classList.add("hidden");
+      document.getElementById("phoneUnlocked").classList.remove("hidden");
+    } else {
+      playBeep(210, 0.22);
+      const wrap = document.getElementById("pinDots");
+      wrap.classList.add("shake");
+      document.getElementById("pinMsg").textContent = DATA[lang].pinWrong;
+      setTimeout(() => {
+        wrap.classList.remove("shake");
+        enteredPin = "";
+        dots.forEach(d => d.classList.remove("filled"));
+      }, 420);
+    }
+  }
+}
+
+// =========================================================================
+// RENDER LANGUAGE CONTENT
+// =========================================================================
+let currentChatId = null;
+
+function renderAll() {
+  const d = DATA[lang];
+  const isTR = (lang === "tr");
+  document.getElementById("topSub").textContent = d.topSub;
+  d.nav.forEach((txt, i) => document.getElementById("nav" + (i + 1)).textContent = txt);
+
+  document.getElementById("lockDate").textContent = d.lockDate;
+  document.getElementById("pinMsg").textContent = d.pinPrompt;
+  document.getElementById("pinClueNote").textContent = d.pinClue;
+
+  document.getElementById("subTabVoice").textContent = isTR ? "🎙️ Ses Kaydı" : "🎙️ Voice Memo";
+  document.getElementById("subTabHealth").textContent = isTR ? "❤️ Saat & Wi-Fi" : "❤️ Watch & Wi-Fi";
+  document.getElementById("hlEyebrow").textContent = isTR ? "APPLE WATCH SERIES 9 + iOS AĞ SENKRONİZASYONU" : "APPLE WATCH SERIES 9 + iOS NETWORK SYNC";
+  document.getElementById("audEyebrow").textContent = isTR ? "EMNİYET SES ARŞİVİ" : "PRECINCT AUDIO VAULT";
+  document.getElementById("btnUnlockAudio").textContent = isTR ? "SES KAYITLARINI AÇ →" : "UNLOCK AUDIO VAULT →";
+  document.getElementById("t911Eyebrow").textContent = isTR ? "KAYIT #A1 · 911 ACİL ÇAĞRI MERKEZİ" : "TAPE #A1 · 911 EMERGENCY DISPATCH";
+  document.getElementById("tIntEyebrow").textContent = isTR ? "KAYIT #A2 · HARBORVIEW OTEL 4. KAT SERVİS İNTERKOMU" : "TAPE #A2 · HARBORVIEW 4TH FLOOR SERVICE INTERCOM";
+  document.getElementById("hintsEyebrow").textContent = isTR ? "CLARA'NIN NOTLARI" : "DET. CLARA'S FIELD HINTS";
+  document.getElementById("solveEyebrow").textContent = isTR ? "SAVCILIK TUTUKLAMA TALEBİ" : "DISTRICT ATTORNEY ARREST WARRANT";
+  document.getElementById("btnSubmitWarrant").textContent = isTR ? "⚖️ TUTUKLAMA EMRİNİ SAVCILIĞA SUN" : "⚖️ SUBMIT ARREST WARRANT TO DA";
+  ["btnPlayMemo", "btnPlay911", "btnPlayInt"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b && b.textContent !== "⏹ Stop") b.textContent = isTR ? "▶ Dinle" : "▶ Play";
+  });
+
+  document.getElementById("waHeaderSub").textContent = d.waHeaderSub;
+  document.getElementById("vmTag").textContent = d.vmTag;
+  document.getElementById("vmTitle").textContent = d.vmTitle;
+  document.getElementById("vmTranscript").textContent = d.vmText;
+  document.getElementById("hlTitle").textContent = d.hlTitle;
+
+  const hlBox = document.getElementById("healthLogs");
+  hlBox.innerHTML = d.healthLogs.map(r => `
+    <div class="log-row ${r.crit ? 'crit' : ''}">
+      <span class="log-t">${r.t}</span>
+      <span>${r.txt}</span>
+    </div>
+  `).join("");
+
+  renderChatList();
+  if (currentChatId) openChat(currentChatId);
+
+  document.getElementById("audLockTitle").textContent = d.audLockTitle;
+  document.getElementById("audLockSub").textContent = d.audLockSub;
+  document.getElementById("t911Title").textContent = d.t911Title;
+  document.getElementById("t911Text").innerHTML = d.t911Text.replace(/\n/g, "<br><br>");
+  document.getElementById("tIntTitle").textContent = d.tIntTitle;
+  document.getElementById("tIntText").innerHTML = d.tIntText.replace(/\n/g, "<br><br>");
+
+  document.getElementById("hintsHdr").textContent = d.hintsHdr;
+  document.getElementById("hintsSub").textContent = d.hintsSub;
+  const hc = document.getElementById("hintsContainer");
+  hc.innerHTML = "";
+  d.hints.forEach((h, idx) => {
+    const item = document.createElement("div");
+    item.className = "hint-item";
+    item.innerHTML = `
+      <div style="font-size:13.5px; font-weight:800; margin-bottom:8px;">${h.q}</div>
+      <button class="hint-btn">${lang === "tr" ? "İpucunu Göster" : "Reveal Hint"}</button>
+      <p class="hidden" style="font-size:13px; color:#d7e0ee; margin-top:8px; line-height:1.5;">${h.a}</p>
+    `;
+    item.querySelector("button").addEventListener("click", e => {
+      e.target.classList.add("hidden");
+      item.querySelector("p").classList.remove("hidden");
+    });
+    hc.appendChild(item);
+  });
+
+  document.getElementById("solveHdr").textContent = d.solveHdr;
+  document.getElementById("solveSub").textContent = d.solveSub;
+  document.getElementById("q1Lbl").textContent = d.q1;
+  document.getElementById("q2Lbl").textContent = d.q2;
+  document.getElementById("q3Lbl").textContent = d.q3;
+
+  const fillSel = (id, arr) => {
+    const el = document.getElementById(id);
+    const prev = el.value;
+    el.innerHTML = arr.map(([v, lbl]) => `<option value="${v}">${lbl}</option>`).join("");
+    if (prev) el.value = prev;
+  };
+  fillSel("selKiller", d.killers);
+  fillSel("selProof",  d.proofs);
+  fillSel("selMotive", d.motives);
+}
+
+function renderChatList() {
+  const list = document.getElementById("waChatList");
+  list.innerHTML = "";
+  DATA[lang].chats.forEach(c => {
+    const row = document.createElement("div");
+    row.className = "wa-chat-row";
+    row.innerHTML = `
+      <div class="wa-avatar" style="background:${c.color};">${c.initials}</div>
+      <div class="wa-preview">
+        <div class="wa-name"><span>${c.name}</span><span class="wa-time">${c.time}</span></div>
+        <div class="wa-snip">${c.snip}</div>
+      </div>
+    `;
+    row.addEventListener("click", () => openChat(c.id));
+    list.appendChild(row);
+  });
+}
+
+function openChat(id) {
+  currentChatId = id;
+  const chat = DATA[lang].chats.find(x => x.id === id);
+  if (!chat) return;
+  document.getElementById("waChatList").classList.add("hidden");
+  const view = document.getElementById("waThreadView");
+  view.classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.remove("hidden");
+  document.getElementById("waHeaderTitle").textContent = chat.name;
+
+  view.innerHTML = "";
+  chat.msgs.forEach(m => {
+    const b = document.createElement("div");
+    b.className = "bubble " + (m.out ? "out" : "in");
+    const senderHtml = m.sender ? `<div class="sender">${m.sender}</div>` : "";
+    const infoLabel = lang === "tr" ? "ⓘ Ağ Bilgisi" : "ⓘ Net Info";
+    b.innerHTML = `
+      ${senderHtml}
+      <div>${m.txt}</div>
+      <div class="meta">
+        <span>${m.t}</span>
+        <button class="info-chip">${infoLabel}</button>
+      </div>
+      <div class="net-drawer ${m.sus ? 'sus' : ''} hidden">${m.net}</div>
+    `;
+    b.querySelector(".info-chip").addEventListener("click", () => {
+      b.querySelector(".net-drawer").classList.toggle("hidden");
+      playBeep(m.sus ? 330 : 720, 0.07);
+    });
+    view.appendChild(b);
+  });
+}
+
+document.getElementById("btnWaBack").addEventListener("click", () => {
+  currentChatId = null;
+  document.getElementById("waThreadView").classList.add("hidden");
+  document.getElementById("waChatList").classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.add("hidden");
+  document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
+});
+
+// Phone Sub-Tabs
+[
+  ["subTabWA", "appWA", "active"],
+  ["subTabVoice", "appVoice", "active-gold"],
+  ["subTabHealth", "appHealth", "active-red"]
+].forEach(([btnId, paneId, cls]) => {
+  document.getElementById(btnId).addEventListener("click", () => {
+    ["appWA", "appVoice", "appHealth"].forEach(p => document.getElementById(p).classList.toggle("hidden", p !== paneId));
+    ["subTabWA", "subTabVoice", "subTabHealth"].forEach(b => document.getElementById(b).className = "app-tab");
+    document.getElementById(btnId).classList.add(cls);
+  });
+});
+
+// Audio Locker Unlock
+document.getElementById("btnUnlockAudio").addEventListener("click", () => {
+  const val = document.getElementById("audCodeInput").value.trim();
+  if (val === "0408" || val === "408") {
+    audioUnlocked = true;
+    playBeep(920, 0.16);
+    document.getElementById("audioLockCard").classList.add("hidden");
+    document.getElementById("audioUnlockedBox").classList.remove("hidden");
+  } else {
+    playBeep(220, 0.2);
+    document.getElementById("audErr").textContent = DATA[lang].audWrong;
+  }
+});
+
+// Speech / Tape Playback Simulator
+function toggleVoicePlay(barsId, btnId, textSourceFn) {
+  const bars = document.getElementById(barsId);
+  const btn  = document.getElementById(btnId);
+  if (bars.classList.contains("playing")) {
+    bars.classList.remove("playing");
+    btn.textContent = lang === "tr" ? "▶ Dinle" : "▶ Play";
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    return;
+  }
+  document.querySelectorAll(".bars").forEach(b => b.classList.remove("playing"));
+  bars.classList.add("playing");
+  btn.textContent = "⏹ Stop";
+  playBeep(540, 0.08);
+
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(textSourceFn().replace(/\[.*?\]/g, ""));
+    u.lang = lang === "tr" ? "tr-TR" : "en-US";
+    u.rate = 0.96;
+    u.onend = () => {
+      bars.classList.remove("playing");
+      btn.textContent = lang === "tr" ? "▶ Dinle" : "▶ Play";
+    };
+    window.speechSynthesis.speak(u);
+  } else {
+    setTimeout(() => {
+      bars.classList.remove("playing");
+      btn.textContent = lang === "tr" ? "▶ Dinle" : "▶ Play";
+    }, 9000);
+  }
+}
+
+document.getElementById("btnPlayMemo").addEventListener("click", () =>
+  toggleVoicePlay("barsMemo", "btnPlayMemo", () => DATA[lang].vmText));
+document.getElementById("btnPlay911").addEventListener("click", () =>
+  toggleVoicePlay("bars911", "btnPlay911", () => DATA[lang].t911Text));
+document.getElementById("btnPlayInt").addEventListener("click", () =>
+  toggleVoicePlay("barsInt", "btnPlayInt", () => DATA[lang].tIntText));
+
+// Warrant Submission
+document.getElementById("btnSubmitWarrant").addEventListener("click", () => {
+  const k = document.getElementById("selKiller").value;
+  const p = document.getElementById("selProof").value;
+  const m = document.getElementById("selMotive").value;
+  const fb = document.getElementById("warrantFeedback");
+  fb.classList.remove("hidden");
+
+  if (k === "nora" && p === "wifi_watch" && m === "or7") {
+    playBeep(523, 0.14);
+    setTimeout(() => playBeep(659, 0.14), 120);
+    setTimeout(() => playBeep(784, 0.14), 240);
+    setTimeout(() => playBeep(1046, 0.35), 360);
+    fb.innerHTML = `
+      <div class="victory-banner">
+        <div style="font-size:20px; font-weight:900; color:#34d399; margin-bottom:10px;">${DATA[lang].winTitle}</div>
+        <div style="font-size:13.5px; line-height:1.6; color:#e6f4ee;">${DATA[lang].winEpilogue}</div>
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15); text-align:center;">
+          <a href="https://velunotistore.etsy.com" target="_blank" rel="noopener" style="color:#f4be4f; font-weight:900; text-decoration:none;">
+            ✦ Velunoti Mystery Collection on Etsy →
+          </a>
+        </div>
+      </div>
+    `;
+  } else {
+    playBeep(195, 0.25);
+    fb.innerHTML = `
+      <div style="background:rgba(224,72,72,0.16); border:1.5px solid #e04848; color:#fecaca; padding:13px 14px; border-radius:14px; font-size:13.5px; line-height:1.5; font-weight:700;">
+        ${DATA[lang].rejectMsg}
+      </div>
+    `;
+  }
+});
+
+function activateTab(target) {
+  ["tabPhone", "tabAudio", "tabHints", "tabSolve"].forEach(t => {
+    document.getElementById(t).classList.toggle("hidden", t !== target);
+  });
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === target);
+  });
+}
+
+// Bottom Navigation
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+});
+
+// Language Toggle
+function applyLanguage(newLang) {
+  lang = newLang;
+  document.getElementById("btnTR").classList.toggle("active", lang === "tr");
+  document.getElementById("btnEN").classList.toggle("active", lang === "en");
+  renderAll();
+}
+document.getElementById("btnTR").addEventListener("click", () => applyLanguage("tr"));
+document.getElementById("btnEN").addEventListener("click", () => applyLanguage("en"));
+
+// QR Deep-Link Route Handler (#phone, #audio, #hints, #solve + ?lang=en|tr)
+function applyUrlRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const qLang = params.get("lang");
+  if (qLang === "en" || qLang === "tr") applyLanguage(qLang);
+
+  const h = (window.location.hash || "").toLowerCase().replace("#", "");
+  const map = {
+    phone: "tabPhone", iphone: "tabPhone", whatsapp: "tabPhone",
+    audio: "tabAudio", vault: "tabAudio", ses: "tabAudio",
+    hints: "tabHints", ipucu: "tabHints",
+    solve: "tabSolve", warrant: "tabSolve", tutuklama: "tabSolve"
+  };
+  if (map[h]) activateTab(map[h]);
+}
+window.addEventListener("hashchange", applyUrlRoute);
+
+renderAll();
+applyUrlRoute();
+</script>
+</body>
+</html>
