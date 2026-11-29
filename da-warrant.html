@@ -108,6 +108,7 @@
 
     <label class="q-lbl" id="q2Lbl"></label>
     <select id="selProof"></select>
+    <label class="q-lbl" id="badgeLbl" for="badge"></label><select id="badge"></select>
 
     <label class="q-lbl" id="q3Lbl"></label>
     <select id="selMotive"></select>
@@ -129,7 +130,7 @@ const DA = {
     hdr: "Submit Felony Arrest Warrant",
     sub: "Answer all three evidentiary questions accurately to obtain a signed homicide arrest warrant from the District Attorney.",
     q1: "1. WHO MURDERED DR. JULIAN MERCER?",
-    q2: "2. WHICH FORENSIC PROOF SHATTERS THEIR ALIBI & STAGED SUICIDE?",
+    q2: "2a. Which record locates the phone when the 23:12 message was sent?",
     q3: "3. WHAT WAS THE KILLER'S TRUE MOTIVE?",
     btn: "⚖️ ISSUE ARREST WARRANT",
     killers: [
@@ -141,15 +142,7 @@ const DA = {
       ["camille", "Camille Laurent (VP Clinical Trials, Vespera Bio)"],
       ["nora", "Dr. Nora Halstead (Chief Pediatric Resident)"]
     ],
-    proofs: [
-      ["", "— Select Primary Forensic Proof —"],
-      ["ledger", "Highlighted $680,000 deficit in the Children's Heart Gala ledger"],
-      ["insurance", "Expiration of the $2.5M life insurance suicide clause on October 10"],
-      ["keycard_david", "Master Keycard #M-09 unlocking Suite 408 at 22:02"],
-      ["bar_chlor", "Lounge bar argument + 4% Chlorhexidine surgical scrub protocol"],
-      ["zolpidem_rx", "Active liquid Zolpidem prescription #RX-9041 + FDA valve dispute"],
-      ["wifi_watch", "Watch 22:38 cardiac arrest + 23:12 text sent via METRO_HOSP_STAFF_WIFI + Valet Stub #0891 (7KPV-412) + Intern Samir on CCTV"]
-    ],
+    proofs: [["", "Select a record"], ["valet", "Valet stub"], ["toll", "Bridge toll record"], ["wifi_watch", "Phone Wi-Fi log"], ["lock", "Suite lock audit"]],
     motives: [
       ["", "— Select Primary Motive —"],
       ["embezzle", "Silencing Julian before Monday's charity audit"],
@@ -166,10 +159,10 @@ const DA = {
     neutralTitle: "📂 OFFICIAL CASE RECONSTRUCTION & SOLUTION",
     solutionHtml: `
       <p style="margin-bottom:10px;"><strong>THE KILLER: DR. NORA HALSTEAD (Chief Pediatric Cardiac Resident)</strong></p>
-      <p style="margin-bottom:10px;"><strong>1. THE SECRET MOTIVE (2024 OR-7 COVER-UP):</strong> For two years, Dr. Julian Mercer blamed himself for 7-year-old Lily Chen's death in Operating Room 7 (4719 iPhone PIN = Floor <strong>4</strong> + OR-<strong>7</strong> + March <strong>19</strong>). On Oct 13, retired nurse Martha Bell sent Julian the saved thermal paper backup proving Nora (login NH-44) manually keyed a lethal 10x perfusion bolus while impaired on stimulants and let Julian take the blame. Julian summoned Nora to Suite 408 at 22:15 to force an 8:00 AM confession.</p>
+      <p style="margin-bottom:10px;"><strong>1. THE SECRET MOTIVE (2024 OR-7 COVER-UP):</strong> For two years, Dr. Julian Mercer blamed himself for 7-year-old Lily Chen's death in Operating Room 7 (4719 iPhone PIN = Floor <strong>4</strong> + OR-<strong>7</strong> + March <strong>19</strong>). On Oct 13, retired nurse Martha Bell sent Julian the saved thermal paper backup proving Nora (login NH-44) manually keyed a lethal 10x perfusion bolus while impaired on stimulants and let Julian take the blame. At 21:48 Julian summoned Nora to Suite 408 for 22:15 to force an 8:00 AM confession.</p>
       <p style="margin-bottom:10px;"><strong>2. THE FAKED HOSPITAL ALIBI &amp; VALET TRAIL:</strong> At 21:55 on WhatsApp, Nora tricked tall (5'10"), left-handed intern <strong>Samir Patel</strong> (wearing white running sneakers!) into putting on her burgundy scrub coat and swiping her RFID badge (#NH-44) at 22:18 &amp; 22:41 on hospital CCTV—while petite (5'4") Nora drove her Silver Mazda CX-5 (7KPV-412) to the hotel in a hooded rain slicker (CAM-EXT-01 + crumpled Valet Stub #0891: 22:11–22:46).</p>
       <p style="margin-bottom:10px;"><strong>3. THE LETHAL MISTAKES:</strong> Julian opened Suite 408 for Nora at 22:16. Wearing hospital nitrile gloves carrying traces of <strong>4% Chlorhexidine scrub</strong> (to which Julian was deathly allergic!), Nora spiked his bourbon with Zolpidem drops and typed a fake farewell note at 22:36 using <strong>American spelling</strong> (<em>apologize, theater, color, gray, dishonor</em>) instead of Oxford-educated Julian's lifelong British spelling.</p>
-      <p><strong>4. THE DIGITAL SMOKING GUN:</strong> Julian's Apple Watch recorded complete cardiac arrest (0 BPM) at <strong>22:38:14</strong>. Nora took his iPhone out of Suite 408 at 22:42, drove back to Metro Hospital's underground garage, and sent herself the fake <strong>23:12</strong> WhatsApp goodbye text—unaware that Julian's iPhone automatically connected to <strong>METRO_HOSP_STAFF_WIFI</strong>, proving his phone was at the hospital 34 minutes after his heart stopped in Suite 408!</p>
+      <p><strong>4. THE DIGITAL SMOKING GUN:</strong> Julian's Apple Watch recorded complete cardiac arrest (0 BPM) at <strong>22:38:14</strong>. Nora took his iPhone out of Suite 408 at 22:42, drove back to Metro Hospital's underground garage, and sent herself the fake <strong>23:12</strong> WhatsApp goodbye text—unaware that Julian's iPhone automatically connected to <strong>METRO_HOSP_STAFF_WIFI</strong>, proving his phone was at the hospital 34 minutes after his heart stopped in Suite 408! Security received the phone at the B2 pay station at 00:18 on October 15. It was sealed as D-01 at 00:32 and imaged as D-01-A at 01:10.</p>
     `,
     etsyBtn: "✦ Explore More Detective Case Files on Etsy →"
   },
@@ -180,7 +173,7 @@ const DA = {
     hdr: "Nihai Tutuklama Emrini Düzenle",
     sub: "Başsavcılığın tutuklama emrini onaylaması ve resmi çözüm tutanağını açması için 3 soruyu da kanıtlara dayanarak yanıtlayın.",
     q1: "1. DR. JULIAN MERCER'I KİM ÖLDÜRDÜ?",
-    q2: "2. KATİLİN BEYANINI VE İNTİHAR SÜSÜNÜ ÇÖKERTEN KESİN KANIT NEDİR?",
+    q2: "2a. Saat 23:12’de telefonun yerini hangi kayıt gösteriyor?",
     q3: "3. CİNAYETİN GERÇEK SEBEBİ (MOTİVASYON) NEDİR?",
     btn: "⚖️ TUTUKLAMA EMRİ VER",
     killers: [
@@ -192,15 +185,7 @@ const DA = {
       ["camille", "Camille Laurent (Vespera Bio Klinik Araştırmalar Bşk. Yrd.)"],
       ["nora", "Dr. Nora Halstead (Çocuk Kalp Cerrahisi Başasistanı)"]
     ],
-    proofs: [
-      ["", "— Kesin Fiziksel / Dijital Kanıtı Seçin —"],
-      ["ledger", "Vakıf muhasebe defterinde sarı kalemle işaretlenmiş 680.000$ açık"],
-      ["insurance", "2,5 Milyon $'lık hayat sigortası intihar istisnasının 10 Ekim'de dolması"],
-      ["keycard_david", "#M-09 Ana Bakım Kartının saat 22:02'de Süit 408'i açması"],
-      ["bar_chlor", "Lobi barda tartışma + %4 Klorheksidin cerrahi el yıkama solüsyonu"],
-      ["zolpidem_rx", "#RX-9041 sıvı Zolpidem reçetesi + FDA kalp kapağı anlaşmazlığı"],
-      ["wifi_watch", "Apple Watch 22:38 kalp durması + 23:12 mesajının METRO_HOSP_STAFF_WIFI ağından atılması + Vale Fişi #0891 (7KPV-412) + CCTV'deki beyaz spor ayakkabılı stajyer Samir"]
-    ],
+    proofs: [["", "Belge seçin"], ["valet", "Vale koçanı"], ["toll", "Köprü geçişi"], ["wifi_watch", "Telefonun Wi-Fi günlüğü"], ["lock", "Oda kilit kaydı"]],
     motives: [
       ["", "— Cinayet Motivasyonunu Seçin —"],
       ["embezzle", "Pazartesi günkü denetim öncesi 680.000$ zimmeti gizlemek"],
@@ -217,10 +202,10 @@ const DA = {
     neutralTitle: "📂 RESMİ OLAY ÇÖZÜMÜ VE KANIT ÖZETİ",
     solutionHtml: `
       <p style="margin-bottom:10px;"><strong>GERÇEK KATİL: DR. NORA HALSTEAD (Başasistan Cerrah)</strong></p>
-      <p style="margin-bottom:10px;"><strong>1. GİZLİ SEBEP (2024 OR-7 ÖRTBASI):</strong> Dr. Julian Mercer iki yıl boyunca 7 yaşındaki Lily Chen'in OR-7'deki ölümünden kendini sorumlu tuttu (4719 iPhone şifresi = <strong>4.</strong> Kat + <strong>OR-7</strong> + <strong>19</strong> Mart). Ancak 13 Ekim'de emekli hemşire Martha Bell, dijital sistem sıfırlanmadan önce basılan kağıt dökümü Julian'a gönderdi: Uyarıcı hap etkisindeki Nora (NH-44) pompaya 10 kat ölümcül doz girmiş ve suçu hocasının vicdanına yıkmıştı! Julian 22:15'te Nora'yı odaya çağırıp sabah 08:00'de savcılığa itiraf etmesini şart koştu.</p>
+      <p style="margin-bottom:10px;"><strong>1. GİZLİ SEBEP (2024 OR-7 ÖRTBASI):</strong> Dr. Julian Mercer iki yıl boyunca 7 yaşındaki Lily Chen'in OR-7'deki ölümünden kendini sorumlu tuttu (4719 iPhone şifresi = <strong>4.</strong> Kat + <strong>OR-7</strong> + <strong>19</strong> Mart). Ancak 13 Ekim'de emekli hemşire Martha Bell, dijital sistem sıfırlanmadan önce basılan kağıt dökümü Julian'a gönderdi: Uyarıcı hap etkisindeki Nora (NH-44) pompaya 10 kat ölümcül doz girmiş ve suçu hocasının vicdanına yıkmıştı! Julian 21:48’de gönderdiği mesajla Nora’yı 22:15 için odaya çağırıp sabah 08:00'de savcılığa itiraf etmesini şart koştu.</p>
       <p style="margin-bottom:10px;"><strong>2. SAHTE HASTANE BEYANI &amp; VALE İZİ:</strong> Nora saat 21:55'te WhatsApp grubundan uzun boylu (178 cm), solak ve <strong>beyaz spor ayakkabılı</strong> stajyer <strong>Samir Patel</strong>'e kendi bordo önlüğünü giydirip 22:18 ve 22:41'de yaka kartını (#NH-44) okutturdu. Kendisi ise yağmurluk kapüşonuyla Gümüş Mazda CX-5 (7KPV-412) aracına binip otele geldi (CAM-EXT-01 dış kamera + çöpte bulunan buruşuk Vale Fişi #0891: 22:11–22:46).</p>
       <p style="margin-bottom:10px;"><strong>3. FİZİKSEL &amp; DİLSEL HATALAR:</strong> Julian 22:16'da kapıyı Nora'ya içeriden açtı. Nora maktulün burbonuna sıvı Zolpidem damlattı, üzerinde hastane <strong>%4 Klorheksidin</strong> kalıntısı bulunan cerrahi eldivenle MacBook'ta (Julian'ın Oxford İngiliz imlası yerine <strong>Amerikan imlasıyla</strong>!) 22:36'da sahte veda notu yazdı.</p>
-      <p><strong>4. KUSURSUZ PLANI ÇÖKERTEN DİJİTAL İZ:</strong> Julian'ın kalbi Apple Watch kaydına göre tam <strong>22:38:14</strong>'te durdu. Nora 22:42'de Julian'ın telefonunu cebine atıp hastaneye döndü ve saat <strong>23:12</strong>'de hastane otoparkında Julian'ın telefonundan kendine sahte veda mesajı attı—ancak telefon o sırada otomatik olarak <strong>METRO_HOSP_STAFF_WIFI</strong> ağına bağlanarak katili ele verdi!</p>
+      <p><strong>4. KUSURSUZ PLANI ÇÖKERTEN DİJİTAL İZ:</strong> Julian'ın kalbi Apple Watch kaydına göre tam <strong>22:38:14</strong>'te durdu. Nora 22:42'de Julian'ın telefonunu cebine atıp hastaneye döndü ve saat <strong>23:12</strong>'de hastane otoparkında Julian'ın telefonundan kendine sahte veda mesajı attı—ancak telefon o sırada otomatik olarak <strong>METRO_HOSP_STAFF_WIFI</strong> ağına bağlanarak telefonun yerini kaydetti. 15 Ekim 00:18’de B2 ödeme noktasında güvenliğe teslim edilen cihaz 00:32’de D-01 olarak mühürlendi. 01:10’da D-01-A adli kopyası alındı.</p>
     `,
     etsyBtn: "✦ Diğer Dedektiflik Oyunları İçin Etsy Sayfamıza Göz Atın →"
   }
@@ -267,7 +252,7 @@ document.getElementById("btnSubmit").addEventListener("click", () => {
   const fb = document.getElementById("feedbackArea");
   fb.classList.remove("hidden");
 
-  if (k === "nora" && p === "wifi_watch" && m === "or7") {
+  if (k === "nora" && p === "wifi_watch" && document.getElementById("badge").value === "shift" && m === "or7") {
     tone(523, 0.12);
     setTimeout(() => tone(659, 0.12), 110);
     setTimeout(() => tone(784, 0.12), 220);
@@ -304,6 +289,8 @@ function renderAll() {
   document.getElementById("btnSubmit").textContent = c.btn;
   fillSelect("selKiller", c.killers);
   fillSelect("selProof", c.proofs);
+  document.getElementById("badgeLbl").textContent = lang === "tr" ? "2b. Kartın hastanede kimde olduğunu hangi belge açıklıyor?" : "2b. Which record explains who carried the badge at the hospital?";
+  fillSelect("badge", lang === "tr" ? [["","Belge seçin"],["toll","Köprü geçişi"],["shift","Nöbet grubu yazışması"],["valet","Vale koçanı"],["memo","Sesli not"]] : [["","Select a record"],["toll","Bridge toll record"],["shift","Shift group messages"],["valet","Valet stub"],["memo","Voice memo"]]);
   fillSelect("selMotive", c.motives);
   document.getElementById("feedbackArea").classList.add("hidden");
 }
