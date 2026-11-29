@@ -205,7 +205,6 @@
     margin-top: 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,0.45);
     font-family: var(--mono); font-size: 10.5px; color: #a5f3fc; line-height: 1.45; border-left: 3px solid var(--fbi-gold);
   }
-  .net-drawer.sus { border-left-color: var(--crimson); color: #fecaca; background: rgba(127,29,29,0.48); }
 
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
   .audio-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
@@ -393,7 +392,7 @@ const COPY = {
     waSub: "Forensic Extraction · Tap 'ⓘ Net Info' on any message for router/cell metadata",
     vmTag: "UNSENT VOICE MEMO DRAFT · LOCAL STORAGE",
     vmTitle: "Oct 14, 2026 · 21:42 — 'Before Tomorrow's Gala'",
-    vmText: "“Julian Mercer recording at 9:42 PM. For two years I blamed myself for little Lily Chen's death in Operating Room 7... Last night retired nurse Martha Bell sent me the paper backup from the perfusion pump before the digital memory was wiped. My scalpel didn't fail—someone I trusted overrode the pump to ten times the lethal dose and let me carry the guilt. They're coming to Suite 408 at 10:15 PM. Either they confess to the Medical Board and the Prosecutor at 8:00 AM tomorrow, or I hand this file over myself.”",
+    vmText: "Julian Mercer. Recording at 9:42 PM. For two years, I blamed myself for little Lily Chen's death in Operating Room 7. Last night, Martha Bell, a retired nurse, sent me a paper copy of the perfusion pump log. It was printed before the digital records were wiped. The log shows that someone I trusted set the pump to ten times the intended dose. They let me carry the guilt. They're coming to Suite 408 at 10:15 PM. Either they confess to the Medical Board and the prosecutor at 8:00 AM tomorrow, or I hand this file over myself.",
     hlEye: "APPLE WATCH SERIES 9 + iOS NETWORK TELEMETRY",
     hlTitle: "Oct 14, 2026 — Synchronized Biometric & Wi-Fi Log",
     healthLogs: [
@@ -412,72 +411,72 @@ const COPY = {
     audErr: "ACCESS DENIED: Incorrect 4-digit security PIN.",
     t1Eye: "RECORDING #A-01 · HARBORVIEW 911 EMERGENCY DISPATCH",
     t1Title: "Oct 14, 2026 · 23:40:12 — Caller: Dr. Nora Halstead",
-    t1Text: "DISPATCHER: 911, what is the address of your emergency?\nDR. NORA HALSTEAD [Sobbing]: Harborview Grand Hotel, Suite 408! Please send paramedics! It's Dr. Julian Mercer—he's cold, he's not breathing! He texted me a goodbye message at 11:12 PM while I was on ICU duty at Metro Hospital, I drove straight over and had maintenance unlock the door... Oh God, there's a suicide note typed right on his laptop!",
+    t1Text: "DISPATCHER: 911. What is the address of your emergency?\nDR. NORA HALSTEAD: Harborview Grand Hotel. Suite 408. Please, send paramedics! It's Dr. Julian Mercer. He's cold. He's not breathing. He texted me a goodbye message at 11:12 PM. I was on ICU duty at Metro Hospital. I drove straight over and had maintenance unlock the door. Oh God, there's a suicide note open on his laptop.",
     t2Eye: "RECORDING #A-02 · 4TH FLOOR SERVICE CORRIDOR INTERCOM",
     t2Title: "Oct 14, 2026 · 22:03:40 — Suite 408 Threshold",
-    t2Text: "[Door unlatches. Heavy rain audible from corridor window.]\nDR. MERCER: Come in for a moment, David. Please.\nDAVID CHEN: Dr. Mercer, if Capt. Miller or hotel management sees my master keycard logged on your door, I'll be fired...\nDR. MERCER [Voice breaking]: Take this cashier's check—$150,000 for Lily's scholarship fund. And look me in the eye, David: I now know that Lily's death in OR-7 was NOT an accident, and it wasn't my surgical error. The pump log shows the wrong dose. By 9:00 AM tomorrow, I swear the truth will be in the Prosecutor's hands.\nDAVID CHEN [Choked whisper]: You're telling the truth... Thank you, Doctor. Goodnight. [Door latches & deadbolts from inside at 22:08:04.]",
+    t2Text: "[Door unlatches. Heavy rain audible from the corridor window.]\nDR. MERCER: Come in for a moment, David. Please.\nDAVID CHEN: Dr. Mercer, if Captain Miller or hotel management sees my master keycard logged on your door, I'll be fired...\nDR. MERCER: Take this cashier's check. $150,000 for Lily's scholarship fund. Look me in the eye, David. I know what happened to Lily in Operating Room 7. The pump log shows the wrong dose. By 9:00 AM tomorrow, I swear the truth will be in the prosecutor's hands.\nDAVID CHEN: You're telling the truth. Thank you, Doctor. Goodnight.\n[Door latches and deadbolts from inside at 22:08:04.]",
     t3Eye: "RECORDING #A-03 · HOTEL LOBBY LOUNGE BAR SECURITY AUDIO",
     t3Title: "Oct 14, 2026 · 21:44:18 — Harborview Ground-Floor Lounge",
-    t3Text: "DR. VICTOR STERLING [Heavily slurred]: Twenty-two years I built that department, Julian, and you want the Board to strip my privileges on Friday?! Pour me another double Macallan!\nBARTENDER (M. TORRES): Easy, Dr. Sterling, you can barely stand. Dr. Mercer already went upstairs twenty minutes ago. Give me your BMW keys—I'm calling an Uber to take you home to Northshore right now.\nDR. STERLING [Groaning]: Fine... call the damn car.",
+    t3Text: "[Low lounge-bar ambience.]\nDR. VICTOR STERLING: Twenty-two years I built that department, Julian, and you want the board to strip my privileges on Friday?! Pour me another double Macallan!\nBARTENDER (M. TORRES): Easy, Dr. Sterling. You can barely stand. Dr. Mercer already went upstairs twenty minutes ago. Give me your BMW keys. I'm calling an Uber to take you home to Northshore right now.\nDR. STERLING: Fine. Call the damn car.",
     chats: [
       {
         id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
         snip: "Forgive me Nora. I cannot carry this dishonor...",
         msgs: [
-          { out: true, t: "Oct 14 · 17:20", txt: "Nora, tomorrow evening at the Foundation Gala it will be my honour to announce your fellowship. Your surgical colour charts were spotless.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)", sus: false },
-          { out: false, t: "Oct 14 · 17:24", txt: "Thank you so much, Julian! I owe my entire career to you. I'm covering Pediatric ICU at Metro tonight, see you bright and early!", net: "Cell: Metro Hospital Sector #M-02", sus: false },
-          { out: true, t: "Oct 14 · 21:48", txt: "Nora. Hand off your pager for 30 minutes and come to Suite 408 at 22:15 sharp. I have the paper pump log from OR-7. Do not make me call the police tonight.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)", sus: false },
-          { out: true, t: "Oct 14 · 23:12", txt: "Forgive me Nora. I apologize for everything. Since little Lily died in my operating theater, the color of my world has been gray. I cannot carry this dishonor.", net: "⚠️ Auto-Connected Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hospital Underground Garage B2)", sus: true }
+          { out: true, t: "Oct 14 · 17:20", txt: "Nora, tomorrow evening at the Foundation Gala it will be my honour to announce your fellowship. Your surgical colour charts were spotless.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
+          { out: false, t: "Oct 14 · 17:24", txt: "Thank you so much, Julian! I owe my entire career to you. I'm covering Pediatric ICU at Metro tonight, see you bright and early!", net: "Cell: Metro Hospital Sector #M-02" },
+          { out: true, t: "Oct 14 · 21:48", txt: "Nora. Hand off your pager for 30 minutes and come to Suite 408 at 22:15 sharp. I have the paper pump log from OR-7. Do not make me call the police tonight.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
+          { out: true, t: "Oct 14 · 23:12", txt: "Forgive me Nora. I apologize for everything. Since little Lily died in my operating theater, the color of my world has been gray. I cannot carry this dishonor.", net: "Auto-Connected Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hospital Underground Garage B2)" }
         ]
       },
       {
         id: "martha", name: "Martha Bell (Ret. OR Nurse)", color: "#2d6a4f", initials: "MB", time: "Oct 13",
         snip: "Dr. Mercer, I kept the OR-7 paper pump tape...",
         msgs: [
-          { out: false, t: "Oct 13 · 21:14", txt: "Dr. Mercer, my conscience won't let me sleep anymore. Before the power reset wiped the digital memory during Lily Chen's surgery on March 19, the thermal paper backup printed out in my locker.", net: "Cell: Northside Residential #N-11", sus: false },
-          { out: false, t: "Oct 13 · 21:16", txt: "Look at the override code: YOU didn't cause Lily's shock. Resident login 'NH-44' (Dr. Nora Halstead) manually keyed a 10x potassium/perfusion bolus! Her hands were shaking from amphetamines all shift!", net: "Cell: Northside Residential #N-11", sus: true },
-          { out: true, t: "Oct 13 · 21:30", txt: "Dear God, Martha... Keep that printout safe. I am confronting her tomorrow night before the Gala and taking this straight to the District Attorney.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+          { out: false, t: "Oct 13 · 21:14", txt: "Dr. Mercer, my conscience won't let me sleep anymore. Before the power reset wiped the digital memory during Lily Chen's surgery on March 19, the thermal paper backup printed out in my locker.", net: "Cell: Northside Residential #N-11" },
+          { out: false, t: "Oct 13 · 21:16", txt: "Look at the override code: YOU didn't cause Lily's shock. Resident login 'NH-44' (Dr. Nora Halstead) manually keyed a 10x potassium/perfusion bolus! Her hands were shaking from amphetamines all shift!", net: "Cell: Northside Residential #N-11" },
+          { out: true, t: "Oct 13 · 21:30", txt: "Dear God, Martha... Keep that printout safe. I am confronting her tomorrow night before the Gala and taking this straight to the District Attorney.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "group", name: "Pediatric ICU Night Shift", color: "#1d4e89", initials: "IC", time: "22:42",
         snip: "Samir: Swiped your badge at 22:18 & 22:41!",
         msgs: [
-          { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 21:55", txt: "@Samir Patel Hey Samir, my knee is killing me—I'm lying down in Call Room B for 45 mins, please don't knock. Grab my burgundy scrub coat & RFID badge off the hook and pull the heparin trays from Floor 3 Supply at 22:15 and 22:40 for me?", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true },
-          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 21:57", txt: "On it Chief! Put your coat on over my hoodie so the pockets hold the vials, heading down in my sneakers now.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: false },
-          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 22:42", txt: "All set Dr. Halstead! Swiped your badge at 22:18 and 22:41 and hung your coat & badge back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true }
+          { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 21:55", txt: "@Samir Patel Hey Samir, my knee is killing me—I'm lying down in Call Room B for 45 mins, please don't knock. Grab my burgundy scrub coat & RFID badge off the hook and pull the heparin trays from Floor 3 Supply at 22:15 and 22:40 for me?", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 21:57", txt: "On it Chief! Put your coat on over my hoodie so the pockets hold the vials, heading down in my sneakers now.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 22:42", txt: "All set Dr. Halstead! Swiped your badge at 22:18 and 22:41 and hung your coat & badge back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
         ]
       },
       {
         id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "21:32",
         snip: "Victor, go home in an Uber. My audit stands.",
         msgs: [
-          { out: false, t: "Oct 14 · 20:55", txt: "Julian, I'm downstairs in the Harborview Lounge bar. If you submit that mortality review to the Board on Friday morning, my surgical career is finished. Come down and talk to me man-to-man!", net: "Wi-Fi: Harborview_Guest_5G (Lobby)", sus: false },
-          { out: true, t: "Oct 14 · 21:32", txt: "Victor, I saw you at the bar five minutes ago—you've had four scotches and can barely stand. Let the bartender put you in an Uber. Falsifying patient outcomes is unforgivable.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)", sus: false }
+          { out: false, t: "Oct 14 · 20:55", txt: "Julian, I'm downstairs in the Harborview Lounge bar. If you submit that mortality review to the Board on Friday morning, my surgical career is finished. Come down and talk to me man-to-man!", net: "Wi-Fi: Harborview_Guest_5G (Lobby)" },
+          { out: true, t: "Oct 14 · 21:32", txt: "Victor, I saw you at the bar five minutes ago—you've had four scotches and can barely stand. Let the bartender put you in an Uber. Falsifying patient outcomes is unforgivable.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" }
         ]
       },
       {
         id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "20:38",
         snip: "Boarding BA-214 to London now. Our lawyers...",
         msgs: [
-          { out: false, t: "Oct 14 · 19:10", txt: "Julian, please reconsider. A $500,000 research grant to your foundation solves everything—filing an FDA alert on the P7 valve tonight will tank Vespera's $140M IPO on Tuesday!", net: "Cell: Highway Airport Corridor", sus: false },
-          { out: true, t: "Oct 14 · 19:18", txt: "What we once shared doesn't buy my silence, Camille. Children's lives depend on those valves.", net: "Wi-Fi: Harborview_Guest_5G", sus: false },
-          { out: false, t: "Oct 14 · 20:38", txt: "Fine. I just cleared TSA at Gate C14—boarding Flight BA-214 to London Heathrow right now. Vespera's legal team will see you Monday.", net: "Wi-Fi: Intl_Airport_TerminalC_Free", sus: false }
+          { out: false, t: "Oct 14 · 19:10", txt: "Julian, please reconsider. A $500,000 research grant to your foundation solves everything—filing an FDA alert on the P7 valve tonight will tank Vespera's $140M IPO on Tuesday!", net: "Cell: Highway Airport Corridor" },
+          { out: true, t: "Oct 14 · 19:18", txt: "What we once shared doesn't buy my silence, Camille. Children's lives depend on those valves.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: false, t: "Oct 14 · 20:38", txt: "Fine. I just cleared TSA at Gate C14—boarding Flight BA-214 to London Heathrow right now. Vespera's legal team will see you Monday.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
         ]
       },
       {
         id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "21:05",
         snip: "Monday 12:00 PM sharp. Don't fail me.",
         msgs: [
-          { out: false, t: "Oct 14 · 20:50", txt: "Julian, I saw you highlight the $680k bridge transfer. Please—my commercial closing clears Monday morning. Give me 72 hours to wire every cent back before going to the auditors!", net: "Wi-Fi: Harborview_Guest_5G", sus: false },
-          { out: true, t: "Oct 14 · 21:05", txt: "Monday at 12:00 noon sharp, Marcus. Not one minute later. Drive safe across the bridge.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+          { out: false, t: "Oct 14 · 20:50", txt: "Julian, I saw you highlight the $680k bridge transfer. Please—my commercial closing clears Monday morning. Give me 72 hours to wire every cent back before going to the auditors!", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "Oct 14 · 21:05", txt: "Monday at 12:00 noon sharp, Marcus. Not one minute later. Drive safe across the bridge.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "22:48",
         snip: "I'm still at Claire's in Westside. Can we talk...",
         msgs: [
-          { out: false, t: "Oct 14 · 22:48", txt: "Julian, I've been out here at my sister's in Westside all evening thinking about us. Forget the lawyers—can we talk after your gala tomorrow?", net: "Cell: Westside Tower #W-19 (18 mi W) · Status: Unread", sus: false }
+          { out: false, t: "Oct 14 · 22:48", txt: "Julian, I've been out here at my sister's in Westside all evening thinking about us. Forget the lawyers—can we talk after your gala tomorrow?", net: "Cell: Westside Tower #W-19 (18 mi W) · Status: Unread" }
         ]
       }
     ]
@@ -501,7 +500,7 @@ const COPY = {
     waSub: "Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun",
     vmTag: "KAYDEDİLMİŞ TASLAK SES NOTU · CİHAZ HAFIZASI",
     vmTitle: "14 Ekim 2026 · 21:42 — 'Yarınki Galadan Önce'",
-    vmText: "“Ben Dr. Julian Mercer, saat 21:42. İki yıldır küçük Lily Chen'in 7 numaralı ameliyathanedeki ölümünden kendimi sorumlu tuttum... Ancak dün gece emekli hemşire Martha Bell'in gönderdiği kağıt pompa dökümü her şeyi değiştirdi. Benim neşterim hata yapmamış; güvendiğim biri dozu 10 katına çıkarıp dijital kaydı sıfırlamış. Saat 22:15'te Oda 408'e gelecek. Ya yarın sabah 08:00'de Tıp Kurulu'na ve Başsavcılığa kendisi itiraf edecek ya da dosyayı bizzat teslim edeceğim.”",
+    vmText: "Ben Julian Mercer, saat 21.42. İki yıl boyunca küçük Lily Chen’in 7 numaralı ameliyathanede ölmesinden kendimi sorumlu tuttum. Dün gece emekli hemşire Martha Bell bana kalp-akciğer pompasının kayıt dökümünü gönderdi. Dijital kayıtlar silinmeden önce kâğıda basılmış. Dökümde her şey yazıyor. Güvendiğim biri pompaya verilmesi gereken dozun 10 katını girmiş. Ben de iki yıl boyunca suçu kendimde aradım. Saat 22.15’te 408 numaralı süite gelecek. Ya yarın sabah saat 8’de tıp kuruluna ve savcıya itiraf eder ya da dosyayı bizzat teslim ederim.",
     hlEye: "APPLE WATCH SERIES 9 + iOS AĞ TELEMETRİSİ",
     hlTitle: "14 Ekim 2026 — Senkronize Biyometrik & Wi-Fi Kaydı",
     healthLogs: [
@@ -520,72 +519,72 @@ const COPY = {
     audErr: "ERİŞİM REDDEDİLDİ: Hatalı 4 haneli kasa şifresi.",
     t1Eye: "KAYIT #A-01 · HARBORVIEW 911 ACİL ÇAĞRI MERKEZİ",
     t1Title: "14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead",
-    t1Text: "OPERATÖR: 911 Acil, adresiniz nedir?\nDR. NORA HALSTEAD [Hıçkırarak]: Harborview Grand Otel, Süit 408! Lütfen ambulans gönderin! Dr. Julian Mercer koltuğunda buz gibi, nefes almıyor! Metro Hastanesi'nde yoğun bakım nöbetindeyken saat 23:12'de bana veda mesajı attı, hemen arabayla gelip bakım şefine kapıyı açtırdım... Tanrım, laptopunda intihar notu açık duruyor!",
+    t1Text: "OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.",
     t2Eye: "KAYIT #A-02 · 4. KAT SERVİS KORİDORU İNTERKOM KAYDI",
     t2Title: "14 Ekim 2026 · 22:03:40 — Süit 408 Kapı Önü",
-    t2Text: "[Kapı açılır. Koridor penceresinden yağmur sesi gelir.]\nDR. MERCER: Bir dakika içeri gel David, lütfen.\nDAVID CHEN: Doktor Bey, ana bakım kartımın kapınızda okunduğunu görürlerse beni işten atarlar...\nDR. MERCER [Sesi titreyerek]: Bu 150.000 dolarlık banka çekini Lily'nin burs fonu için kabul et. Ve gözlerimin içine bak David: Artık biliyorum ki kızın Lily'nin OR-7'deki ölümü kaza ya da benim cerrahi hatam değilmiş. Pompa kaydında yanlış doz var. Yemin ederim yarın sabah 09:00'da gerçek Başsavcının masasında olacak.\nDAVID CHEN [Boğuk sesle]: Doğru söylüyorsunuz... Sağ olun Doktor Bey. İyi geceler. [22:08:04'te kapı içeriden mandallanarak kapanır.]",
+    t2Text: "[Kapı açılır. Koridor penceresinden yağmur sesi gelir.]\nDR. MERCER: Bir dakika içeri gelir misin, David? Lütfen.\nDAVID CHEN: Doktor Bey, Yüzbaşı Miller ya da otel yönetimi ana kartımı kapınızda okuttuğumu görürse beni işten atarlar.\nDR. MERCER: Bu banka çekini al. 150 bin dolar. Lily’nin burs fonu için. Gözlerime bak, David. 7 numaralı ameliyathanede Lily’ye ne olduğunu artık biliyorum. Pompa kaydında dozun yanlış girildiği yazıyor. Yemin ederim, yarın sabah saat 9’a kadar bu kayıt savcının elinde olacak.\nDAVID CHEN: Doğru söylüyorsunuz. Teşekkür ederim, Doktor Bey. İyi geceler.\n[Kapı kapanır ve içeriden sürgülenir. Saat 22:08:04.]",
     t3Eye: "KAYIT #A-03 · OTEL LOBİ BAR GÜVENLİK MİKROFONU",
     t3Title: "14 Ekim 2026 · 21:44:18 — Harborview Zemin Kat Lounge",
-    t3Text: "DR. VICTOR STERLING [Dili dolanarak]: Yirmi iki yılımı o cerrahi bölümüne verdim! Julian cuma sabahı kurulda yetkimi iptal ettirecekmiş ha?! Bir duble viski daha ver!\nBARMEN (M. TORRES): Sakin olun Dr. Sterling, ayakta duramıyorsunuz. Dr. Mercer yirmi dakika önce odasına çıktı. Verin BMW'nizin anahtarını—sizi Kuzey Yakası'ndaki evinize götürmesi için Uber çağırıyorum.\nDR. STERLING [Homurdanarak]: Tamam... çağır şu kahrolası aracı.",
+    t3Text: "[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı.",
     chats: [
       {
         id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
         snip: "Affet beni Nora. Bu utancı taşıyamam...",
         msgs: [
-          { out: true, t: "14 Eki · 17:20", txt: "Nora, yarınki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. [İngilizce aslı Oxford imlasıyla: 'honour' ve 'colour']", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)", sus: false },
-          { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, kariyerimi size borçluyum. Bu gece Metro Çocuk Yoğun Bakım'da nöbetteyim, sabah görüşürüz!", net: "Baz: Metro Hastanesi Sektör #M-02", sus: false },
-          { out: true, t: "14 Eki · 21:48", txt: "Nora. Çağrı cihazını 30 dakikalığına devret ve tam 22:15'te Süit 408'e gel. OR-7 kağıt pompa dökümü elimde. Bu gece beni polisi aramak zorunda bırakma.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)", sus: false },
-          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. [İngilizce metin Amerikan imlasıyla: 'apologize', 'theater', 'color', 'gray', 'dishonor'!]", net: "⚠️ Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)", sus: true }
+          { out: true, t: "14 Eki · 17:20", txt: "Nora, yarınki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. [İngilizce aslı Oxford imlasıyla: 'honour' ve 'colour']", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
+          { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, kariyerimi size borçluyum. Bu gece Metro Çocuk Yoğun Bakım'da nöbetteyim, sabah görüşürüz!", net: "Baz: Metro Hastanesi Sektör #M-02" },
+          { out: true, t: "14 Eki · 21:48", txt: "Nora. Çağrı cihazını 30 dakikalığına devret ve tam 22:15'te Süit 408'e gel. OR-7 kağıt pompa dökümü elimde. Bu gece beni polisi aramak zorunda bırakma.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
+          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. [İngilizce metin Amerikan imlasıyla: 'apologize', 'theater', 'color', 'gray', 'dishonor'!]", net: "Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)" }
         ]
       },
       {
         id: "martha", name: "Martha Bell (Emekli Hemşire)", color: "#2d6a4f", initials: "MB", time: "13 Eki",
         snip: "Dr. Mercer, OR-7 kağıt pompa çıktısını sakladım...",
         msgs: [
-          { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, vicdanım artık elvermiyor. 19 Mart 2024'te Lily Chen ameliyatında dijital hafıza sıfırlanmadan önce termal kağıt yedeği dolabımda basılmıştı.", net: "Baz: Kuzey Yakası #N-11", sus: false },
-          { out: false, t: "13 Eki · 21:16", txt: "Şu koda bakın: Çocuğu şoka sokan siz değilsiniz! Sisteme 'NH-44' koduyla giren Dr. Nora Halstead dozu 10 katına çıkarmış! O gece amfetamin almıştı, elleri titriyordu!", net: "Baz: Kuzey Yakası #N-11", sus: true },
-          { out: true, t: "13 Eki · 21:30", txt: "Aman Tanrım Martha... O çıktıyı sakla. Yarın gece galadan önce yüzleşip sabah Başsavcılığa teslim edeceğim.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+          { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, vicdanım artık elvermiyor. 19 Mart 2024'te Lily Chen ameliyatında dijital hafıza sıfırlanmadan önce termal kağıt yedeği dolabımda basılmıştı.", net: "Baz: Kuzey Yakası #N-11" },
+          { out: false, t: "13 Eki · 21:16", txt: "Şu koda bakın: Çocuğu şoka sokan siz değilsiniz! Sisteme 'NH-44' koduyla giren Dr. Nora Halstead dozu 10 katına çıkarmış! O gece amfetamin almıştı, elleri titriyordu!", net: "Baz: Kuzey Yakası #N-11" },
+          { out: true, t: "13 Eki · 21:30", txt: "Aman Tanrım Martha... O çıktıyı sakla. Yarın gece galadan önce yüzleşip sabah Başsavcılığa teslim edeceğim.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "group", name: "Çocuk Yoğun Bakım Gece Nöbeti", color: "#1d4e89", initials: "YB", time: "22:42",
         snip: "Samir: 22:18 ve 22:41'de kartınızı okuttum hocam!",
         msgs: [
-          { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir dizim çok ağrıyor, Nöbet Odası B'de 45 dk uzanacağım, sakın kapıyı çalmayın. Askıdaki bordo önlüğümü ve RFID yaka kartımı alıp 22:15 ve 22:40'ta 3. Kat İlaç Deposu'ndan heparin tepsilerini benim adıma geçirir misin?", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true },
-          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Hemen hocam! Tüpleri taşımak için önlüğünüzü giydim, spor ayakkabılarımla iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: false },
-          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "Tamamdır Dr. Halstead! 22:18 ve 22:41'de kartınızı okutup önlüğü kapı askısına bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI", sus: true }
+          { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir dizim çok ağrıyor, Nöbet Odası B'de 45 dk uzanacağım, sakın kapıyı çalmayın. Askıdaki bordo önlüğümü ve RFID yaka kartımı alıp 22:15 ve 22:40'ta 3. Kat İlaç Deposu'ndan heparin tepsilerini benim adıma geçirir misin?", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Hemen hocam! Tüpleri taşımak için önlüğünüzü giydim, spor ayakkabılarımla iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "Tamamdır Dr. Halstead! 22:18 ve 22:41'de kartınızı okutup önlüğü kapı askısına bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
         ]
       },
       {
         id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "21:32",
         snip: "Victor, Uber'e binip evine git. Raporum kesin.",
         msgs: [
-          { out: false, t: "14 Eki · 20:55", txt: "Julian, aşağıda otelin lobi barındayım. Cuma sabahı o ölüm oranı raporunu kurula verirsen cerrahi hayatım biter. Aşağı in, yüz yüze konuşalım!", net: "Wi-Fi: Harborview_Guest_5G (Lobi)", sus: false },
-          { out: true, t: "14 Eki · 21:32", txt: "Victor, beş dakika önce seni barda gördüm—dört kadeh içmişsin, ayakta duramıyorsun. Barmen sana Uber çağırsın. Hasta verilerini çarpıtmanın affı yok.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)", sus: false }
+          { out: false, t: "14 Eki · 20:55", txt: "Julian, aşağıda otelin lobi barındayım. Cuma sabahı o ölüm oranı raporunu kurula verirsen cerrahi hayatım biter. Aşağı in, yüz yüze konuşalım!", net: "Wi-Fi: Harborview_Guest_5G (Lobi)" },
+          { out: true, t: "14 Eki · 21:32", txt: "Victor, beş dakika önce seni barda gördüm—dört kadeh içmişsin, ayakta duramıyorsun. Barmen sana Uber çağırsın. Hasta verilerini çarpıtmanın affı yok.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" }
         ]
       },
       {
         id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "20:38",
         snip: "Şu an BA-214 Londra uçağına biniyorum...",
         msgs: [
-          { out: false, t: "14 Eki · 19:10", txt: "Julian lütfen bir daha düşün. Vakfına 500.000$ bağış yapalım—P7 kalp kapağı hakkında FDA'ya uyarı gönderirsen Salı günkü 140 milyon dolarlık halka arzımız çöker!", net: "Baz: Havalimanı Otoyolu", sus: false },
-          { out: true, t: "14 Eki · 19:18", txt: "Geçmişteki yakınlığımız sessizliğimi satın alamaz Camille. Çocukların hayatı söz konusu.", net: "Wi-Fi: Harborview_Guest_5G", sus: false },
-          { out: false, t: "14 Eki · 20:38", txt: "Peki. Az önce C14 kapısında biyometrik kontrolden geçtim, BA-214 Londra uçağına biniyorum. Pazartesi avukatlarımız görüşür.", net: "Wi-Fi: Intl_Airport_TerminalC_Free", sus: false }
+          { out: false, t: "14 Eki · 19:10", txt: "Julian lütfen bir daha düşün. Vakfına 500.000$ bağış yapalım—P7 kalp kapağı hakkında FDA'ya uyarı gönderirsen Salı günkü 140 milyon dolarlık halka arzımız çöker!", net: "Baz: Havalimanı Otoyolu" },
+          { out: true, t: "14 Eki · 19:18", txt: "Geçmişteki yakınlığımız sessizliğimi satın alamaz Camille. Çocukların hayatı söz konusu.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: false, t: "14 Eki · 20:38", txt: "Peki. Az önce C14 kapısında biyometrik kontrolden geçtim, BA-214 Londra uçağına biniyorum. Pazartesi avukatlarımız görüşür.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
         ]
       },
       {
         id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "21:05",
         snip: "Pazartesi öğlen 12:00. Bir dakika bile gecikmesin.",
         msgs: [
-          { out: false, t: "14 Eki · 20:50", txt: "Julian, defterde 680 bin dolarlık transferi işaretlediğini gördüm. Yalvarırım denetçilere gitme—Pazartesi sabahı ticari satışım kapanıyor, kuruşu kuruşuna yatıracağım!", net: "Wi-Fi: Harborview_Guest_5G", sus: false },
-          { out: true, t: "14 Eki · 21:05", txt: "Pazartesi tam 12:00'de hesapta olacak Marcus. Köprüden dikkatli sür.", net: "Wi-Fi: Harborview_Guest_5G", sus: false }
+          { out: false, t: "14 Eki · 20:50", txt: "Julian, defterde 680 bin dolarlık transferi işaretlediğini gördüm. Yalvarırım denetçilere gitme—Pazartesi sabahı ticari satışım kapanıyor, kuruşu kuruşuna yatıracağım!", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "14 Eki · 21:05", txt: "Pazartesi tam 12:00'de hesapta olacak Marcus. Köprüden dikkatli sür.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "22:48",
         snip: "Hâlâ Batı Yakası'nda ablamdayım. Yarın konuşalım...",
         msgs: [
-          { out: false, t: "14 Eki · 22:48", txt: "Julian, bütün akşam Batı Yakası'nda ablamın evinde bizi düşündüm. Avukatları boş ver—yarın galadan sonra baş başa konuşabilir miyiz?", net: "Baz: Batı Yakası Kulesi #W-19 (29 km Batı) · Okunmadı", sus: false }
+          { out: false, t: "14 Eki · 22:48", txt: "Julian, bütün akşam Batı Yakası'nda ablamın evinde bizi düşündüm. Avukatları boş ver—yarın galadan sonra baş başa konuşabilir miyiz?", net: "Baz: Batı Yakası Kulesi #W-19 (29 km Batı) · Okunmadı" }
         ]
       }
     ]
@@ -733,11 +732,11 @@ function openChat(id) {
       ${m.sender ? `<div class="sender">${m.sender}</div>` : ""}
       <div>${m.txt}</div>
       <div class="meta"><span>${m.t}</span><button class="info-chip">${lbl}</button></div>
-      <div class="net-drawer ${m.sus ? 'sus' : ''} hidden">${m.net}</div>
+      <div class="net-drawer hidden">${m.net}</div>
     `;
     b.querySelector(".info-chip").addEventListener("click", () => {
       b.querySelector(".net-drawer").classList.toggle("hidden");
-      beep(m.sus ? 310 : 720, 0.07);
+      beep(720, 0.07);
     });
     v.appendChild(b);
   });
