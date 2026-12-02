@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Velunoti</title></head>
+<body><p><a href="/en/">Evidence archive</a> · <a href="/tr/" lang="tr">Kanıt arşivi</a></p>
+<script>
+const old = /^\/cases\/(sd-26-4180|pc-14-0892|cc-22-9145)(?:\/(index|sentinel|warrant)\.html)?\/?$/.exec(location.pathname);
+if (old) {
+  const language = new URLSearchParams(location.search).get("lang") === "tr" ? "tr" : "en";
+  const page = old[1] === "sd-26-4180" && old[2] ? old[2] + ".html" : "";
+  location.replace("/" + language + "/" + old[1] + "/" + page);
+}
+</script></body></html>

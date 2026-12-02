@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Başsavcılık · Tutuklama Talebi · SD-26-4180</title>
+<style>
+  :root {
+    --bg: #0a0d14;
+    --panel: #121826;
+    --ink: #eef2f8;
+    --muted: #94a3b8;
+    --gold: #d9a94c;
+    --crimson: #dc2626;
+    --emerald: #10b981;
+    --border: rgba(255,255,255,0.13);
+    --mono: "SF Mono", "Menlo", "Consolas", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #1a2236 0%, #06080e 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  .hidden { display: none !important; }
+  .da-bar {
+    background: #06090f; border-bottom: 2px solid var(--gold);
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .da-left { display: flex; align-items: center; gap: 10px; }
+  .scales {
+    width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 16px; background: #141c2e;
+  }
+  .da-title { font-family: var(--mono); font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.7px; }
+  .da-sub { font-size: 10.5px; color: var(--muted); }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px; }
+  .card {
+    background: var(--panel); border: 1px solid rgba(217,169,76,0.35);
+    border-radius: 18px; padding: 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+  }
+  .q-lbl { display: block; font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--gold); margin: 15px 0 6px; line-height: 1.4; }
+  select {
+    width: 100%; background: #080c15; color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 10px; padding: 11px 12px; font-size: 13.5px; outline: none;
+  }
+  select:focus { border-color: var(--gold); }
+  .btn-submit {
+    width: 100%; margin-top: 22px; background: var(--gold); color: #080b12;
+    border: none; border-radius: 12px; padding: 14px; font-size: 13.5px; font-weight: 900;
+    letter-spacing: 0.6px; cursor: pointer;
+  }
+  .reject-box {
+    margin-top: 18px; background: rgba(220,38,38,0.14); border: 1.5px solid var(--crimson);
+    border-radius: 14px; padding: 16px; color: #fecaca; font-size: 13.5px; line-height: 1.55;
+  }
+  .btn-reveal-anyway {
+    margin-top: 12px; width: 100%; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.28); color: #f8fafc;
+    border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .solution-box {
+    margin-top: 18px; background: linear-gradient(160deg, #0d261d 0%, #081510 100%);
+    border: 2px solid var(--emerald); border-radius: 16px; padding: 20px 18px;
+  }
+  .solution-box.neutral {
+    background: linear-gradient(160deg, #172033 0%, #0b101b 100%);
+    border-color: var(--gold);
+  }
+  .halcyon-box {
+    margin-top: 16px; background: rgba(217,169,76,0.10); border: 1px dashed rgba(217,169,76,0.65);
+    border-radius: 12px; padding: 14px; font-size: 12.5px; line-height: 1.55; color: #fef3c7;
+  }
+  .halcyon-code {
+    display: inline-block; font-family: var(--mono); font-weight: 900; background: #080c15;
+    color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px; border-radius: 6px; letter-spacing: 0.8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="da-bar">
+  <div class="da-left">
+    <div class="scales">⚖️</div>
+    <div>
+      <div class="da-title" id="daTopTitle">BAŞSAVCILIK</div>
+      <div class="da-sub" id="daTopSub">JCIU Tutuklama Talebi · Dosya #SD-26-4180</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="card">
+    <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="formCode"></div>
+    <h1 style="font-size:21px; margin-bottom:8px;" id="hdr"></h1>
+    <p style="font-size:13px; color:var(--muted); line-height:1.5;" id="sub"></p>
+
+    <label class="q-lbl" id="q1Lbl" for="selKiller"></label>
+    <select id="selKiller"></select>
+
+    <label class="q-lbl" id="q2Lbl" for="selProof"></label>
+    <select id="selProof"></select>
+
+    <label class="q-lbl" id="badgeLbl" for="badge"></label>
+    <select id="badge"></select>
+
+    <label class="q-lbl" id="traceLbl" for="selTrace"></label>
+    <select id="selTrace"></select>
+
+    <label class="q-lbl" id="q3Lbl" for="selMotive"></label>
+    <select id="selMotive"></select>
+
+    <button class="btn-submit" id="btnSubmit"></button>
+    <div id="feedbackArea" class="hidden"></div>
+  </div>
+</div>
+
+<script>
+const lang = "tr";
+
+const DA = {
+    topTitle: "CUMHURİYET BAŞSAVCILIĞI SİSTEMİ",
+    topSub: "JCIU Elektronik Tutuklama Emri Portalı · Dosya #SD-26-4180",
+    formCode: "FORM JCIU-SD408 · BEŞ MADDELİK İDDİANAME VE TUTUKLAMA TALEBİ",
+    hdr: "Nihai Tutuklama Emrini Düzenle",
+    sub: "İdari intihar kapanışını durdurup ağır ceza tutuklama emri çıkartmak için beş kanıt sorusunun tamamı doğrulanmış belgelerle eşleşmelidir.",
+    q1: "1. DR. JULIAN MERCER'I KİM ÖLDÜRDÜ?",
+    q2: "2. DİJİTAL ZAMAN KANITI — Saat 23:12’de veda mesajı atıldığında telefonun nerede olduğunu hangi kayıt kanıtlıyor?",
+    q2b: "3. SAHTE ALİBİ ÇÖZÜMÜ — Cinayet anında #NH-44 yaka kartının hastanede kim tarafından okutulduğunu hangi belge açıklıyor?",
+    q2c: "4. FİZİKSEL VE DİLSEL İZ — Süit 408'deki bilgisayara cerrahi bir personelin dokunduğunu hangi bulgu kanıtlıyor?",
+    q3: "5. BELGELENMİŞ MOTİVASYON — Katili sabah 08:00'den önce Dr. Mercer'ı susturmaya iten gerçek sebep neydi?",
+    btn: "⚖️ BEŞ KANITLI TUTUKLAMA EMRİNİ ONAYLA",
+    killers: [
+      ["", "— Şüpheli Seçin —"],
+      ["marcus", "Marcus Kline (Vakıf CFO'su)"],
+      ["elena", "Elena Mercer (Boşanma Aşamasındaki Eşi)"],
+      ["david", "David Chen (Otel Gece Bakım Şefi)"],
+      ["victor", "Dr. Victor Sterling (Cerrahi Bölüm Başkan Yardımcısı)"],
+      ["camille", "Camille Laurent (Vespera Bio Klinik Araştırmalar Bşk. Yrd.)"],
+      ["nora", "Dr. Nora Halstead (Çocuk Kalp Cerrahisi Başasistanı)"]
+    ],
+    proofs: [
+      ["", "— Dijital Kayıt Seçin —"],
+      ["valet", "Otel vale fişi #0891"],
+      ["toll", "Harborview Köprüsü HGS geçiş kaydı"],
+      ["wifi_watch", "Apple Watch 22:38 son ölçümü ve adli tıp zaman aralığı + iPhone 23:12 METRO_HOSP_STAFF_WIFI ağ günlüğü"],
+      ["lock", "Süit 408 kapı kilit denetim dökümü"]
+    ],
+    badges: [
+      ["", "— Alibi Kaydı Seçin —"],
+      ["toll", "Köprü gişe kamerası fotoğrafı"],
+      ["shift", "Çocuk Yoğun Bakım WhatsApp nöbet grubu yazışması (Samir Patel)"],
+      ["valet", "Vale koçanı teslim saati"],
+      ["memo", "Julian'ın 21:42 taslak sesli notu"]
+    ],
+    traces: [
+      ["", "— Olay Yeri İzi Seçin —"],
+      ["tea", "Masadaki iki porselen papatya çayı fincanı"],
+      ["bolt", "Bozulmamış dış yangın merdiveni güvenlik mührü"],
+      ["chlorhexidine", "TR-19 Return tuşu %4 klorheksidin/nitril kalıntısı + Amerikan imlalı veda notu"],
+      ["bar", "Harbor Room bar adisyonu #4410"]
+    ],
+    motives: [
+      ["", "— Cinayet Motivasyonunu Seçin —"],
+      ["embezzle", "Pazartesi günkü denetim öncesi 680.000$ zimmeti gizlemek"],
+      ["payout", "İntihar süsüyle 2,5 Milyon $ hayat sigortası tazminatını almak"],
+      ["revenge", "Ameliyat masasında ölen 7 yaşındaki Lily Chen'in intikamını almak"],
+      ["chair", "Cuma günkü Hastane Kurulu yetki iptali oylamasını durdurmak"],
+      ["ipo", "140 Milyon $'lık halka arz öncesi FDA ihbarını engellemek"],
+      ["or7", "2024'te OR-7'de Lily Chen'in ölümüne yol açan 10 kat pompa doz hatasını (NH-44) gizlemek"]
+    ],
+    rejectTitle: "⚠️ TUTUKLAMA TALEBİ REDDEDİLDİ",
+    rejectBody: "Beş alandan en az biri dosyadaki doğrulanmış adli tıp, ağ telemetrisi veya celp kayıtlarıyla çelişiyor. Saat damgalarını ve laboratuvar bulgularını yeniden karşılaştırın.",
+    revealBtn: "Yine de Resmi Çözümü Göster",
+    winTitle: "✅ TUTUKLAMA EMRİ İMZALANDI — TEBRİKLER BAŞDEDEKTİF!",
+    neutralTitle: "📂 JCIU RESMİ OLAY ÇÖZÜMÜ (#SD-26-4180)",
+    solutionHtml: `
+      <p style="margin-bottom:10px;"><strong>GERÇEK KATİL: DR. NORA HALSTEAD (Çocuk Kalp Cerrahisi Başasistanı)</strong></p>
+      <p style="margin-bottom:10px;"><strong>1. GİZLİ SEBEP (2024 OR-7 ÖRTBASI):</strong> Dr. Julian Mercer iki yıl boyunca 7 yaşındaki Lily Chen'in OR-7'deki ölümünden kendini sorumlu tuttu (4719 iPhone şifresi = <strong>4.</strong> Kat + <strong>OR-7</strong> + <strong>19</strong> Mart). Ancak 13 Ekim'de emekli hemşire Martha Bell, dijital hafıza sıfırlanmadan önce basılan kağıt dökümü Julian'a gönderdi: Uyarıcı etkisindeki Nora (NH-44) pompaya 10 kat ölümcül doz girmiş ve suçu hocasına yıkmıştı. Julian 21:48’de Nora’yı 22:15 için süite çağırıp sabah 08:00'de savcılığa itiraf şartı koydu.</p>
+      <p style="margin-bottom:10px;"><strong>2. SAHTE HASTANE ALİBİSİ:</strong> Nora saat 21:55'te WhatsApp grubundan uzun boylu (178 cm), solak ve beyaz spor ayakkabılı stajyer <strong>Samir Patel</strong>'e kendi bordo önlüğünü giydirip 22:18 ve 22:41'de yaka kartını (#NH-44) okutturdu; kendisi ise 7KPV-412 plakalı aracıyla otele geldi (CAM-EXT-01 + buruşuk Vale Fişi #0891: 22:11–22:46).</p>
+      <p style="margin-bottom:10px;"><strong>3. FİZİKSEL VE DİLSEL İZLER:</strong> Julian 22:16'da kapıyı açtı. Nora maktulün burbonuna sıvı Zolpidem damlattı; hastane <strong>%4 Klorheksidin</strong> kalıntılı cerrahi eldivenle MacBook'ta (Julian'ın İngiliz imlası yerine <strong>Amerikan imlasıyla</strong>) 22:36'da sahte veda notu yazdı.</p>
+      <p><strong>4. 23:12 AĞ TELEMETRİSİ TUZAĞI:</strong> Julian’ın saatindeki son optik ölçüm <strong>22.38.14</strong> damgasını taşıyor. Adli tıp, Süit 408’deki ölümü 23.12’den önceye yerleştiriyor. Nora maktulün iPhone'unu hastane B2 otoparkına götürüp <strong>23:12</strong>'de kendine veda mesajı attığında cihaz otomatik olarak <strong>METRO_HOSP_STAFF_WIFI</strong> ağına bağlanarak cinayeti ele verdi.</p>
+    `,
+    halcyonHtml: `Sayın Başdedektifim, F-01’deki vakıf transferine Halcyon Emanet Hizmetleri aracılık etmiş. <b>#HF-4108</b> numaralı sicil kaydını irtibat dosyasına ekledim.`,
+  };
+
+let audioCtx = null;
+function tone(f, d) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = f; g.gain.value = 0.06;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + d);
+  } catch (e) {}
+}
+
+function fillSelect(id, items) {
+  const el = document.getElementById(id);
+  const prev = el.value;
+  el.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  if (prev) el.value = prev;
+}
+
+function renderSolutionCard(isVictory) {
+  const c = DA;
+  const fb = document.getElementById("feedbackArea");
+  fb.classList.remove("hidden");
+  fb.innerHTML = `
+    <div class="solution-box ${isVictory ? '' : 'neutral'}">
+      <div style="font-size:17px; font-weight:900; color:${isVictory ? '#34d399' : '#f4be4f'}; margin-bottom:12px;">
+        ${isVictory ? c.winTitle : c.neutralTitle}
+      </div>
+      <div style="font-size:13px; line-height:1.62; color:#e2e8f0;">${c.solutionHtml}</div>
+      <div class="halcyon-box">${c.halcyonHtml}</div>
+    </div>
+  `;
+}
+
+document.getElementById("btnSubmit").addEventListener("click", () => {
+  const k = document.getElementById("selKiller").value;
+  const p = document.getElementById("selProof").value;
+  const b = document.getElementById("badge").value;
+  const tr = document.getElementById("selTrace").value;
+  const m = document.getElementById("selMotive").value;
+  const c = DA;
+  const fb = document.getElementById("feedbackArea");
+  fb.classList.remove("hidden");
+
+  if (k === "nora" && p === "wifi_watch" && b === "shift" && tr === "chlorhexidine" && m === "or7") {
+    tone(523, 0.12);
+    setTimeout(() => tone(659, 0.12), 110);
+    setTimeout(() => tone(784, 0.12), 220);
+    setTimeout(() => tone(1046, 0.30), 330);
+    renderSolutionCard(true);
+  } else {
+    tone(195, 0.25);
+    fb.innerHTML = `
+      <div class="reject-box">
+        <div style="font-weight:900; margin-bottom:6px;">${c.rejectTitle}</div>
+        <div>${c.rejectBody}</div>
+        <button class="btn-reveal-anyway" id="btnForceReveal">${c.revealBtn}</button>
+      </div>
+    `;
+    document.getElementById("btnForceReveal").addEventListener("click", () => {
+      tone(440, 0.1);
+      renderSolutionCard(false);
+    });
+  }
+});
+
+function renderAll() {
+  const c = DA;
+  document.documentElement.lang = lang;
+  document.getElementById("daTopTitle").textContent = c.topTitle;
+  document.getElementById("daTopSub").textContent = c.topSub;
+  document.getElementById("formCode").textContent = c.formCode;
+  document.getElementById("hdr").textContent = c.hdr;
+  document.getElementById("sub").textContent = c.sub;
+  document.getElementById("q1Lbl").textContent = c.q1;
+  document.getElementById("q2Lbl").textContent = c.q2;
+  document.getElementById("badgeLbl").textContent = c.q2b;
+  document.getElementById("traceLbl").textContent = c.q2c;
+  document.getElementById("q3Lbl").textContent = c.q3;
+  document.getElementById("btnSubmit").textContent = c.btn;
+  fillSelect("selKiller", c.killers);
+  fillSelect("selProof", c.proofs);
+  fillSelect("badge", c.badges);
+  fillSelect("selTrace", c.traces);
+  fillSelect("selMotive", c.motives);
+  document.getElementById("feedbackArea").classList.add("hidden");
+}
+
+renderAll();
+</script>
+</body>
+</html>

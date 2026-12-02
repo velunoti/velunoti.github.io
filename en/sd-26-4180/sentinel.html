@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>FBI SENTINEL — Digital Evidence Workstation (Dossier #SD-26-4180)</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0e1522;
+    --panel2: #151f30;
+    --ink: #e8eef7;
+    --muted: #8b9bb4;
+    --fbi-gold: #d4a84b;
+    --fbi-blue: #2563eb;
+    --crimson: #dc2626;
+    --green: #25d366;
+    --wa-bg: #0b141a;
+    --wa-in: #202c33;
+    --wa-out: #005c4b;
+    --border: rgba(255,255,255,0.12);
+    --mono: "SF Mono", "Menlo", "Consolas", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #131e33 0%, #05080e 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  .hidden { display: none !important; }
+
+  .gov-bar {
+    background: #04070c;
+    border-bottom: 2px solid var(--fbi-gold);
+    padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .gov-left { display: flex; align-items: center; gap: 10px; }
+  .seal-ring {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--fbi-gold);
+    background: radial-gradient(circle, #1d3557 0%, #0a1426 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 9px; font-weight: 900; color: var(--fbi-gold);
+    flex-shrink: 0;
+  }
+  .gov-title { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--fbi-gold); letter-spacing: 0.8px; }
+  .gov-sub { font-size: 10.5px; color: var(--muted); }
+
+
+  .wrap { max-width: 530px; margin: 0 auto; padding: 18px 14px; }
+
+  /* LOGIN GATE */
+  .login-card {
+    background: var(--panel);
+    border: 1px solid rgba(212,168,75,0.38);
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-top: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .warn-box {
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.45);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: #fca5a5;
+    margin-bottom: 18px;
+  }
+  .field-lbl {
+    display: block; font-family: var(--mono); font-size: 11px; font-weight: 800;
+    color: var(--fbi-gold); letter-spacing: 0.8px; margin: 12px 0 6px;
+  }
+  .inp {
+    width: 100%; background: #070b13; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 12px 14px; color: #fff; font-family: var(--mono);
+    font-size: 14px; outline: none;
+  }
+  .inp:focus { border-color: var(--fbi-gold); }
+  .btn-primary {
+    width: 100%; margin-top: 18px; background: var(--fbi-gold); color: #070a10;
+    border: none; border-radius: 11px; padding: 13px; font-size: 13px; font-weight: 900;
+    letter-spacing: 0.7px; cursor: pointer;
+  }
+  .err-msg {
+    color: #f87171; font-family: var(--mono); font-size: 12px;
+    text-align: center; margin-top: 12px; min-height: 18px;
+  }
+
+  /* MODULE TABS */
+  .agent-strip {
+    background: rgba(37,99,235,0.14); border: 1px solid rgba(59,130,246,0.35);
+    border-radius: 12px; padding: 9px 12px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; color: #bfdbfe;
+  }
+  .mod-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+  }
+  .mod-tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 12px 10px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; text-align: center;
+  }
+  .mod-tab.active {
+    background: rgba(212,168,75,0.16); border-color: var(--fbi-gold); color: var(--fbi-gold);
+  }
+
+  /* REALISTIC HINT-FREE IPHONE */
+  .iphone-shell {
+    background: linear-gradient(168deg, #1b2232 0%, #090d15 100%);
+    border: 3px solid #2e3748; border-radius: 36px;
+    padding: 20px 16px 28px;
+    box-shadow: 0 26px 65px rgba(0,0,0,0.7);
+  }
+  .dynamic-island {
+    width: 106px; height: 24px; background: #030508;
+    border-radius: 999px; margin: 0 auto 22px;
+  }
+  .lock-time { text-align: center; font-size: 52px; font-weight: 200; letter-spacing: -1px; }
+  .lock-date { text-align: center; font-size: 13.5px; color: #cbd5e1; margin-bottom: 26px; }
+  .pin-prompt { text-align: center; font-size: 13px; color: #e2e8f0; margin-bottom: 14px; min-height: 18px; }
+  .pin-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; }
+  .pin-dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1.8px solid rgba(255,255,255,0.75); transition: background 0.12s;
+  }
+  .pin-dot.filled { background: #fff; }
+  .pin-dots.shake { animation: shake 0.35s linear; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)}
+  }
+  .keypad {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; max-width: 256px; margin: 0 auto;
+  }
+  .k-btn {
+    aspect-ratio: 1 / 1; border-radius: 50%;
+    background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.14);
+    color: #fff; font-size: 25px; font-weight: 400; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .k-btn span { font-size: 8.5px; letter-spacing: 1.6px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .k-btn:active { background: rgba(255,255,255,0.32); }
+
+  /* UNLOCKED APPS */
+  .app-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .app-tab {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--ink); border-radius: 11px; padding: 9px 6px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .app-tab.active { background: var(--green); color: #051b0f; border-color: var(--green); }
+  .app-tab.active-gold { background: var(--fbi-gold); color: #090d14; border-color: var(--fbi-gold); }
+  .app-tab.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+  .wa-box { background: var(--wa-bg); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .wa-header {
+    background: #202c33; padding: 11px 14px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .wa-back {
+    background: rgba(255,255,255,0.12); border: none; color: #fff;
+    padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .wa-chat-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+  }
+  .wa-chat-row:hover { background: rgba(255,255,255,0.04); }
+  .wa-avatar {
+    width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 900; font-size: 14px; flex-shrink: 0;
+  }
+  .wa-preview { flex: 1; min-width: 0; }
+  .wa-name { font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-between; }
+  .wa-time { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .wa-snip { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .wa-msgs { padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; max-height: 430px; overflow-y: auto; }
+  .bubble { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+  .bubble.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 4px; }
+  .bubble.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 4px; }
+  .bubble .sender { font-size: 11px; font-weight: 800; color: #53bdeb; margin-bottom: 3px; }
+  .bubble .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; font-size: 10px; color: rgba(255,255,255,0.68); }
+  .info-chip {
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.22);
+    color: #fde68a; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; cursor: pointer;
+  }
+  .net-drawer {
+    margin-top: 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,0.45);
+    font-family: var(--mono); font-size: 10.5px; color: #a5f3fc; line-height: 1.45; border-left: 3px solid var(--fbi-gold);
+  }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .audio-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .audio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .play-btn { background: var(--fbi-gold); color: #080b11; border: none; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .bars { display: flex; align-items: center; gap: 3px; height: 22px; margin: 8px 0; }
+  .bar { flex: 1; background: rgba(212,168,75,0.3); height: 6px; border-radius: 3px; }
+  .bars.playing .bar { background: var(--fbi-gold); animation: eq 0.5s ease-in-out infinite alternate; }
+  @keyframes eq { 0%{height:4px} 100%{height:21px} }
+  .transcript { font-size: 12.5px; line-height: 1.55; color: #d8e1ee; background: rgba(0,0,0,0.28); padding: 11px; border-radius: 10px; }
+  .log-row { font-family: var(--mono); font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; gap: 10px; line-height: 1.45; }
+  .log-row.crit { background: rgba(220,38,38,0.15); color: #fecaca; border-left: 3px solid var(--crimson); }
+  .log-t { color: var(--fbi-gold); font-weight: 800; flex-shrink: 0; min-width: 68px; }
+</style>
+</head>
+<body>
+
+<div class="gov-bar">
+  <div class="gov-left">
+    <div class="seal-ring">FBI</div>
+    <div>
+      <div class="gov-title">U.S. DEPT. OF JUSTICE · FBI SENTINEL</div>
+      <div class="gov-sub" id="govSub">Digital Forensics &amp; CJIS Evidence System</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- STEP 1: FBI AGENT LOGIN GATE -->
+  <section id="loginView">
+    <div class="login-card">
+      <div class="warn-box" id="govWarn"></div>
+      <h2 style="font-size:19px; margin-bottom:4px;" id="loginTitle"></h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" id="loginSub"></p>
+
+      <label class="field-lbl" id="lblUser"></label>
+      <input class="inp" type="text" id="inpUser" autocomplete="off" autocapitalize="none" spellcheck="false" />
+
+      <label class="field-lbl" id="lblPass"></label>
+      <input class="inp" type="password" id="inpPass" autocomplete="off" />
+
+      <button class="btn-primary" id="btnLogin"></button>
+      <div class="err-msg" id="loginErr"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: AUTHENTICATED FBI WORKSTATION -->
+  <section id="workstationView" class="hidden">
+    <div class="agent-strip">
+      <span id="agentBadge">SA OLIVIA VELUNOTI · JCIU #OV-1250</span>
+      <span>CASE #SD-26-4180</span>
+    </div>
+
+    <div class="mod-tabs">
+      <button class="mod-tab active" id="modBtnPhone"></button>
+      <button class="mod-tab" id="modBtnAudio"></button>
+    </div>
+
+    <!-- MODULE A: CLONED IPHONE (ZERO HINTS ON SCREEN!) -->
+    <div id="panePhone">
+      <div class="iphone-shell" id="phoneLocked">
+        <div class="dynamic-island"></div>
+        <div class="lock-time">23:40</div>
+        <div class="lock-date" id="lockDate"></div>
+        <div class="pin-prompt" id="pinPrompt"></div>
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div><div class="pin-dot"></div>
+          <div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="keypad" id="keypad"></div>
+      </div>
+
+      <div id="phoneUnlocked" class="hidden">
+        <div class="app-tabs">
+          <button class="app-tab active" id="subTabWA">WhatsApp (7)</button>
+          <button class="app-tab" id="subTabVoice"></button>
+          <button class="app-tab" id="subTabHealth"></button>
+        </div>
+
+        <div class="wa-box" id="appWA">
+          <div class="wa-header">
+            <button class="wa-back hidden" id="btnWaBack">←</button>
+            <div>
+              <div style="font-size:13.5px; font-weight:800;" id="waHeaderTitle">WhatsApp · Dr. Julian Mercer</div>
+              <div style="font-size:10.5px; color:#94a3b8;" id="waHeaderSub"></div>
+            </div>
+          </div>
+          <div id="waChatList"></div>
+          <div id="waThreadView" class="wa-msgs hidden"></div>
+        </div>
+
+        <div class="card hidden" id="appVoice">
+          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); margin-bottom:5px;" id="vmTag"></div>
+          <h3 style="font-size:16px; margin-bottom:10px;" id="vmTitle"></h3>
+          <div class="audio-box">
+            <div class="audio-top">
+              <span style="font-size:11.5px; color:var(--muted);">iPhone_Draft_2142.m4a (00:34)</span>
+              <button class="play-btn" id="btnPlayMemo">▶ Play</button>
+            </div>
+            <div class="bars" id="barsMemo"></div>
+            <div class="transcript" id="vmTranscript"></div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="appHealth">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#f87171; font-weight:800; margin-bottom:6px;" id="hlEyebrow"></div>
+          <h3 style="font-size:15.5px; margin-bottom:10px;" id="hlTitle"></h3>
+          <div id="healthLogs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE B: ENCRYPTED AUDIO VAULT (ZERO HINTS ON SCREEN!) -->
+    <div id="paneAudio" class="hidden">
+      <div class="card" id="audioLockCard">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--fbi-gold); margin-bottom:6px;" id="audEyebrow"></div>
+        <h2 style="font-size:18px; margin-bottom:8px;" id="audLockTitle"></h2>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;" id="audLockSub"></p>
+        <input class="inp" type="password" inputmode="numeric" id="audCodeInput" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
+        <button class="btn-primary" id="btnUnlockAudio"></button>
+        <div class="err-msg" id="audErr"></div>
+      </div>
+
+      <div id="audioUnlockedBox" class="hidden">
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#f87171; font-weight:800; margin-bottom:4px;" id="t1Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t1Title"></strong>
+            <button class="play-btn" id="btnPlay1">▶ Play</button>
+          </div>
+          <div class="bars" id="bars1"></div>
+          <div class="transcript" id="t1Text"></div>
+        </div>
+
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); font-weight:800; margin-bottom:4px;" id="t2Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t2Title"></strong>
+            <button class="play-btn" id="btnPlay2">▶ Play</button>
+          </div>
+          <div class="bars" id="bars2"></div>
+          <div class="transcript" id="t2Text"></div>
+        </div>
+
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#60a5fa; font-weight:800; margin-bottom:4px;" id="t3Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t3Title"></strong>
+            <button class="play-btn" id="btnPlay3">▶ Play</button>
+          </div>
+          <div class="bars" id="bars3"></div>
+          <div class="transcript" id="t3Text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const lang = "en";
+let enteredPin = "";
+let currentChatId = null;
+
+const COPY = {
+    govSub: "Sentinel Digital Evidence & Forensic Mirror",
+    govWarn: "Fictional game terminal · Use the credentials printed in the dossier.",
+    loginTitle: "FBI Sentinel Terminal Sign-In",
+    loginSub: "Enter your assigned Special Agent credentials to access Dossier #SD-26-4180 digital exhibits.",
+    lblUser: "SPECIAL AGENT USERNAME",
+    lblPass: "TERMINAL PASSWORD",
+    btnLogin: "AUTHENTICATE SESSION →",
+    loginErr: "ACCESS DENIED: Invalid Special Agent username or password.",
+    modPhone: "📱 Exhibit #E-02 (iPhone)",
+    modAudio: "📼 Encrypted Audio Vault",
+    lockDate: "Wednesday, October 14",
+    pinPrompt: "Enter Passcode",
+    pinWrong: "Wrong Passcode. Try Again.",
+    subVoice: "🎙️ Voice Memos",
+    subHealth: "❤️ Watch & Wi-Fi",
+    waSub: "Forensic Extraction · Tap 'ⓘ Net Info' on any message for router/cell metadata",
+    vmTag: "UNSENT VOICE MEMO DRAFT · LOCAL STORAGE",
+    vmTitle: "Oct 14, 2026 · 21:42 — 'Before Tomorrow's Gala'",
+    vmText: "Julian Mercer. Recording at 9:42 PM. For two years, I blamed myself for little Lily Chen's death in Operating Room 7. Last night, Martha Bell, a retired nurse, sent me a paper copy of the perfusion pump log. It was printed before the digital records were wiped. The log shows that someone I trusted set the pump to ten times the intended dose. They let me carry the guilt. They're coming to Suite 408 at 10:15 PM. Either they confess to the Medical Board and the prosecutor at 8:00 AM tomorrow, or I hand this file over myself.",
+    hlEye: "APPLE WATCH SERIES 9 + iOS NETWORK TELEMETRY",
+    hlTitle: "Oct 14, 2026 — Synchronized Biometric & Wi-Fi Log",
+    healthLogs: [
+      { t: "22:14:02", txt: "Heart Rate: 76 bpm · Connected Wi-Fi: Harborview_Guest_5G (Suite 408)", crit: false },
+      { t: "22:24:19", txt: "Heart Rate: 109 bpm (Elevated stress) · Harborview_Guest_5G", crit: false },
+      { t: "22:33:08", txt: "Heart Rate: 41 bpm (Severe respiratory/cardiac depression)", crit: true },
+      { t: "22:38:14", txt: "⚠️ LAST OPTICAL SAMPLE. The watch was found on Mercer’s wrist in Suite 408.", crit: true },
+      { t: "22:43:05", txt: "iPhone Barometer & Accelerometer: Rapid footsteps + 4-floor elevator descent (Watch remained motionless in Suite 408)", crit: true },
+      { t: "23:11:52", txt: "📡 iPhone Auto-Joined Known Wi-Fi: METRO_HOSP_STAFF_WIFI (Metro Hospital Underground Garage B2)", crit: true },
+      { t: "23:38:40", txt: "📡 iPhone Auto-Joined Wi-Fi: Harborview_Guest_5G (Hotel 4th Floor Corridor)", crit: false }
+    ],
+    audEye: "PRECINCT & HOTEL ENCRYPTED AUDIO ARCHIVE",
+    audTitle: "Restricted Audio Locker — Dossier #SD-26-4180",
+    audSub: "Enter the 4-digit numeric security PIN assigned by Precinct Evidence Control.",
+    audBtn: "DECRYPT AUDIO LOCKER →",
+    audErr: "ACCESS DENIED: Incorrect 4-digit security PIN.",
+    t1Eye: "RECORDING #A-01 · HARBORVIEW 911 EMERGENCY DISPATCH",
+    t1Title: "Oct 14, 2026 · 23:40:12 — Caller: Dr. Nora Halstead",
+    t1Text: "DISPATCHER: 911. What is the address of your emergency?\nDR. NORA HALSTEAD: Harborview Grand Hotel. Suite 408. Please, send paramedics! It's Dr. Julian Mercer. He's cold. He's not breathing. He texted me a goodbye message at 11:12 PM. I was on ICU duty at Metro Hospital. I drove straight over and had maintenance unlock the door. Oh God, there's a suicide note open on his laptop.",
+    t2Eye: "RECORDING #A-02 · 4TH FLOOR SERVICE CORRIDOR INTERCOM",
+    t2Title: "Oct 14, 2026 · 22:03:40 — Suite 408 Threshold",
+    t2Text: "[Door unlatches. Heavy rain audible from the corridor window.]\nDR. MERCER: Come in for a moment, David. Please.\nDAVID CHEN: Dr. Mercer, if Captain Miller or hotel management sees my master keycard logged on your door, I'll be fired...\nDR. MERCER: Take this cashier's check. $150,000 for Lily's scholarship fund. Look me in the eye, David. I know what happened to Lily in Operating Room 7. The pump log shows the wrong dose. By 9:00 AM tomorrow, I swear the truth will be in the prosecutor's hands.\nDAVID CHEN: You're telling the truth. Thank you, Doctor. Goodnight.\n[Door latches and deadbolts from inside at 22:08:04.]",
+    t3Eye: "RECORDING #A-03 · HOTEL LOBBY LOUNGE BAR SECURITY AUDIO",
+    t3Title: "Oct 14, 2026 · 21:44:18 — Harborview Ground-Floor Lounge",
+    t3Text: "[Low lounge-bar ambience.]\nDR. VICTOR STERLING: Twenty-two years I built that department, Julian, and you want the board to strip my privileges on Friday?! Pour me another double Macallan!\nBARTENDER (M. TORRES): Easy, Dr. Sterling. You can barely stand. Dr. Mercer already went upstairs twenty minutes ago. Give me your BMW keys. I'm calling an Uber to take you home to Northshore right now.\nDR. STERLING: Fine. Call the damn car.",
+    chats: [
+      {
+        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "11:12 PM",
+        snip: "Forgive me Nora. I cannot carry this dishonor...",
+        msgs: [
+          { out: true, t: "Oct 14 · 5:20 PM", txt: "Nora, at the Foundation Gala on the evening of October 15 it will be my honour to announce your fellowship. Your surgical colour charts were spotless.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
+          { out: false, t: "Oct 14 · 5:24 PM", txt: "Thank you so much, Julian! I owe my entire career to you. I'm covering Pediatric ICU at Metro tonight, see you bright and early!", net: "Cell: Metro Hospital Sector #M-02" },
+          { out: true, t: "Oct 14 · 7:24 PM", txt: "Nora, Martha sent me a document. We need to talk tonight.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "Oct 14 · 9:48 PM", txt: "Nora. Hand off your pager for half an hour. Come to Suite 408 around 10:15 PM. I have the paper pump log from OR-7. Do not make me call the police tonight.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
+          { out: true, t: "Oct 14 · 11:12 PM", txt: "Forgive me Nora. I apologize for everything. Since little Lily died in my operating theater, the color of my world has been gray. I cannot carry this dishonor.", net: "Auto-Connected Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hospital Underground Garage B2)" }
+        ]
+      },
+      {
+        id: "martha", name: "Martha Bell (Ret. OR Nurse)", color: "#2d6a4f", initials: "MB", time: "Oct 13",
+        snip: "Dr. Mercer, I kept the OR-7 paper pump tape...",
+        msgs: [
+          { out: false, t: "Oct 13 · 9:14 PM", txt: "Dr. Mercer, my conscience won't let me sleep anymore. Before the power reset wiped the digital memory during Lily Chen's surgery on March 19, the thermal paper backup printed out in my locker.", net: "Cell: Northside Residential #N-11" },
+          { out: false, t: "Oct 13 · 9:16 PM", txt: "Look at the override code: YOU didn't cause Lily's shock. Resident login 'NH-44' (Dr. Nora Halstead) manually keyed a 10x potassium/perfusion bolus! Her hands were shaking from amphetamines all shift!", net: "Cell: Northside Residential #N-11" },
+          { out: true, t: "Oct 13 · 9:30 PM", txt: "Dear God, Martha... Keep that printout safe. I am confronting her tomorrow night before the Gala and taking this straight to the District Attorney.", net: "Wi-Fi: Harborview_Guest_5G" }
+        ]
+      },
+      {
+        id: "group", name: "Pediatric ICU Night Shift", color: "#1d4e89", initials: "IC", time: "10:42 PM",
+        snip: "Samir: I used your badge both times.",
+        msgs: [
+          { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 9:55 PM", txt: "@Samir Patel Hey Samir, my knee is killing me—I'm lying down in Call Room B for 45 mins, please don't knock. Can you grab my burgundy scrub coat and badge off the hook and pick up the heparin trays from supply on the third floor? Once around 10:15 and again around 10:40 PM.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 9:57 PM", txt: "On it Chief! Put your coat on over my hoodie so the pockets hold the vials, heading down in my sneakers now.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 10:42 PM", txt: "All set, Dr. Halstead! I used your badge both times. Your coat and badge are back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
+        ]
+      },
+      {
+        id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "9:32 PM",
+        snip: "Victor, go home in an Uber. My audit stands.",
+        msgs: [
+          { out: false, t: "Oct 14 · 8:55 PM", txt: "Julian, I'm downstairs in the Harborview Lounge bar. If you submit that mortality review to the Board on Friday morning, my surgical career is finished. Come down and talk to me man-to-man!", net: "Wi-Fi: Harborview_Guest_5G (Lobby)" },
+          { out: true, t: "Oct 14 · 9:32 PM", txt: "Victor, I saw you at the bar five minutes ago—you've had four scotches and can barely stand. Let the bartender put you in an Uber. Falsifying patient outcomes is unforgivable.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" }
+        ]
+      },
+      {
+        id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "8:38 PM",
+        snip: "Boarding BA-214 to London now. Our lawyers...",
+        msgs: [
+          { out: false, t: "Oct 14 · 7:10 PM", txt: "Julian, please reconsider. A $500,000 research grant to your foundation solves everything—filing an FDA alert on the P7 valve tonight will tank Vespera's $140M IPO on Tuesday!", net: "Cell: Highway Airport Corridor" },
+          { out: true, t: "Oct 14 · 7:18 PM", txt: "What we once shared doesn't buy my silence, Camille. Children's lives depend on those valves.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: false, t: "Oct 14 · 8:38 PM", txt: "Fine. I just cleared TSA at Gate C14—boarding Flight BA-214 to London Heathrow right now. Vespera's legal team will see you Monday.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
+        ]
+      },
+      {
+        id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "9:05 PM",
+        snip: "I need the money back by noon Monday.",
+        msgs: [
+          { out: false, t: "Oct 14 · 8:50 PM", txt: "Julian, I saw you highlight the $680k bridge transfer. Please—my commercial closing clears Monday morning. Give me 72 hours to wire every cent back before going to the auditors!", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "Oct 14 · 9:05 PM", txt: "I need the money back in the account by noon Monday, Marcus. Drive safe across the bridge.", net: "Wi-Fi: Harborview_Guest_5G" }
+        ]
+      },
+      {
+        id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "10:48 PM",
+        snip: "I'm still at Claire's in Westside. Can we talk...",
+        msgs: [
+          { out: false, t: "Oct 14 · 10:48 PM", txt: "Julian, I've been out here at my sister's in Westside all evening thinking about us. Forget the lawyers—can we talk after your gala tomorrow?", net: "Cell: Westside Tower #W-19 (18 mi W) · Status: Unread" }
+        ]
+      }
+    ]
+  };
+
+let audioCtx = null;
+function beep(freq, dur) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; g.gain.value = 0.05;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+["barsMemo", "bars1", "bars2", "bars3"].forEach(id => {
+  const el = document.getElementById(id);
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement("div");
+    b.className = "bar";
+    b.style.animationDelay = ((i % 7) * 0.08) + "s";
+    el.appendChild(b);
+  }
+});
+
+// Build realistic iOS keypad (ZERO hints!)
+const kp = document.getElementById("keypad");
+const letters = {2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"};
+[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(k => {
+  if (k === "") { kp.appendChild(document.createElement("div")); return; }
+  const b = document.createElement("button");
+  b.className = "k-btn";
+  b.innerHTML = k === "⌫" ? "⌫" : `${k}${letters[k] ? `<span>${letters[k]}</span>` : `<span>&nbsp;</span>`}`;
+  b.addEventListener("click", () => onKey(String(k)));
+  kp.appendChild(b);
+});
+
+function onKey(k) {
+  beep(640, 0.04);
+  if (k === "⌫") enteredPin = enteredPin.slice(0, -1);
+  else if (enteredPin.length < 4) enteredPin += k;
+
+  const dots = document.querySelectorAll(".pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+
+  if (enteredPin.length === 4) {
+    if (enteredPin === "4719") {
+      beep(880, 0.12);
+      setTimeout(() => beep(1174, 0.2), 110);
+      document.getElementById("phoneLocked").classList.add("hidden");
+      document.getElementById("phoneUnlocked").classList.remove("hidden");
+    } else {
+      beep(200, 0.22);
+      const wrap = document.getElementById("pinDots");
+      wrap.classList.add("shake");
+      document.getElementById("pinPrompt").textContent = COPY.pinWrong;
+      setTimeout(() => {
+        wrap.classList.remove("shake");
+        enteredPin = "";
+        dots.forEach(d => d.classList.remove("filled"));
+      }, 420);
+    }
+  }
+}
+
+// Login Authentication: oliviavelunoti / ov1250!
+function attemptLogin() {
+  const u = document.getElementById("inpUser").value.trim().toLowerCase();
+  const p = document.getElementById("inpPass").value.trim();
+  if (u === "oliviavelunoti" && p === "ov1250!") {
+    beep(780, 0.12);
+    setTimeout(() => beep(1040, 0.18), 110);
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("workstationView").classList.remove("hidden");
+  } else {
+    beep(190, 0.24);
+    document.getElementById("loginErr").textContent = COPY.loginErr;
+  }
+}
+document.getElementById("btnLogin").addEventListener("click", attemptLogin);
+document.getElementById("inpPass").addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
+
+// Module Switcher
+document.getElementById("modBtnPhone").addEventListener("click", () => {
+  document.getElementById("panePhone").classList.remove("hidden");
+  document.getElementById("paneAudio").classList.add("hidden");
+  document.getElementById("modBtnPhone").classList.add("active");
+  document.getElementById("modBtnAudio").classList.remove("active");
+});
+document.getElementById("modBtnAudio").addEventListener("click", () => {
+  document.getElementById("paneAudio").classList.remove("hidden");
+  document.getElementById("panePhone").classList.add("hidden");
+  document.getElementById("modBtnAudio").classList.add("active");
+  document.getElementById("modBtnPhone").classList.remove("active");
+});
+
+// Phone Sub-Apps
+[
+  ["subTabWA", "appWA", "active"],
+  ["subTabVoice", "appVoice", "active-gold"],
+  ["subTabHealth", "appHealth", "active-red"]
+].forEach(([bId, pId, cls]) => {
+  document.getElementById(bId).addEventListener("click", () => {
+    ["appWA", "appVoice", "appHealth"].forEach(x => document.getElementById(x).classList.toggle("hidden", x !== pId));
+    ["subTabWA", "subTabVoice", "subTabHealth"].forEach(x => document.getElementById(x).className = "app-tab");
+    document.getElementById(bId).classList.add(cls);
+  });
+});
+
+function renderChats() {
+  const list = document.getElementById("waChatList");
+  list.innerHTML = "";
+  COPY.chats.forEach(c => {
+    const r = document.createElement("div");
+    r.className = "wa-chat-row";
+    r.innerHTML = `
+      <div class="wa-avatar" style="background:${c.color};">${c.initials}</div>
+      <div class="wa-preview">
+        <div class="wa-name"><span>${c.name}</span><span class="wa-time">${c.time}</span></div>
+        <div class="wa-snip">${c.snip}</div>
+      </div>
+    `;
+    r.addEventListener("click", () => openChat(c.id));
+    list.appendChild(r);
+  });
+}
+
+function openChat(id) {
+  currentChatId = id;
+  const chat = COPY.chats.find(x => x.id === id);
+  if (!chat) return;
+  document.getElementById("waChatList").classList.add("hidden");
+  const v = document.getElementById("waThreadView");
+  v.classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.remove("hidden");
+  document.getElementById("waHeaderTitle").textContent = chat.name;
+  v.innerHTML = "";
+  const lbl = "ⓘ Net Info";
+  chat.msgs.forEach(m => {
+    const b = document.createElement("div");
+    b.className = "bubble " + (m.out ? "out" : "in");
+    b.innerHTML = `
+      ${m.sender ? `<div class="sender">${m.sender}</div>` : ""}
+      <div>${m.txt}</div>
+      <div class="meta"><span>${m.t}</span><button class="info-chip">${lbl}</button></div>
+      <div class="net-drawer hidden">${m.net}</div>
+    `;
+    b.querySelector(".info-chip").addEventListener("click", () => {
+      b.querySelector(".net-drawer").classList.toggle("hidden");
+      beep(720, 0.07);
+    });
+    v.appendChild(b);
+  });
+}
+
+document.getElementById("btnWaBack").addEventListener("click", () => {
+  currentChatId = null;
+  document.getElementById("waThreadView").classList.add("hidden");
+  document.getElementById("waChatList").classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.add("hidden");
+  document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
+});
+
+// Audio Vault Unlock (0408 — zero hints shown on screen!)
+document.getElementById("btnUnlockAudio").addEventListener("click", () => {
+  const v = document.getElementById("audCodeInput").value.trim();
+  if (v === "0408") {
+    beep(920, 0.15);
+    document.getElementById("audioLockCard").classList.add("hidden");
+    document.getElementById("audioUnlockedBox").classList.remove("hidden");
+  } else {
+    beep(205, 0.22);
+    document.getElementById("audErr").textContent = COPY.audErr;
+  }
+});
+
+let activeTrack = null;
+function stopTrack() {
+  if (!activeTrack) return;
+  activeTrack.player.pause();
+  activeTrack.bars.classList.remove("playing");
+  activeTrack.btn.textContent = "▶ Play";
+  activeTrack = null;
+}
+function toggleSpeech(barsId, btnId, key) {
+  const btn = document.getElementById(btnId);
+  const same = activeTrack?.btn === btn;
+  stopTrack();
+  if (same) return;
+  const bars = document.getElementById(barsId);
+  const player = new Audio("audio/" + lang + "-" + key + ".m4a");
+  activeTrack = {player, bars, btn};
+  bars.classList.add("playing");
+  btn.textContent = "■ Stop";
+  player.onended = () => { if (activeTrack?.player === player) stopTrack(); };
+  player.play().catch(() => {
+    if (activeTrack?.player !== player) return;
+    stopTrack();
+    btn.textContent = "Retry";
+  });
+}
+
+document.getElementById("btnPlayMemo").addEventListener("click", () => toggleSpeech("barsMemo", "btnPlayMemo", "vmText"));
+document.getElementById("btnPlay1").addEventListener("click", () => toggleSpeech("bars1", "btnPlay1", "t1Text"));
+document.getElementById("btnPlay2").addEventListener("click", () => toggleSpeech("bars2", "btnPlay2", "t2Text"));
+document.getElementById("btnPlay3").addEventListener("click", () => toggleSpeech("bars3", "btnPlay3", "t3Text"));
+
+function renderAll() {
+  stopTrack();
+  const c = COPY;
+  document.getElementById("govSub").textContent = c.govSub;
+  document.getElementById("govWarn").textContent = c.govWarn;
+  document.getElementById("loginTitle").textContent = c.loginTitle;
+  document.getElementById("loginSub").textContent = c.loginSub;
+  document.getElementById("lblUser").textContent = c.lblUser;
+  document.getElementById("lblPass").textContent = c.lblPass;
+  document.getElementById("btnLogin").textContent = c.btnLogin;
+  document.getElementById("loginErr").textContent = "";
+
+  document.getElementById("modBtnPhone").textContent = c.modPhone;
+  document.getElementById("modBtnAudio").textContent = c.modAudio;
+  document.getElementById("lockDate").textContent = c.lockDate;
+  document.getElementById("pinPrompt").textContent = c.pinPrompt;
+  document.getElementById("subTabVoice").textContent = c.subVoice;
+  document.getElementById("subTabHealth").textContent = c.subHealth;
+  document.getElementById("waHeaderSub").textContent = c.waSub;
+  document.getElementById("vmTag").textContent = c.vmTag;
+  document.getElementById("vmTitle").textContent = c.vmTitle;
+  document.getElementById("vmTranscript").textContent = c.vmText;
+  document.getElementById("hlEyebrow").textContent = c.hlEye;
+  document.getElementById("hlTitle").textContent = c.hlTitle;
+
+  document.getElementById("healthLogs").innerHTML = c.healthLogs.map(r => `
+    <div class="log-row ${r.crit ? 'crit' : ''}">
+      <span class="log-t">${r.t}</span><span>${r.txt}</span>
+    </div>
+  `).join("");
+
+  renderChats();
+  if (currentChatId) openChat(currentChatId);
+
+  document.getElementById("audEyebrow").textContent = c.audEye;
+  document.getElementById("audLockTitle").textContent = c.audTitle;
+  document.getElementById("audLockSub").textContent = c.audSub;
+  document.getElementById("btnUnlockAudio").textContent = c.audBtn;
+  document.getElementById("audErr").textContent = "";
+  document.getElementById("t1Eye").textContent = c.t1Eye;
+  document.getElementById("t1Title").textContent = c.t1Title;
+  document.getElementById("t1Text").innerHTML = c.t1Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t2Eye").textContent = c.t2Eye;
+  document.getElementById("t2Title").textContent = c.t2Title;
+  document.getElementById("t2Text").innerHTML = c.t2Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t3Eye").textContent = c.t3Eye;
+  document.getElementById("t3Title").textContent = c.t3Title;
+  document.getElementById("t3Text").innerHTML = c.t3Text.replace(/\n/g, "<br><br>");
+
+  const pLbl = "▶ Play";
+  ["btnPlayMemo", "btnPlay1", "btnPlay2", "btnPlay3"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b.textContent !== "⏹ Stop") b.textContent = pLbl;
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>

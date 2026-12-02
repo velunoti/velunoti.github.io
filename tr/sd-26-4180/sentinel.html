@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>FBI Sentinel · Dijital Kanıt Terminali · SD-26-4180</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0e1522;
+    --panel2: #151f30;
+    --ink: #e8eef7;
+    --muted: #8b9bb4;
+    --fbi-gold: #d4a84b;
+    --fbi-blue: #2563eb;
+    --crimson: #dc2626;
+    --green: #25d366;
+    --wa-bg: #0b141a;
+    --wa-in: #202c33;
+    --wa-out: #005c4b;
+    --border: rgba(255,255,255,0.12);
+    --mono: "SF Mono", "Menlo", "Consolas", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: radial-gradient(circle at 50% 0%, #131e33 0%, #05080e 100%);
+    color: var(--ink);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding-bottom: 48px;
+  }
+  .hidden { display: none !important; }
+
+  .gov-bar {
+    background: #04070c;
+    border-bottom: 2px solid var(--fbi-gold);
+    padding: 10px 16px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .gov-left { display: flex; align-items: center; gap: 10px; }
+  .seal-ring {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid var(--fbi-gold);
+    background: radial-gradient(circle, #1d3557 0%, #0a1426 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 9px; font-weight: 900; color: var(--fbi-gold);
+    flex-shrink: 0;
+  }
+  .gov-title { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--fbi-gold); letter-spacing: 0.8px; }
+  .gov-sub { font-size: 10.5px; color: var(--muted); }
+
+
+  .wrap { max-width: 530px; margin: 0 auto; padding: 18px 14px; }
+
+  /* LOGIN GATE */
+  .login-card {
+    background: var(--panel);
+    border: 1px solid rgba(212,168,75,0.38);
+    border-radius: 18px;
+    padding: 24px 20px;
+    margin-top: 14px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+  }
+  .warn-box {
+    background: rgba(220,38,38,0.12);
+    border: 1px solid rgba(220,38,38,0.45);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.45;
+    color: #fca5a5;
+    margin-bottom: 18px;
+  }
+  .field-lbl {
+    display: block; font-family: var(--mono); font-size: 11px; font-weight: 800;
+    color: var(--fbi-gold); letter-spacing: 0.8px; margin: 12px 0 6px;
+  }
+  .inp {
+    width: 100%; background: #070b13; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 12px 14px; color: #fff; font-family: var(--mono);
+    font-size: 14px; outline: none;
+  }
+  .inp:focus { border-color: var(--fbi-gold); }
+  .btn-primary {
+    width: 100%; margin-top: 18px; background: var(--fbi-gold); color: #070a10;
+    border: none; border-radius: 11px; padding: 13px; font-size: 13px; font-weight: 900;
+    letter-spacing: 0.7px; cursor: pointer;
+  }
+  .err-msg {
+    color: #f87171; font-family: var(--mono); font-size: 12px;
+    text-align: center; margin-top: 12px; min-height: 18px;
+  }
+
+  /* MODULE TABS */
+  .agent-strip {
+    background: rgba(37,99,235,0.14); border: 1px solid rgba(59,130,246,0.35);
+    border-radius: 12px; padding: 9px 12px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--mono); font-size: 11px; color: #bfdbfe;
+  }
+  .mod-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px;
+  }
+  .mod-tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 12px 10px; border-radius: 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; text-align: center;
+  }
+  .mod-tab.active {
+    background: rgba(212,168,75,0.16); border-color: var(--fbi-gold); color: var(--fbi-gold);
+  }
+
+  /* REALISTIC HINT-FREE IPHONE */
+  .iphone-shell {
+    background: linear-gradient(168deg, #1b2232 0%, #090d15 100%);
+    border: 3px solid #2e3748; border-radius: 36px;
+    padding: 20px 16px 28px;
+    box-shadow: 0 26px 65px rgba(0,0,0,0.7);
+  }
+  .dynamic-island {
+    width: 106px; height: 24px; background: #030508;
+    border-radius: 999px; margin: 0 auto 22px;
+  }
+  .lock-time { text-align: center; font-size: 52px; font-weight: 200; letter-spacing: -1px; }
+  .lock-date { text-align: center; font-size: 13.5px; color: #cbd5e1; margin-bottom: 26px; }
+  .pin-prompt { text-align: center; font-size: 13px; color: #e2e8f0; margin-bottom: 14px; min-height: 18px; }
+  .pin-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; }
+  .pin-dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1.8px solid rgba(255,255,255,0.75); transition: background 0.12s;
+  }
+  .pin-dot.filled { background: #fff; }
+  .pin-dots.shake { animation: shake 0.35s linear; }
+  @keyframes shake {
+    0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)}
+  }
+  .keypad {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; max-width: 256px; margin: 0 auto;
+  }
+  .k-btn {
+    aspect-ratio: 1 / 1; border-radius: 50%;
+    background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.14);
+    color: #fff; font-size: 25px; font-weight: 400; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .k-btn span { font-size: 8.5px; letter-spacing: 1.6px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .k-btn:active { background: rgba(255,255,255,0.32); }
+
+  /* UNLOCKED APPS */
+  .app-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .app-tab {
+    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+    color: var(--ink); border-radius: 11px; padding: 9px 6px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .app-tab.active { background: var(--green); color: #051b0f; border-color: var(--green); }
+  .app-tab.active-gold { background: var(--fbi-gold); color: #090d14; border-color: var(--fbi-gold); }
+  .app-tab.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+
+  .wa-box { background: var(--wa-bg); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+  .wa-header {
+    background: #202c33; padding: 11px 14px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .wa-back {
+    background: rgba(255,255,255,0.12); border: none; color: #fff;
+    padding: 5px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .wa-chat-row {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer;
+  }
+  .wa-chat-row:hover { background: rgba(255,255,255,0.04); }
+  .wa-avatar {
+    width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-weight: 900; font-size: 14px; flex-shrink: 0;
+  }
+  .wa-preview { flex: 1; min-width: 0; }
+  .wa-name { font-size: 13.5px; font-weight: 800; display: flex; justify-content: space-between; }
+  .wa-time { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .wa-snip { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .wa-msgs { padding: 14px 12px; display: flex; flex-direction: column; gap: 10px; max-height: 430px; overflow-y: auto; }
+  .bubble { max-width: 86%; padding: 9px 12px; border-radius: 14px; font-size: 13px; line-height: 1.45; }
+  .bubble.in { background: var(--wa-in); align-self: flex-start; border-top-left-radius: 4px; }
+  .bubble.out { background: var(--wa-out); align-self: flex-end; border-top-right-radius: 4px; }
+  .bubble .sender { font-size: 11px; font-weight: 800; color: #53bdeb; margin-bottom: 3px; }
+  .bubble .meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 5px; font-size: 10px; color: rgba(255,255,255,0.68); }
+  .info-chip {
+    background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.22);
+    color: #fde68a; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; cursor: pointer;
+  }
+  .net-drawer {
+    margin-top: 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,0.45);
+    font-family: var(--mono); font-size: 10.5px; color: #a5f3fc; line-height: 1.45; border-left: 3px solid var(--fbi-gold);
+  }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .audio-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .audio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .play-btn { background: var(--fbi-gold); color: #080b11; border: none; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .bars { display: flex; align-items: center; gap: 3px; height: 22px; margin: 8px 0; }
+  .bar { flex: 1; background: rgba(212,168,75,0.3); height: 6px; border-radius: 3px; }
+  .bars.playing .bar { background: var(--fbi-gold); animation: eq 0.5s ease-in-out infinite alternate; }
+  @keyframes eq { 0%{height:4px} 100%{height:21px} }
+  .transcript { font-size: 12.5px; line-height: 1.55; color: #d8e1ee; background: rgba(0,0,0,0.28); padding: 11px; border-radius: 10px; }
+  .log-row { font-family: var(--mono); font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; gap: 10px; line-height: 1.45; }
+  .log-row.crit { background: rgba(220,38,38,0.15); color: #fecaca; border-left: 3px solid var(--crimson); }
+  .log-t { color: var(--fbi-gold); font-weight: 800; flex-shrink: 0; min-width: 68px; }
+</style>
+</head>
+<body>
+
+<div class="gov-bar">
+  <div class="gov-left">
+    <div class="seal-ring">FBI</div>
+    <div>
+      <div class="gov-title">ABD ADALET BAKANLIĞI · FBI SENTINEL</div>
+      <div class="gov-sub" id="govSub">Dijital Adli Bilişim ve Kanıt Sistemi</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- STEP 1: FBI AGENT LOGIN GATE -->
+  <section id="loginView">
+    <div class="login-card">
+      <div class="warn-box" id="govWarn"></div>
+      <h2 style="font-size:19px; margin-bottom:4px;" id="loginTitle"></h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" id="loginSub"></p>
+
+      <label class="field-lbl" id="lblUser"></label>
+      <input class="inp" type="text" id="inpUser" autocomplete="off" autocapitalize="none" spellcheck="false" />
+
+      <label class="field-lbl" id="lblPass"></label>
+      <input class="inp" type="password" id="inpPass" autocomplete="off" />
+
+      <button class="btn-primary" id="btnLogin"></button>
+      <div class="err-msg" id="loginErr"></div>
+    </div>
+  </section>
+
+  <!-- STEP 2: AUTHENTICATED FBI WORKSTATION -->
+  <section id="workstationView" class="hidden">
+    <div class="agent-strip">
+      <span id="agentBadge">ÖZEL AJAN OLIVIA VELUNOTI · JCIU #OV-1250</span>
+      <span>DOSYA #SD-26-4180</span>
+    </div>
+
+    <div class="mod-tabs">
+      <button class="mod-tab active" id="modBtnPhone"></button>
+      <button class="mod-tab" id="modBtnAudio"></button>
+    </div>
+
+    <!-- MODULE A: CLONED IPHONE (ZERO HINTS ON SCREEN!) -->
+    <div id="panePhone">
+      <div class="iphone-shell" id="phoneLocked">
+        <div class="dynamic-island"></div>
+        <div class="lock-time">23:40</div>
+        <div class="lock-date" id="lockDate"></div>
+        <div class="pin-prompt" id="pinPrompt"></div>
+        <div class="pin-dots" id="pinDots">
+          <div class="pin-dot"></div><div class="pin-dot"></div>
+          <div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+        <div class="keypad" id="keypad"></div>
+      </div>
+
+      <div id="phoneUnlocked" class="hidden">
+        <div class="app-tabs">
+          <button class="app-tab active" id="subTabWA">WhatsApp (7)</button>
+          <button class="app-tab" id="subTabVoice"></button>
+          <button class="app-tab" id="subTabHealth"></button>
+        </div>
+
+        <div class="wa-box" id="appWA">
+          <div class="wa-header">
+            <button class="wa-back hidden" id="btnWaBack">←</button>
+            <div>
+              <div style="font-size:13.5px; font-weight:800;" id="waHeaderTitle">WhatsApp · Dr. Julian Mercer</div>
+              <div style="font-size:10.5px; color:#94a3b8;" id="waHeaderSub"></div>
+            </div>
+          </div>
+          <div id="waChatList"></div>
+          <div id="waThreadView" class="wa-msgs hidden"></div>
+        </div>
+
+        <div class="card hidden" id="appVoice">
+          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); margin-bottom:5px;" id="vmTag"></div>
+          <h3 style="font-size:16px; margin-bottom:10px;" id="vmTitle"></h3>
+          <div class="audio-box">
+            <div class="audio-top">
+              <span style="font-size:11.5px; color:var(--muted);">iPhone_Draft_2142.m4a (00:34)</span>
+              <button class="play-btn" id="btnPlayMemo">▶ Dinle</button>
+            </div>
+            <div class="bars" id="barsMemo"></div>
+            <div class="transcript" id="vmTranscript"></div>
+          </div>
+        </div>
+
+        <div class="card hidden" id="appHealth">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#f87171; font-weight:800; margin-bottom:6px;" id="hlEyebrow"></div>
+          <h3 style="font-size:15.5px; margin-bottom:10px;" id="hlTitle"></h3>
+          <div id="healthLogs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE B: ENCRYPTED AUDIO VAULT (ZERO HINTS ON SCREEN!) -->
+    <div id="paneAudio" class="hidden">
+      <div class="card" id="audioLockCard">
+        <div style="font-family:var(--mono); font-size:11px; color:var(--fbi-gold); margin-bottom:6px;" id="audEyebrow"></div>
+        <h2 style="font-size:18px; margin-bottom:8px;" id="audLockTitle"></h2>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;" id="audLockSub"></p>
+        <input class="inp" type="password" inputmode="numeric" id="audCodeInput" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
+        <button class="btn-primary" id="btnUnlockAudio"></button>
+        <div class="err-msg" id="audErr"></div>
+      </div>
+
+      <div id="audioUnlockedBox" class="hidden">
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#f87171; font-weight:800; margin-bottom:4px;" id="t1Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t1Title"></strong>
+            <button class="play-btn" id="btnPlay1">▶ Dinle</button>
+          </div>
+          <div class="bars" id="bars1"></div>
+          <div class="transcript" id="t1Text"></div>
+        </div>
+
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); font-weight:800; margin-bottom:4px;" id="t2Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t2Title"></strong>
+            <button class="play-btn" id="btnPlay2">▶ Dinle</button>
+          </div>
+          <div class="bars" id="bars2"></div>
+          <div class="transcript" id="t2Text"></div>
+        </div>
+
+        <div class="audio-box">
+          <div style="font-family:var(--mono); font-size:10.5px; color:#60a5fa; font-weight:800; margin-bottom:4px;" id="t3Eye"></div>
+          <div class="audio-top">
+            <strong style="font-size:13.5px;" id="t3Title"></strong>
+            <button class="play-btn" id="btnPlay3">▶ Dinle</button>
+          </div>
+          <div class="bars" id="bars3"></div>
+          <div class="transcript" id="t3Text"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const lang = "tr";
+let enteredPin = "";
+let currentChatId = null;
+
+const COPY = {
+    govSub: "Sentinel Dijital Adli Bilişim & Kanıt Sistemi",
+    govWarn: "Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.",
+    loginTitle: "FBI Sentinel Terminali Girişi",
+    loginSub: "#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.",
+    lblUser: "ÖZEL AJAN KULLANICI ADI",
+    lblPass: "TERMİNAL ŞİFRESİ",
+    btnLogin: "OTURUMU DOĞRULA VE AÇ →",
+    loginErr: "ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.",
+    modPhone: "📱 Kanıt #E-02 (iPhone)",
+    modAudio: "📼 Şifreli Ses Kasası",
+    lockDate: "14 Ekim Çarşamba",
+    pinPrompt: "Parolayı Girin",
+    pinWrong: "Hatalı Parola. Tekrar Deneyin.",
+    subVoice: "🎙️ Sesli Not",
+    subHealth: "❤️ Saat & Wi-Fi",
+    waSub: "Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun",
+    vmTag: "KAYDEDİLMİŞ TASLAK SES NOTU · CİHAZ HAFIZASI",
+    vmTitle: "14 Ekim 2026 · 21:42 — 'Yarınki Galadan Önce'",
+    vmText: "Ben Julian Mercer, saat 21.42. İki yıl boyunca küçük Lily Chen’in 7 numaralı ameliyathanede ölmesinden kendimi sorumlu tuttum. Dün gece emekli hemşire Martha Bell bana kalp-akciğer pompasının kayıt dökümünü gönderdi. Dijital kayıtlar silinmeden önce kâğıda basılmış. Dökümde her şey yazıyor. Güvendiğim biri pompaya verilmesi gereken dozun 10 katını girmiş. Ben de iki yıl boyunca suçu kendimde aradım. Saat 22.15’te 408 numaralı süite gelecek. Ya yarın sabah saat 8’de tıp kuruluna ve savcıya itiraf eder ya da dosyayı bizzat teslim ederim.",
+    hlEye: "APPLE WATCH SERIES 9 + iOS AĞ TELEMETRİSİ",
+    hlTitle: "14 Ekim 2026 — Senkronize Biyometrik & Wi-Fi Kaydı",
+    healthLogs: [
+      { t: "22:14:02", txt: "Nabız: 76 bpm · Bağlı Wi-Fi: Harborview_Guest_5G (Süit 408)", crit: false },
+      { t: "22:24:19", txt: "Nabız: 109 bpm (Ani stres artışı) · Harborview_Guest_5G", crit: false },
+      { t: "22:33:08", txt: "Nabız: 41 bpm (Ağır solunum/kalp baskılanması)", crit: true },
+      { t: "22:38:14", txt: "⚠️ SON OPTİK ÖLÇÜM. Saat Süit 408’de Mercer’ın bileğinde bulundu.", crit: true },
+      { t: "22:43:05", txt: "iPhone Hareket & Basınç Sensörü: Hızlı adımlar + 4 kat asansör inişi (Saat Oda 408'de sabit kaldı)", crit: true },
+      { t: "23:11:52", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: METRO_HOSP_STAFF_WIFI (Metro Hastanesi Yeraltı Otoparkı B2)", crit: true },
+      { t: "23:38:40", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: Harborview_Guest_5G (Otel 4. Kat Koridoru)", crit: false }
+    ],
+    audEye: "EMNİYET & OTEL ŞİFRELİ SES ARŞİVİ",
+    audTitle: "Kısıtlı Ses Kasası — Dosya #SD-26-4180",
+    audSub: "Emniyet Kanıt Muhafaza Birimi tarafından atanan 4 haneli güvenlik şifresini girin.",
+    audBtn: "SES KASASINI ÇÖZ →",
+    audErr: "ERİŞİM REDDEDİLDİ: Hatalı 4 haneli kasa şifresi.",
+    t1Eye: "KAYIT #A-01 · HARBORVIEW 911 ACİL ÇAĞRI MERKEZİ",
+    t1Title: "14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead",
+    t1Text: "OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.",
+    t2Eye: "KAYIT #A-02 · 4. KAT SERVİS KORİDORU İNTERKOM KAYDI",
+    t2Title: "14 Ekim 2026 · 22:03:40 — Süit 408 Kapı Önü",
+    t2Text: "[Kapı açılır. Koridor penceresinden yağmur sesi gelir.]\nDR. MERCER: Bir dakika içeri gelir misin, David? Lütfen.\nDAVID CHEN: Doktor Bey, Yüzbaşı Miller ya da otel yönetimi ana kartımı kapınızda okuttuğumu görürse beni işten atarlar.\nDR. MERCER: Bu banka çekini al. 150 bin dolar. Lily’nin burs fonu için. Gözlerime bak, David. 7 numaralı ameliyathanede Lily’ye ne olduğunu artık biliyorum. Pompa kaydında dozun yanlış girildiği yazıyor. Yemin ederim, yarın sabah saat 9’a kadar bu kayıt savcının elinde olacak.\nDAVID CHEN: Doğru söylüyorsunuz. Teşekkür ederim, Doktor Bey. İyi geceler.\n[Kapı kapanır ve içeriden sürgülenir. Saat 22:08:04.]",
+    t3Eye: "KAYIT #A-03 · OTEL LOBİ BAR GÜVENLİK MİKROFONU",
+    t3Title: "14 Ekim 2026 · 21:44:18 — Harborview Zemin Kat Lounge",
+    t3Text: "[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı.",
+    chats: [
+      {
+        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
+        snip: "Affet beni Nora. Bu utancı taşıyamam...",
+        msgs: [
+          { out: true, t: "14 Eki · 17:20", txt: "Nora, 15 Ekim akşamındaki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. [İngilizce aslı Oxford imlasıyla: 'honour' ve 'colour']", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
+          { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, kariyerimi size borçluyum. Bu gece Metro Çocuk Yoğun Bakım'da nöbetteyim, sabah görüşürüz!", net: "Baz: Metro Hastanesi Sektör #M-02" },
+          { out: true, t: "14 Eki · 19:24", txt: "Nora, Martha’dan bir belge geldi. Bu akşam mutlaka konuşmamız gerekiyor.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "14 Eki · 21:48", txt: "Nora. Çağrı cihazını yarım saatliğine devret. Onu çeyrek geçe Süit 408’e gel. OR-7 kağıt pompa dökümü elimde. Bu gece beni polisi aramak zorunda bırakma.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
+          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. [İngilizce metin Amerikan imlasıyla: 'apologize', 'theater', 'color', 'gray', 'dishonor'!]", net: "Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)" }
+        ]
+      },
+      {
+        id: "martha", name: "Martha Bell (Emekli Hemşire)", color: "#2d6a4f", initials: "MB", time: "13 Eki",
+        snip: "Dr. Mercer, OR-7 kağıt pompa çıktısını sakladım...",
+        msgs: [
+          { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, vicdanım artık elvermiyor. 19 Mart 2024'te Lily Chen ameliyatında dijital hafıza sıfırlanmadan önce termal kağıt yedeği dolabımda basılmıştı.", net: "Baz: Kuzey Yakası #N-11" },
+          { out: false, t: "13 Eki · 21:16", txt: "Şu koda bakın: Çocuğu şoka sokan siz değilsiniz! Sisteme 'NH-44' koduyla giren Dr. Nora Halstead dozu 10 katına çıkarmış! O gece amfetamin almıştı, elleri titriyordu!", net: "Baz: Kuzey Yakası #N-11" },
+          { out: true, t: "13 Eki · 21:30", txt: "Aman Tanrım Martha... O çıktıyı sakla. Yarın gece galadan önce yüzleşip sabah Başsavcılığa teslim edeceğim.", net: "Wi-Fi: Harborview_Guest_5G" }
+        ]
+      },
+      {
+        id: "group", name: "Çocuk Yoğun Bakım Gece Nöbeti", color: "#1d4e89", initials: "YB", time: "22:42",
+        snip: "Samir: Kartınızı iki seferde de okuttum hocam.",
+        msgs: [
+          { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir dizim çok ağrıyor, Nöbet Odası B'de 45 dk uzanacağım, sakın kapıyı çalmayın. Askıdaki bordo önlüğümü ve yaka kartımı alıp üçüncü kattaki ilaç deposundan iki kez heparin alır mısın? İlki onu çeyrek geçe, ikincisi de on bire yirmi kala gibi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Hemen hocam! Tüpleri taşımak için önlüğünüzü giydim, spor ayakkabılarımla iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "İkisini de aldım hocam. Kartınızı iki seferde de okuttum. Önlüğünüzü ve kartınızı askıya bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
+        ]
+      },
+      {
+        id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "21:32",
+        snip: "Victor, Uber'e binip evine git. Raporum kesin.",
+        msgs: [
+          { out: false, t: "14 Eki · 20:55", txt: "Julian, aşağıda otelin lobi barındayım. Cuma sabahı o ölüm oranı raporunu kurula verirsen cerrahi hayatım biter. Aşağı in, yüz yüze konuşalım!", net: "Wi-Fi: Harborview_Guest_5G (Lobi)" },
+          { out: true, t: "14 Eki · 21:32", txt: "Victor, beş dakika önce seni barda gördüm—dört kadeh içmişsin, ayakta duramıyorsun. Barmen sana Uber çağırsın. Hasta verilerini çarpıtmanın affı yok.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" }
+        ]
+      },
+      {
+        id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "20:38",
+        snip: "Şu an BA-214 Londra uçağına biniyorum...",
+        msgs: [
+          { out: false, t: "14 Eki · 19:10", txt: "Julian lütfen bir daha düşün. Vakfına 500.000$ bağış yapalım—P7 kalp kapağı hakkında FDA'ya uyarı gönderirsen Salı günkü 140 milyon dolarlık halka arzımız çöker!", net: "Baz: Havalimanı Otoyolu" },
+          { out: true, t: "14 Eki · 19:18", txt: "Geçmişteki yakınlığımız sessizliğimi satın alamaz Camille. Çocukların hayatı söz konusu.", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: false, t: "14 Eki · 20:38", txt: "Peki. Az önce C14 kapısında biyometrik kontrolden geçtim, BA-214 Londra uçağına biniyorum. Pazartesi avukatlarımız görüşür.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
+        ]
+      },
+      {
+        id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "21:05",
+        snip: "Para pazartesi öğlene kadar hesapta olsun.",
+        msgs: [
+          { out: false, t: "14 Eki · 20:50", txt: "Julian, defterde 680 bin dolarlık transferi işaretlediğini gördüm. Yalvarırım denetçilere gitme—Pazartesi sabahı ticari satışım kapanıyor, kuruşu kuruşuna yatıracağım!", net: "Wi-Fi: Harborview_Guest_5G" },
+          { out: true, t: "14 Eki · 21:05", txt: "Para pazartesi öğlene kadar hesapta olsun, Marcus. Köprüden geçerken dikkatli sür.", net: "Wi-Fi: Harborview_Guest_5G" }
+        ]
+      },
+      {
+        id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "22:48",
+        snip: "Hâlâ Batı Yakası'nda ablamdayım. Yarın konuşalım...",
+        msgs: [
+          { out: false, t: "14 Eki · 22:48", txt: "Julian, bütün akşam Batı Yakası'nda ablamın evinde bizi düşündüm. Avukatları boş ver—yarın galadan sonra baş başa konuşabilir miyiz?", net: "Baz: Batı Yakası Kulesi #W-19 (29 km Batı) · Okunmadı" }
+        ]
+      }
+    ]
+  };
+
+let audioCtx = null;
+function beep(freq, dur) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = freq; g.gain.value = 0.05;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch (e) {}
+}
+
+["barsMemo", "bars1", "bars2", "bars3"].forEach(id => {
+  const el = document.getElementById(id);
+  for (let i = 0; i < 28; i++) {
+    const b = document.createElement("div");
+    b.className = "bar";
+    b.style.animationDelay = ((i % 7) * 0.08) + "s";
+    el.appendChild(b);
+  }
+});
+
+// Build realistic iOS keypad (ZERO hints!)
+const kp = document.getElementById("keypad");
+const letters = {2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"};
+[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(k => {
+  if (k === "") { kp.appendChild(document.createElement("div")); return; }
+  const b = document.createElement("button");
+  b.className = "k-btn";
+  b.innerHTML = k === "⌫" ? "⌫" : `${k}${letters[k] ? `<span>${letters[k]}</span>` : `<span>&nbsp;</span>`}`;
+  b.addEventListener("click", () => onKey(String(k)));
+  kp.appendChild(b);
+});
+
+function onKey(k) {
+  beep(640, 0.04);
+  if (k === "⌫") enteredPin = enteredPin.slice(0, -1);
+  else if (enteredPin.length < 4) enteredPin += k;
+
+  const dots = document.querySelectorAll(".pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+
+  if (enteredPin.length === 4) {
+    if (enteredPin === "4719") {
+      beep(880, 0.12);
+      setTimeout(() => beep(1174, 0.2), 110);
+      document.getElementById("phoneLocked").classList.add("hidden");
+      document.getElementById("phoneUnlocked").classList.remove("hidden");
+    } else {
+      beep(200, 0.22);
+      const wrap = document.getElementById("pinDots");
+      wrap.classList.add("shake");
+      document.getElementById("pinPrompt").textContent = COPY.pinWrong;
+      setTimeout(() => {
+        wrap.classList.remove("shake");
+        enteredPin = "";
+        dots.forEach(d => d.classList.remove("filled"));
+      }, 420);
+    }
+  }
+}
+
+// Login Authentication: oliviavelunoti / ov1250!
+function attemptLogin() {
+  const u = document.getElementById("inpUser").value.trim().toLowerCase();
+  const p = document.getElementById("inpPass").value.trim();
+  if (u === "oliviavelunoti" && p === "ov1250!") {
+    beep(780, 0.12);
+    setTimeout(() => beep(1040, 0.18), 110);
+    document.getElementById("loginView").classList.add("hidden");
+    document.getElementById("workstationView").classList.remove("hidden");
+  } else {
+    beep(190, 0.24);
+    document.getElementById("loginErr").textContent = COPY.loginErr;
+  }
+}
+document.getElementById("btnLogin").addEventListener("click", attemptLogin);
+document.getElementById("inpPass").addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
+
+// Module Switcher
+document.getElementById("modBtnPhone").addEventListener("click", () => {
+  document.getElementById("panePhone").classList.remove("hidden");
+  document.getElementById("paneAudio").classList.add("hidden");
+  document.getElementById("modBtnPhone").classList.add("active");
+  document.getElementById("modBtnAudio").classList.remove("active");
+});
+document.getElementById("modBtnAudio").addEventListener("click", () => {
+  document.getElementById("paneAudio").classList.remove("hidden");
+  document.getElementById("panePhone").classList.add("hidden");
+  document.getElementById("modBtnAudio").classList.add("active");
+  document.getElementById("modBtnPhone").classList.remove("active");
+});
+
+// Phone Sub-Apps
+[
+  ["subTabWA", "appWA", "active"],
+  ["subTabVoice", "appVoice", "active-gold"],
+  ["subTabHealth", "appHealth", "active-red"]
+].forEach(([bId, pId, cls]) => {
+  document.getElementById(bId).addEventListener("click", () => {
+    ["appWA", "appVoice", "appHealth"].forEach(x => document.getElementById(x).classList.toggle("hidden", x !== pId));
+    ["subTabWA", "subTabVoice", "subTabHealth"].forEach(x => document.getElementById(x).className = "app-tab");
+    document.getElementById(bId).classList.add(cls);
+  });
+});
+
+function renderChats() {
+  const list = document.getElementById("waChatList");
+  list.innerHTML = "";
+  COPY.chats.forEach(c => {
+    const r = document.createElement("div");
+    r.className = "wa-chat-row";
+    r.innerHTML = `
+      <div class="wa-avatar" style="background:${c.color};">${c.initials}</div>
+      <div class="wa-preview">
+        <div class="wa-name"><span>${c.name}</span><span class="wa-time">${c.time}</span></div>
+        <div class="wa-snip">${c.snip}</div>
+      </div>
+    `;
+    r.addEventListener("click", () => openChat(c.id));
+    list.appendChild(r);
+  });
+}
+
+function openChat(id) {
+  currentChatId = id;
+  const chat = COPY.chats.find(x => x.id === id);
+  if (!chat) return;
+  document.getElementById("waChatList").classList.add("hidden");
+  const v = document.getElementById("waThreadView");
+  v.classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.remove("hidden");
+  document.getElementById("waHeaderTitle").textContent = chat.name;
+  v.innerHTML = "";
+  const lbl = "ⓘ Ağ Bilgisi";
+  chat.msgs.forEach(m => {
+    const b = document.createElement("div");
+    b.className = "bubble " + (m.out ? "out" : "in");
+    b.innerHTML = `
+      ${m.sender ? `<div class="sender">${m.sender}</div>` : ""}
+      <div>${m.txt}</div>
+      <div class="meta"><span>${m.t}</span><button class="info-chip">${lbl}</button></div>
+      <div class="net-drawer hidden">${m.net}</div>
+    `;
+    b.querySelector(".info-chip").addEventListener("click", () => {
+      b.querySelector(".net-drawer").classList.toggle("hidden");
+      beep(720, 0.07);
+    });
+    v.appendChild(b);
+  });
+}
+
+document.getElementById("btnWaBack").addEventListener("click", () => {
+  currentChatId = null;
+  document.getElementById("waThreadView").classList.add("hidden");
+  document.getElementById("waChatList").classList.remove("hidden");
+  document.getElementById("btnWaBack").classList.add("hidden");
+  document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
+});
+
+// Audio Vault Unlock (0408 — zero hints shown on screen!)
+document.getElementById("btnUnlockAudio").addEventListener("click", () => {
+  const v = document.getElementById("audCodeInput").value.trim();
+  if (v === "0408") {
+    beep(920, 0.15);
+    document.getElementById("audioLockCard").classList.add("hidden");
+    document.getElementById("audioUnlockedBox").classList.remove("hidden");
+  } else {
+    beep(205, 0.22);
+    document.getElementById("audErr").textContent = COPY.audErr;
+  }
+});
+
+let activeTrack = null;
+function stopTrack() {
+  if (!activeTrack) return;
+  activeTrack.player.pause();
+  activeTrack.bars.classList.remove("playing");
+  activeTrack.btn.textContent = "▶ Dinle";
+  activeTrack = null;
+}
+function toggleSpeech(barsId, btnId, key) {
+  const btn = document.getElementById(btnId);
+  const same = activeTrack?.btn === btn;
+  stopTrack();
+  if (same) return;
+  const bars = document.getElementById(barsId);
+  const player = new Audio("audio/" + lang + "-" + key + ".m4a");
+  activeTrack = {player, bars, btn};
+  bars.classList.add("playing");
+  btn.textContent = "■ Durdur";
+  player.onended = () => { if (activeTrack?.player === player) stopTrack(); };
+  player.play().catch(() => {
+    if (activeTrack?.player !== player) return;
+    stopTrack();
+    btn.textContent = "Tekrar dinle";
+  });
+}
+
+document.getElementById("btnPlayMemo").addEventListener("click", () => toggleSpeech("barsMemo", "btnPlayMemo", "vmText"));
+document.getElementById("btnPlay1").addEventListener("click", () => toggleSpeech("bars1", "btnPlay1", "t1Text"));
+document.getElementById("btnPlay2").addEventListener("click", () => toggleSpeech("bars2", "btnPlay2", "t2Text"));
+document.getElementById("btnPlay3").addEventListener("click", () => toggleSpeech("bars3", "btnPlay3", "t3Text"));
+
+function renderAll() {
+  stopTrack();
+  const c = COPY;
+  document.getElementById("govSub").textContent = c.govSub;
+  document.getElementById("govWarn").textContent = c.govWarn;
+  document.getElementById("loginTitle").textContent = c.loginTitle;
+  document.getElementById("loginSub").textContent = c.loginSub;
+  document.getElementById("lblUser").textContent = c.lblUser;
+  document.getElementById("lblPass").textContent = c.lblPass;
+  document.getElementById("btnLogin").textContent = c.btnLogin;
+  document.getElementById("loginErr").textContent = "";
+
+  document.getElementById("modBtnPhone").textContent = c.modPhone;
+  document.getElementById("modBtnAudio").textContent = c.modAudio;
+  document.getElementById("lockDate").textContent = c.lockDate;
+  document.getElementById("pinPrompt").textContent = c.pinPrompt;
+  document.getElementById("subTabVoice").textContent = c.subVoice;
+  document.getElementById("subTabHealth").textContent = c.subHealth;
+  document.getElementById("waHeaderSub").textContent = c.waSub;
+  document.getElementById("vmTag").textContent = c.vmTag;
+  document.getElementById("vmTitle").textContent = c.vmTitle;
+  document.getElementById("vmTranscript").textContent = c.vmText;
+  document.getElementById("hlEyebrow").textContent = c.hlEye;
+  document.getElementById("hlTitle").textContent = c.hlTitle;
+
+  document.getElementById("healthLogs").innerHTML = c.healthLogs.map(r => `
+    <div class="log-row ${r.crit ? 'crit' : ''}">
+      <span class="log-t">${r.t}</span><span>${r.txt}</span>
+    </div>
+  `).join("");
+
+  renderChats();
+  if (currentChatId) openChat(currentChatId);
+
+  document.getElementById("audEyebrow").textContent = c.audEye;
+  document.getElementById("audLockTitle").textContent = c.audTitle;
+  document.getElementById("audLockSub").textContent = c.audSub;
+  document.getElementById("btnUnlockAudio").textContent = c.audBtn;
+  document.getElementById("audErr").textContent = "";
+  document.getElementById("t1Eye").textContent = c.t1Eye;
+  document.getElementById("t1Title").textContent = c.t1Title;
+  document.getElementById("t1Text").innerHTML = c.t1Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t2Eye").textContent = c.t2Eye;
+  document.getElementById("t2Title").textContent = c.t2Title;
+  document.getElementById("t2Text").innerHTML = c.t2Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t3Eye").textContent = c.t3Eye;
+  document.getElementById("t3Title").textContent = c.t3Title;
+  document.getElementById("t3Text").innerHTML = c.t3Text.replace(/\n/g, "<br><br>");
+
+  const pLbl = "▶ Dinle";
+  ["btnPlayMemo", "btnPlay1", "btnPlay2", "btnPlay3"].forEach(id => {
+    const b = document.getElementById(id);
+    if (b.textContent !== "■ Durdur") b.textContent = pLbl;
+  });
+}
+
+renderAll();
+</script>
+</body>
+</html>

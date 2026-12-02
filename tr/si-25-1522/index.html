@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>FBI Sentinel · Dosya #SI-25-1522 — Açık Deniz: 15. Mürettebat</title>
+<style>
+:root{--bg:#0b131d;--panel:#132030;--panel2:#192a3e;--ink:#f2eee6;--sub:#a6b6c5;--border:#364b61;--accent:#dfB46b;--highlight:#7dd3fc;--emerald:#10b981;--crimson:#ef4444}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#16263b 0%,#080e16 100%);color:var(--ink);font:1rem/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:3rem}
+header,main{max-width:56rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.4rem)}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid rgba(223,180,107,.45);background:rgba(6,10,16,.72)}
+.brand{display:flex;align-items:center;gap:.75rem}
+.seal{display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;width:2.65rem;height:2.65rem;flex-shrink:0;color:var(--accent);background:#101c2c;font:800 .8rem Georgia,serif}
+.brand strong{display:block;color:var(--accent);letter-spacing:.09em;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.brand small{display:block;color:var(--sub);font-size:.76rem}
+.badge-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--accent);border:1px solid rgba(223,180,107,.4);padding:.32rem .65rem;border-radius:999px;background:rgba(223,180,107,.09)}
+.case-banner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:#142438;padding:.58rem .85rem;border-radius:.38rem;margin:.4rem 0 1rem;letter-spacing:.06em}
+h1{font:clamp(1.75rem,5vw,2.65rem)/1.12 Georgia,serif;margin:.2rem 0 1.2rem;color:#fff}
+h2{font:700 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.6rem;margin:0 0 .85rem;letter-spacing:.03em}
+h3{font:700 1.18rem/1.3 Georgia,serif;margin:0 0 .6rem}
+p{margin:0 0 .75rem}
+section.panel{background:var(--panel);border:1px solid var(--border);border-radius:.55rem;padding:clamp(.95rem,3vw,1.45rem);margin-bottom:1.25rem;box-shadow:0 18px 42px rgba(0,0,0,.38)}
+details{border-top:1px solid rgba(255,255,255,.1);padding:.72rem 0}
+details:first-of-type{border-top:0;padding-top:.15rem}
+summary{cursor:pointer;font-weight:700;color:#fff}
+details p{color:var(--sub);margin:.58rem 0 0;font-size:.95rem;line-height:1.58;white-space:pre-line}
+.key{display:inline-block;min-width:4.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--highlight);font-size:.84rem}
+button,select,input{font:inherit}
+input,select{background:#09111a;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.38rem;padding:.58rem .7rem;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+select{width:100%;margin-top:.38rem}
+button.primary{background:var(--accent);color:#0b1017;border:0;border-radius:.42rem;padding:.68rem 1.25rem;font-weight:800;cursor:pointer;letter-spacing:.03em}
+button.primary:disabled{opacity:.55;cursor:default}
+.code-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.55rem}
+.pin-input{width:8.5rem;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.2rem;letter-spacing:.25em}
+.seed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.75rem 0 1rem}
+.seed-slot{display:flex;align-items:center;gap:.4rem;background:#09111a;border:1px solid var(--border);padding:.35rem .55rem;border-radius:.38rem}
+.seed-slot span{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--accent);min-width:1.4rem}
+.seed-slot input{border:0;background:transparent;padding:.2rem;width:100%;font-family:ui-monospace,monospace;font-size:.9rem;text-transform:lowercase}
+.vault-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.vault-grid .seed-slot{display:grid;gap:.25rem}
+.vault-grid input{text-transform:uppercase}
+.stack{display:grid;gap:.95rem}
+.q-lbl{display:block;font-weight:700;font-size:.95rem;color:#f8fafc}
+.status{min-height:1.5em;font-weight:700;margin:.7rem 0 0}
+.status.ok{color:#34d399}
+.status.err{color:#fca5a5}
+.solution-card{margin-top:1.1rem;background:linear-gradient(160deg,#0d281f 0%,#081712 100%);border:2px solid var(--emerald);border-radius:.65rem;padding:1.25rem}
+.halcyon-note{margin-top:1rem;padding:.95rem 1.05rem;border:1px dashed rgba(223,180,107,.75);border-radius:.48rem;background:rgba(223,180,107,.09);color:#fef3c7;font-size:.92rem;line-height:1.56}
+.cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
+.subtle{color:var(--sub);font-size:.92rem}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="seal" aria-hidden="true">FBI</div>
+    <div>
+      <strong id="hdrAgency"></strong>
+      <small id="hdrSub"></small>
+    </div>
+  </div>
+  <div class="badge-id" id="hdrCase"></div>
+</header>
+<main>
+  <div class="case-banner" id="bannerText"></div>
+  <h1 id="caseTitle"></h1>
+
+  <section class="panel">
+    <h2 id="phase1Title"></h2>
+    <div id="openRecords"></div>
+  </section>
+
+  <section class="panel" id="gateSection">
+    <h2 id="phase2Title"></h2>
+    <p class="subtle" id="gatePrompt"></p>
+    <form id="unlockForm">
+      <div id="unlockWidget"></div>
+      <div class="code-row"><button type="submit" class="primary" id="unlockBtn"></button></div>
+    </form>
+    <p class="status" id="gateStatus" role="status"></p>
+  </section>
+
+  <section class="panel" id="sealedSection" hidden>
+    <h2 id="phase3Title" tabindex="-1"></h2>
+    <div id="sealedRecords"></div>
+  </section>
+
+  <section class="panel" id="indictSection" hidden>
+    <h2 id="phase4Title"></h2>
+    <p class="subtle" id="indictSub"></p>
+    <form id="indictForm" class="stack">
+      <div id="questionsWrap" class="stack"></div>
+      <div><button type="submit" class="primary" id="submitBtn"></button></div>
+    </form>
+    <p class="status" id="indictStatus" role="status"></p>
+    <div id="victoryBox" class="solution-card" hidden>
+      <h3 id="solHeading" style="color:#34d399"></h3>
+      <p id="solBody" style="color:#e2e8f0;white-space:pre-line"></p>
+      <div class="halcyon-note" id="halcyonBox"></div>
+      
+    </div>
+  </section>
+</main>
+<script id="payload" type="application/json">{"caseCode": "SI-25-1522", "title": "Açık Deniz: 15. Mürettebat", "unlockType": "pin", "unlockCode": "1522", "vaultSlots": [], "gatePrompt": "Kalkış listesindeki erzak görevlisinin sıra sayısı, sonra et dolabı rafı.", "openRecords": [{"id": "D-01", "title": "Çıkış mürettebat listesi", "body": "15 kişi. Telsiz: Owen Marr. Mutfak erzak görevlisi: Emil Rusk, sıra 15. Kaptan ve liman mührü var."}, {"id": "D-02", "title": "Konteyner sicili", "body": "Halcyon Emanet Hizmetleri #HF-1522. Yedek paletlerin arasına yerleştirilen yalıtımlı kasa, kalkıştan önce yalnızca gemi evrakında yer almış."}, {"id": "E-03", "title": "18. gün sayım cetveli", "body": "Güvertede 14 sağ ve Owen Marr’ın naaşı. Soğuk odadaki ikinci naaş aramadan sonra ayrı ek satıra yazıldı."}, {"id": "E-04", "title": "Erzak ve vardiya kayıtları", "body": "Emil Rusk imzası gün 1–3’te düzenli. 4. günden sonra Rusk satırında harf aralığı ve kıvrım değişiyor. Gün 4’te erzak rafı 22’ye giriş yapan son işçi Rusk."}, {"id": "E-05", "title": "Revir diş çizelgesi", "body": "Emil Rusk’un sağ alt protezi P-662. Aynı seri numarası, önceden alınan röntgenin arka sayfasında ve diş tedavi kartında var."}, {"id": "E-06", "title": "Liman eki dizini", "body": "İlk bölüm ad listesindeki erzak görevlisinin sıra sayısı. İkinci bölüm et dolabındaki erzak rafı. İki alan da iki hane."}, {"id": "EX-15", "title": "Kalkış defteri", "body": "Kayıtlı 15 · Erzak görevlisi, sıra 15."}, {"id": "EX-15", "title": "İlk liman sayımı", "body": "14 sağ · 1 naaş güvertede."}, {"id": "EX-15", "title": "Ek arama satırı", "body": "1 naaş et dolabında · gerçek toplam ____"}], "sealedRecords": [{"id": "X-01", "title": "Diş protezi kimlik raporu", "body": "P-662 damgası ve çene röntgenindeki restorasyonlar Emil Rusk’a uyuyor. Soğuk odadaki ikinci kişi asıl erzak görevlisiydi."}, {"id": "X-02", "title": "Liman kimlik karşılaştırması", "body": "Rusk diye kendini tanıtan sağ kişinin izleri eski liman işçisi Tad Renn’in kimlik kartına uyuyor. Kalkıştan önceki yükleme karesinde Renn’in imzasını taşıyan boş kasa var; iç kapakta aynı parmak izi."}, {"id": "X-03", "title": "Zabitin yarım raporu", "body": "Marr, Rusk’un imzasındaki değişikliği yazdı ve ikinci naaşı 17. gün görüp iç haberleşmeye bıraktı. Zabitin odasındaki kopuk iş eldiveni Renn’in dolabındaki parçaya fiziksel olarak uydu."}], "questions": [{"label": "İlk son-gün sayımında kaç sağ kişi vardı?", "options": [["option-1", "15"], ["option-2", "16"], ["verified", "14"]], "answer": "verified"}, {"label": "Soğuk odadaki kişi kimdi?", "options": [["verified", "Emil Rusk"], ["option-1", "Owen Marr"], ["option-2", "Tad Renn"]], "answer": "verified"}, {"label": "Rusk adıyla sayıma katılan kimdi?", "options": [["option-2", "Wes Alder"], ["verified", "Tad Renn"], ["option-1", "Gus North"]], "answer": "verified"}, {"label": "Naaşı hangi kişisel delil tanımladı?", "options": [["option-1", "Mutfak önlüğü"], ["option-2", "Kaptanın çalışma listesi"], ["verified", "P-662 diş protezi ve revir röntgeni"]], "answer": "verified"}, {"label": "Renn’in izini telsiz odasına ne bağladı?", "options": [["verified", "Dolabındaki parçaya uyan kopuk eldiven"], ["option-1", "Kalkış mühürü"], ["option-2", "Sayım düdüğü"]], "answer": "verified"}], "solution": "Kalkış listesinde 15 kişi vardı. Renn gemiye fazladan bindi ve dördüncü günden sonra Emil Rusk’un adını aldı. Rusk’un naaşı et dolabındaydı. Marr bunu kayda geçirince öldürüldü; telsiz odası eldiveni Renn’i oraya bağlar. 14 sağ kişi ile iki naaş toplamı 16’dır.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1522 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-25-1522", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-25-1522)"}}</script>
+<script>
+"use strict";
+const P = JSON.parse(document.getElementById("payload").textContent);
+const $ = id => document.getElementById(id);
+
+$("hdrAgency").textContent = P.ui.hdrAgency;
+$("hdrSub").textContent = P.ui.hdrSub;
+$("hdrCase").textContent = P.caseCode;
+$("bannerText").textContent = P.ui.banner;
+$("caseTitle").textContent = P.title;
+$("phase1Title").textContent = P.ui.phase1;
+$("phase2Title").textContent = P.ui.phase2;
+$("gatePrompt").textContent = P.gatePrompt;
+$("unlockBtn").textContent = P.ui.unlockBtn;
+$("phase3Title").textContent = P.ui.phase3;
+$("phase4Title").textContent = P.ui.phase4;
+$("indictSub").textContent = P.ui.indictSub;
+$("submitBtn").textContent = P.ui.submitBtn;
+$("solHeading").textContent = P.ui.solHeading;
+
+function buildRecordDetails(items) {
+  return items.map(r => {
+    const d = document.createElement("details");
+    const s = document.createElement("summary");
+    const k = document.createElement("span");
+    k.className = "key";
+    k.textContent = r.id;
+    s.append(k, r.title);
+    const p = document.createElement("p");
+    p.textContent = r.body;
+    d.append(s, p);
+    return d;
+  });
+}
+
+$("openRecords").replaceChildren(...buildRecordDetails(P.openRecords));
+
+// Build unlock widget by type ('pin', 'seed12', 'fax6')
+const widget = $("unlockWidget");
+if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  const grid = document.createElement("div");
+  grid.className = P.unlockType === "vault" ? "seed-grid vault-grid" : "seed-grid";
+  const labels = P.unlockType === "vault" ? P.vaultSlots : Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, "0"));
+  labels.forEach((label, i) => {
+    const slot = document.createElement("label");
+    slot.className = "seed-slot";
+    const num = document.createElement("span");
+    num.textContent = label;
+    const inp = document.createElement("input");
+    inp.type = "text";
+    inp.required = true;
+    inp.autocomplete = "off";
+    inp.autocapitalize = "none";
+    inp.spellcheck = false;
+    inp.dataset.idx = String(i);
+    inp.placeholder = P.unlockType === "vault" ? "HF-0000" : P.ui.wordPlaceholder;
+    if (P.unlockType === "vault" && i === labels.length - 1) inp.placeholder = "MASTER-0000";
+    slot.append(num, inp);
+    grid.appendChild(slot);
+  });
+  widget.appendChild(grid);
+} else {
+  const inp = document.createElement("input");
+  inp.id = "codeInput";
+  inp.className = "pin-input";
+  inp.type = "text";
+  inp.required = true;
+  inp.autocomplete = "off";
+  inp.setAttribute("aria-label", P.gatePrompt);
+  if (/^[0-9]+$/.test(P.unlockCode)) inp.inputMode = "numeric";
+  inp.maxLength = P.unlockCode.length;
+  inp.placeholder = "•".repeat(P.unlockCode.length);
+  widget.appendChild(inp);
+}
+
+let isUnlocked = false;
+$("unlockForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (isUnlocked) return;
+  let candidate = "";
+  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+    candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
+  } else {
+    candidate = $("codeInput").value.trim().toUpperCase();
+  }
+  if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
+    isUnlocked = true;
+    $("gateStatus").className = "status ok";
+    $("gateStatus").textContent = P.ui.unlockOk;
+    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+    $("unlockBtn").disabled = true;
+    $("sealedSection").hidden = false;
+    $("indictSection").hidden = false;
+    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+    renderQuestions();
+    $("phase3Title").focus();
+  } else {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.unlockErr;
+  }
+});
+
+function renderQuestions() {
+  const wrap = $("questionsWrap");
+  wrap.innerHTML = "";
+  P.questions.forEach((q, idx) => {
+    const lbl = document.createElement("label");
+    lbl.className = "q-lbl";
+    lbl.textContent = (idx + 1) + ". " + q.label;
+    const sel = document.createElement("select");
+    sel.required = true;
+    sel.dataset.qidx = String(idx);
+    sel.add(new Option(P.ui.selectPrompt, ""));
+    q.options.forEach(([val, txt]) => sel.add(new Option(txt, val)));
+    sel.addEventListener("change", () => {
+      $("indictStatus").textContent = "";
+      $("victoryBox").hidden = true;
+    });
+    lbl.appendChild(sel);
+    wrap.appendChild(lbl);
+  });
+}
+
+$("indictForm").addEventListener("submit", e => {
+  e.preventDefault();
+  if (!isUnlocked) return;
+  const selects = Array.from($("questionsWrap").querySelectorAll("select"));
+  const allRight = selects.every((s, i) => s.value === P.questions[i].answer);
+  if (allRight) {
+    $("indictStatus").className = "status ok";
+    $("indictStatus").textContent = P.ui.indictOk;
+    $("solBody").textContent = P.solution;
+    $("halcyonBox").textContent = P.halcyonNote;
+    if (P.ctaText && P.ctaUrl) {
+      $("ctaLink").textContent = P.ctaText;
+      $("ctaLink").href = P.ctaUrl;
+      $("ctaLink").hidden = false;
+    }
+    $("victoryBox").hidden = false;
+  } else {
+    $("indictStatus").className = "status err";
+    $("indictStatus").textContent = P.ui.indictErr;
+    $("victoryBox").hidden = true;
+  }
+});
+</script>
+</body>
+</html>
