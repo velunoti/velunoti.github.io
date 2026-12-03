@@ -32,7 +32,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["eb27c7bcf3fd89444b5db1be1d527c842e9bfe8184477cd12f2d0183da4833da"],"exhibits":["87a3f37cfd4a4d622a174f09e10c78b3f11dbe827cdf516ad57f7f11c200b3cf","d65d2c7b78784294a35fab421e2ae2cd6c741280b30870a46a62ebc380542e92","e4a276aef701ef7668b00b00db2d94d9689d8c9cd9ba3c025e17ab3122ea2fe4","13a37e89af2d5a2845c30c1e895ca8cab6042c628d5e5aae844e10c0a96a25e8","b1135037facdb98d3ba4c5af39d37408aafa0b0465a61df9ba0adc2682793e16"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SD-25-8912-W01"};
+const warrant = {"names":["f0520755a613f941252b2674627751bf34f8b7ef9fd1f3015480337351e7c601"],"exhibits":["87a3f37cfd4a4d622a174f09e10c78b3f11dbe827cdf516ad57f7f11c200b3cf","d65d2c7b78784294a35fab421e2ae2cd6c741280b30870a46a62ebc380542e92","e4a276aef701ef7668b00b00db2d94d9689d8c9cd9ba3c025e17ab3122ea2fe4","13a37e89af2d5a2845c30c1e895ca8cab6042c628d5e5aae844e10c0a96a25e8","b1135037facdb98d3ba4c5af39d37408aafa0b0465a61df9ba0adc2682793e16"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SD-25-8912-W01"};
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
