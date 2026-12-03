@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Room 408 · Source exhibits</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101a28;color:#f1eadc;font:1rem/1.55 system-ui}
+main{max-width:61rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}a{color:#eac07c}h1{font-family:Georgia,serif}
+details{padding:1rem 0;border-top:1px solid #536273}summary{cursor:pointer}label,input,button{font:inherit}
+input,button{padding:.3rem .6rem}.status{color:#eac07c}
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+</style></head>
+<body><main><a href="index.html">Room 408 home</a><h1>Room 408 · Source exhibits</h1>
+<section><details><summary><strong>R408-01</strong> · Device Examination and Message Timeline</summary><p class="source-meta">Digital Evidence Unit · DR-408-2 · Oct 15, 2026</p><p>Optical watch samples, the extracted device message, and the hospital controller record. The examiner normalized all times to local time.</p><div class="source-wrap"><table class="source-table"><thead><tr><th scope="col">TIME</th><th scope="col">SOURCE</th><th scope="col">OBSERVATION / ENTRY</th></tr></thead><tbody><tr><td>22:33</td><td>Apple Watch</td><td>Optical sample: 41 beats per minute.</td></tr><tr><td>22:38:14</td><td>Apple Watch</td><td>Timestamp of the last optical sample in the extraction.</td></tr><tr><td>22:25–22:50</td><td>ME-4089</td><td>Medical examiner’s estimated death window.</td></tr><tr><td>23:11–23:13</td><td>Hospital network controller</td><td>Examined iPhone associated with the staff access point serving garage B2.</td></tr><tr><td>23:12</td><td>Message database</td><td>Outgoing farewell message · recipient Nora Halstead.</td></tr></tbody></table></div><p>Association places a device within coverage. Other exhibits establish who had the device. Original exports are retained under DR-408-2.</p></details><details><summary><strong>R408-02</strong> · Valet Ticket and Staff Badge Comparison</summary><p class="source-meta">Harborview Grand / Metro Hospital · VA-0891 · Oct 14, 2026</p><p>Separate transcriptions from the valet carbon and hospital shift exhibits.</p><div class="source-wrap"><table class="source-table"><thead><tr><th scope="col">TIME</th><th scope="col">SOURCE</th><th scope="col">OBSERVATION / ENTRY</th></tr></thead><tbody><tr><td>22:11</td><td>Valet stub 0891</td><td>Silver Mazda CX-5 · 7KPV-412 · vehicle accepted.</td></tr><tr><td>22:18</td><td>#NH-44</td><td>Hospital reader record. The paired video frame shows white sneakers.</td></tr><tr><td>22:41</td><td>#NH-44</td><td>Second badge read. The shift observation identifies the intern in white sneakers.</td></tr><tr><td>22:46</td><td>Valet stub 0891</td><td>Same vehicle released. Registration returned to Nora Halstead.</td></tr></tbody></table></div><p>The valet signed the carbon. Badge number and the holder’s physical presence are separate points of comparison.</p></details><details><summary><strong>R408-03</strong> · Trace Comparison and Document Metadata</summary><p class="source-meta">Trace Laboratory · TR-408A · Oct 15, 2026</p><p>Separately collected contact swabs and a read-only export of the farewell draft.</p><div class="source-wrap"><table class="source-table"><thead><tr><th scope="col">ITEM</th><th scope="col">SOURCE</th><th scope="col">OBSERVATION / ENTRY</th></tr></thead><tbody><tr><td>Contact swab</td><td>Suite computer</td><td>Chlorhexidine residue. Blank control was clear.</td></tr><tr><td>Comparison</td><td>ME-4089</td><td>Mercer’s medical-alert bracelet records chlorhexidine allergy.</td></tr><tr><td>Farewell draft</td><td>Saved document</td><td>22:36 · apologize / theater / color / gray</td></tr><tr><td>Mercer exemplar</td><td>Prior signed correspondence</td><td>apologise / theatre / colour / grey</td></tr></tbody></table></div><p>Residue does not individualize a person. The spelling pattern is considered alongside the clinical and physical exhibits.</p></details></section>
+<section><h2>Sealed clinical annex</h2>
+<form id="exhibitGate"><label for="archiveKey">Audio archive key</label>
+<input id="archiveKey" maxlength="4" inputmode="numeric" type="text" required autocomplete="off">
+<button>Open annex</button></form>
+<p id="gateMessage" class="status" role="status"></p><div id="sealedRecords" hidden><details><summary><strong>R408-04</strong> · Operating-Room Printout and Appointment Record</summary><p class="source-meta">Metro Hospital Quality File · OR-7 / MH-24-0319</p><p>Preserved thermal printout from the earlier clinical event and records from Mercer’s meeting packet.</p><div class="source-wrap"><table class="source-table"><thead><tr><th scope="col">FIELD</th><th scope="col">ENTRY IN ORIGINAL</th></tr></thead><tbody><tr><td>Incident</td><td>Mar 19, 2024 · OR-7 · Lily Chen; abnormal device entry.</td></tr><tr><td>Operator field</td><td>NH-44</td></tr><tr><td>Delivery</td><td>Martha Bell’s retained copy reached Mercer on Oct 13, 2026.</td></tr><tr><td>Appointment</td><td>Oct 15 · 8:00 AM · production of original printout and written account.</td></tr></tbody></table></div><p>The archived printout is booked into evidence. Compare the badge identifier in R408-02.</p></details></div></section>
+</main><script>
+document.getElementById("exhibitGate").addEventListener("submit", event => {
+  event.preventDefault();
+  const granted = document.getElementById("archiveKey").value.trim() === "0408";
+  document.getElementById("sealedRecords").hidden = !granted;
+  document.getElementById("gateMessage").textContent = granted ? "" : "The liaison letter on page 2 gives the archive key.";
+});
+</script></body></html>

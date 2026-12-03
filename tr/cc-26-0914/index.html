@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "CC-26-0914", "title": "Saat 09:14 Faksı: Başmimar", "unlockType": "fax6", "unlockCode": "617324", "vaultSlots": [], "gatePrompt": "Paftaları rampadan başlayıp eşleşen çizgi kotlarına göre birleştirdiğinizde her faks numarasının son hanesi, bu sırayla altı haneli ek anahtarını verir.", "openRecords": [{"id": "D-01", "title": "Altı faksın teslim fişi", "body": "22–27 Kasım 2026 · alım saati her gün 09.14. İmzalar: Marta Shaw, teslim; A. Kent, muhafaza."}, {"id": "D-02", "title": "Mimari arşiv sicili", "body": "Halcyon Emanet Hizmetleri #HF-0914. Halden buradaki proje teslim yetkisini vasiyet dosyasına ekledi."}, {"id": "E-03", "title": "Faks paftası · kenar dizini", "body": "Rampa başlangıç. Kenar yükseklikleri: 83, 39→16; 26, 19→31; 94, 25→12; 11, 31→07; 52, 16→25; 47, 07→39. Paftaların solundan sağına izlenir."}, {"id": "E-04", "title": "Faks hizmet emri", "body": "Halden, altı hazır faksı vasiyet temsilcisinin ölüm belgesini teslimini takip eden sabahtan itibaren her sabah 09.14’te göndermek üzere ücretini peşin yatırdı. Hizmet emrinde Cumartesi ve Pazar dâhil ibaresi var."}, {"id": "E-05", "title": "Kapı protokolü", "body": "Giriş ekseni iki parçadan okunur: taşıyıcı sektör, ardından kör panel. Altı doğru parça, mühürlü çizim levhasının dizinidir."}, {"id": "E-06", "title": "Kopmuş numara mührü", "body": "Olay yeri parçasında iki karakter okunuyor: V ve 7. Yanında kırmızı ipek ip var. Asıl vardiya etiketleri emanet dosyasında saklanır."}], "sealedRecords": [{"id": "X-01", "title": "Saha teslim kartı", "body": "V-7 numaralı kurşun mühür ve kırmızı ipek, 21 Kasım 21.32’de Malik Vane’e teslim edildi. İade edilen diğer yarı olay yeri parçasına kırık yönünden oturuyor."}, {"id": "X-02", "title": "Halden’ın iade tutanağı", "body": "Halden, ödemeleri gizleyen çizimleri asıllarıyla teslim etmek istiyordu. Kendi el yazısı Vane’in imzalı talebiyle sahte kat planlarını karşılaştırıyor; tebligat ertesi sabah hazırlanacaktı."}, {"id": "X-03", "title": "Birleşmiş pafta · kasa koridoru", "body": "Batı otoparkı → servis merdiveni → Sektör 09 → Kör Panel 14 → iç aktarım koridoru → Ana Arşiv Kasası. Tezgâh levhasındaki ana dış kasa kodu MASTER-0914. İç bölmeler ayrı emanet sicilleriyle açılır."}], "questions": [{"label": "Hangi parça rampadan hemen sonra gelir?", "options": [["option-1", "83"], ["option-2", "52"], ["verified", "11"]], "answer": "verified"}, {"label": "Girişteki taşıyıcı sektör kaç?", "options": [["verified", "09"], ["option-1", "14"], ["option-2", "26"]], "answer": "verified"}, {"label": "Kör panel numarası nedir?", "options": [["option-2", "52"], ["verified", "14"], ["option-1", "09"]], "answer": "verified"}, {"label": "Olay yeri mührünün iade yarısı kime verilmişti?", "options": [["option-1", "Avery Kent"], ["option-2", "Dorian Pike"], ["verified", "Malik Vane"]], "answer": "verified"}, {"label": "Halden hangi evrakı teslim etmeye hazırlanıyordu?", "options": [["verified", "Ödemeleri gizleyen çizimlerin asıllarını"], ["option-1", "Altı faks alındısını"], ["option-2", "Vasiyet temsil belgesini"]], "answer": "verified"}], "solution": "Halden’ın bıraktığı geçit çizgisi 26, 11, 47, 83, 52, 94 sırasını izler. Faksların 09.14 saati Sektör 09 ve Kör Panel 14’ü doğrular. V-7’nin kırık eşleşmesi Malik Vane’i boğuşmaya bağlar. Halden, Vane’in imzaladığı sahte çizim taleplerini teslim etmek üzereydi. Birleşmiş pafta Ana Arşiv Kasası’nın dış erişim kodunu verir: MASTER-0914.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-0914 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-26-0914", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-26-0914)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "CC-26-0914", "title": "Saat 09:14 Faksı: Başmimar", "unlockType": "fax6", "unlockCode": "617324", "vaultSlots": [], "gatePrompt": "Paftaları rampadan başlayıp eşleşen çizgi kotlarına göre birleştirdiğinizde her faks numarasının son hanesi, bu sırayla altı haneli ek anahtarını verir.", "openRecords": [{"id": "CC18-01", "title": "Ölüm sonrası faks hizmet emri", "issuer": "Emanet bürosu · E-04 · Halden vasiyet dosyası", "body": "Büro imzalı altı zarfı ücret ödenince muhafazaya aldı. Gönderim, temsilci evrakının teslimiyle başladı.", "notes": "Emir evrakı zamana bağlı hizmeti açıklar. Faksların plan sırası, teslim tarihinden ayrı çizgi kotlarıyla bulunur.", "columns": ["ALAN", "İMZALI ASIL"], "rows": [["Talimat sahibi", "Viktor Halden"], ["Talimat tarihi", "Ekim 2026 · altı termal gönderim peşin."], ["Fiili tetikleyici", "Miriam Halden, ölüm belgesi ve temsil evrakı teslimi · 21 Kasım."], ["Saat çizelgesi", "Ertesi sabah 09.14’ten başlayarak altı sabah, hafta sonu dahil."], ["Ücret / zarf teslimi", "Avery Kent · altı kapalı zarf için ayrı muhafaza alındısı."]], "photos": [], "bank": null}, {"id": "CC18-02", "title": "Altı termal nüsha alım ve muhafaza defteri", "issuer": "Marta Shaw / Avery Kent · D-01 · 22–27 Kasım 2026", "body": "Alım sırası aşağıdaki gibidir. Paftalar FAX-1 ve FAX-2 üzerinde dosya arşiv sırasına göre dizilmiştir.", "notes": "Birleştirme satırı · Rampa → ____ → ____ → ____ → ____ → ____. Kenar kotları ve son haneler ayrı alanlara yazılır.", "columns": ["TARİH", "SAAT", "FAKS NO", "TESLİM MÜHRÜ"], "rows": [["2026-11-22", "09:14", "47", "T-22"], ["2026-11-23", "09:14", "52", "T-23"], ["2026-11-24", "09:14", "26", "T-24"], ["2026-11-25", "09:14", "94", "T-25"], ["2026-11-26", "09:14", "83", "T-26"], ["2026-11-27", "09:14", "11", "T-27"]], "photos": [], "bank": null}, {"id": "D-01", "title": "Altı faksın teslim fişi", "body": "22–27 Kasım 2026 · alım saati her gün 09.14. İmzalar: Marta Shaw, teslim; A. Kent, muhafaza."}, {"id": "D-02", "title": "Mimari arşiv sicili", "body": "Halcyon Emanet Hizmetleri #HF-0914. Halden buradaki proje teslim yetkisini vasiyet dosyasına ekledi."}, {"id": "E-03", "title": "Faks paftası · kenar dizini", "body": "Rampa başlangıç. Kenar yükseklikleri: 83, 39→16; 26, 19→31; 94, 25→12; 11, 31→07; 52, 16→25; 47, 07→39. Paftaların solundan sağına izlenir."}, {"id": "E-04", "title": "Faks hizmet emri", "body": "Halden, altı hazır faksı vasiyet temsilcisinin ölüm belgesini teslimini takip eden sabahtan itibaren her sabah 09.14’te göndermek üzere ücretini peşin yatırdı. Hizmet emrinde Cumartesi ve Pazar dâhil ibaresi var."}, {"id": "E-05", "title": "Kapı protokolü", "body": "Giriş ekseni iki parçadan okunur: taşıyıcı sektör, ardından kör panel. Altı doğru parça, mühürlü çizim levhasının dizinidir."}, {"id": "E-06", "title": "Kopmuş numara mührü", "body": "Olay yeri parçasında iki karakter okunuyor: V ve 7. Yanında kırmızı ipek ip var. Asıl vardiya etiketleri emanet dosyasında saklanır."}], "sealedRecords": [{"id": "CC18-03", "title": "Kurşun mühür parçası ve zimmet karşılığı", "issuer": "Mimarlık bürosu saha teslimi · X-01 · 21 Kasım", "body": "Mahfaza zarfındaki kırık parça teslim koçanıyla ve iade parçasıyla ayrı ayrı karşılaştırıldı.", "notes": "Seri, imza ve fiziksel kırık uyumu ayrı satırlarda tutulur.", "columns": ["SAAT", "BELGE", "KAYIT / GÖZLEM"], "rows": [["21:32", "V-7", "Kırmızı ipek bağlı V-7 saha mührü · zimmet alan Malik Vane · ıslak imza."], ["21:40–55", "E-02", "Olay yerinde bulunan yarıda V ve 7 okunuyor. Kırmızı ipek aynı zarfta."], ["İade", "V-7R", "Bankoya iade edilen ikinci yarı, olay yeri parçasına düzensiz üç kenarda oturuyor."]], "photos": [], "bank": null}, {"id": "CC18-04", "title": "Başmimar çizim devir kartı ve birleşmiş levha", "issuer": "Halden asıl çizim teslimi · X-02 / X-03 · #HF-0914", "body": "İncelemeye konu asıl planların teslim alanları. Alt faks kopyası, çizgi kotları birleştirilerek elde edildi.", "notes": "Birleşik levha dış kasayı tanımlar. İç çekmece alındıları, kendi emanet numaralarıyla 19. dosyada görünür.", "columns": ["ALAN", "ASILDAN"], "rows": [["Asıl çizim karşılığı", "Belediye planına girmeyen iç koridor ve değiştirilmiş ödeme katı."], ["Talep sahibi", "Malik Vane · imzalı değişiklik emri para karşılığı değişen paftalarla birlikte."], ["Birleşik güzergâh", "26 → 11 → 47 → 83 → 52 → 94."], ["Giriş levhası", "Taşıyıcı Sektör 09 · Kör Panel 14."], ["Dış kasa yetkisi", "MASTER-0914"]], "photos": [], "bank": null}, {"id": "X-01", "title": "Saha teslim kartı", "body": "V-7 numaralı kurşun mühür ve kırmızı ipek, 21 Kasım 21.32’de Malik Vane’e teslim edildi. İade edilen diğer yarı olay yeri parçasına kırık yönünden oturuyor."}, {"id": "X-02", "title": "Halden’ın iade tutanağı", "body": "Halden, ödemeleri gizleyen çizimleri asıllarıyla teslim etmek istiyordu. Kendi el yazısı Vane’in imzalı talebiyle sahte kat planlarını karşılaştırıyor; tebligat ertesi sabah hazırlanacaktı."}, {"id": "X-03", "title": "Birleşmiş pafta · kasa koridoru", "body": "Batı otoparkı → servis merdiveni → Sektör 09 → Kör Panel 14 → iç aktarım koridoru → Ana Arşiv Kasası. Tezgâh levhasındaki ana dış kasa kodu MASTER-0914. İç bölmeler ayrı emanet sicilleriyle açılır."}], "questions": [{"label": "Hangi parça rampadan hemen sonra gelir?", "options": [["option-1", "83"], ["option-2", "52"], ["verified", "11"]], "answer": "verified"}, {"label": "Girişteki taşıyıcı sektör kaç?", "options": [["verified", "09"], ["option-1", "14"], ["option-2", "26"]], "answer": "verified"}, {"label": "Kör panel numarası nedir?", "options": [["option-2", "52"], ["verified", "14"], ["option-1", "09"]], "answer": "verified"}, {"label": "Olay yeri mührünün iade yarısı kime verilmişti?", "options": [["option-1", "Avery Kent"], ["option-2", "Dorian Pike"], ["verified", "Malik Vane"]], "answer": "verified"}, {"label": "Halden hangi evrakı teslim etmeye hazırlanıyordu?", "options": [["verified", "Ödemeleri gizleyen çizimlerin asıllarını"], ["option-1", "Altı faks alındısını"], ["option-2", "Vasiyet temsil belgesini"]], "answer": "verified"}], "solution": "Halden’ın bıraktığı geçit çizgisi 26, 11, 47, 83, 52, 94 sırasını izler. Faksların 09.14 saati Sektör 09 ve Kör Panel 14’ü doğrular. V-7’nin kırık eşleşmesi Malik Vane’i boğuşmaya bağlar. Halden, Vane’in imzaladığı sahte çizim taleplerini teslim etmek üzereydi. Birleşmiş pafta Ana Arşiv Kasası’nın dış erişim kodunu verir: MASTER-0914.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-0914 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-26-0914", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-26-0914)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

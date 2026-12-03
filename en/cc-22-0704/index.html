@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "CC-22-0704", "title": "Pine Lake: Cabin 9", "unlockType": "pin", "unlockCode": "1709", "vaultSlots": [], "gatePrompt": "Use the missing frame’s two digits followed by the two-digit cabin number.", "openRecords": [{"id": "D-01", "title": "Lake recovery receipt", "body": "August 6, 2026 · box recovered 36 feet below the old waterline. The lab envelope bears receipt 22-671."}, {"id": "D-02", "title": "Land transfer escrow", "body": "Halcyon Fiduciary & Escrow #HF-0709 received the 2022 plat that changed the shoreline parcel boundary."}, {"id": "E-03", "title": "Negative sequence and shadows", "body": "16: the post’s shadow falls at the third board on the water side of the ramp. 18: fourth board, water side. Both exposure prints are from the same day."}, {"id": "E-04", "title": "Camp sundial activity sheet", "body": "Same post, July 4: 9:40 AM, land side; 4:10 PM, third board on water side; 4:20 PM, fourth board on water side. Campers signed the tally."}, {"id": "E-05", "title": "Infirmary daybook", "body": "4:19 PM: Ellis Monroe, fresh hand injury, stopped in on his way to the boat shed. The nurse noted she could not reach Wells."}, {"id": "E-06", "title": "Original photo receipt", "body": "The sealed file index starts with the missing frame and ends with the two-digit cabin number."}, {"id": "EX-08", "title": "16", "body": "Water side: board 3"}, {"id": "EX-08", "title": "17", "body": "CUT · GAP"}, {"id": "EX-08", "title": "18", "body": "Water side: board 4"}], "sealedRecords": [{"id": "X-01", "title": "Retained 2022 contact proof", "body": "A second proof from order 22-671, retained by a camper’s family, preserves frame 17. Wells and Monroe are both in frame at the ramp, pulling at the shoreline plat."}, {"id": "X-02", "title": "Boat-shed property receipt", "body": "The locked rack assigned to Monroe held a dry bag containing Wells’s broken watch strap and negative 17. Both cut edges fit the surviving strip. A second dive recovered Wells’s remains beneath the ramp; a healed fracture in his 2022 medical file confirmed the identification alongside the dental comparison."}, {"id": "X-03", "title": "Surveyor’s plat comparison", "body": "The original in Wells’s hands preserves the public boat ramp. Monroe’s escrow copy moves it into his family’s private tract."}], "questions": [{"label": "Which frame was cut from the strip?", "options": [["option-1", "16"], ["option-2", "18"], ["verified", "17"]], "answer": "verified"}, {"label": "What window matches the neighboring shadows?", "options": [["verified", "16:10–16:20"], ["option-1", "09:35–09:45"], ["option-2", "12:00–12:10"]], "answer": "verified"}, {"label": "Who signed into the infirmary at 4:19 PM?", "options": [["option-2", "Jonah Lee"], ["verified", "Ellis Monroe"], ["option-1", "Aaron Wells"]], "answer": "verified"}, {"label": "Who appears together at the ramp in frame 17?", "options": [["option-1", "Lee / Beck"], ["option-2", "Wells / Fry"], ["verified", "Wells / Monroe"]], "answer": "verified"}, {"label": "What did the substituted plat move into private land?", "options": [["verified", "The camp boat ramp"], ["option-1", "The infirmary"], ["option-2", "Cabin 9"]], "answer": "verified"}], "solution": "Shadows in 16 and 18 put the struggle between 4:10 and 4:20 PM. The family’s proof puts Wells and Monroe together at the ramp in frame 17. The cut negative and Wells’s broken strap were in the same bag on Monroe’s locked rack. A second dive recovered Wells’s remains beneath the ramp. The original plat would have exposed the transfer of the public ramp into Monroe’s family tract.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-0709 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-22-0704", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-22-0704)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "CC-22-0704", "title": "Pine Lake: Cabin 9", "unlockType": "pin", "unlockCode": "1709", "vaultSlots": [], "gatePrompt": "Use the missing frame’s two digits followed by the two-digit cabin number.", "openRecords": [{"id": "CC08-01", "title": "24-Exposure Film Edge Reading", "issuer": "North Harbor Photo Lab · 22-671", "body": "Edge numbers transcribed from the developed strip in the waterproof box. The surviving frames and gap were stored out of order.", "notes": "The film had been processed in 2022. The 2026 box preserved the strip as found.", "columns": ["EDGE", "IMAGE AREA", "OBSERVATION / ENTRY"], "rows": [["15", "Cabin sign", "Cabin 9 sign and timber rail."], ["16", "Ramp A", "Post shadow crosses the third board on the water side."], ["17", "Between two cuts", "Print area missing from physical strip. Both cut edges preserved."], ["18", "Ramp B", "Same post shadow crosses the fourth water-side board."], ["19", "Cabin", "Door and mat. No clock visible."]], "photos": [], "bank": null}, {"id": "CC08-02", "title": "Shadow Tally and Infirmary Daybook", "issuer": "Pine Lake Camp · Jul 4, 2022 · E-04 / E-05", "body": "Camper tally for the same post on the same ramp. Irene Holt made the infirmary entry in a separate daybook.", "notes": "The infirmary entry supplies an independent time reference for the shadow window.", "columns": ["TIME / SEQ.", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["09:40", "E-04", "Land-side shadow, board 2."], ["16:10", "E-04", "Water-side shadow, board 3."], ["16:19", "E-05", "Ellis Monroe · fresh hand injury · departed toward boat shed."], ["16:20", "E-04", "Water-side shadow, board 4."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Lake recovery receipt", "body": "August 6, 2026 · box recovered 36 feet below the old waterline. The lab envelope bears receipt 22-671."}, {"id": "D-02", "title": "Land transfer escrow", "body": "Halcyon Fiduciary & Escrow #HF-0709 received the 2022 plat that changed the shoreline parcel boundary."}, {"id": "E-03", "title": "Negative sequence and shadows", "body": "16: the post’s shadow falls at the third board on the water side of the ramp. 18: fourth board, water side. Both exposure prints are from the same day."}, {"id": "E-04", "title": "Camp sundial activity sheet", "body": "Same post, July 4: 9:40 AM, land side; 4:10 PM, third board on water side; 4:20 PM, fourth board on water side. Campers signed the tally."}, {"id": "E-05", "title": "Infirmary daybook", "body": "4:19 PM: Ellis Monroe, fresh hand injury, stopped in on his way to the boat shed. The nurse noted she could not reach Wells."}, {"id": "E-06", "title": "Original photo receipt", "body": "The sealed file index starts with the missing frame and ends with the two-digit cabin number."}, {"id": "EX-08", "title": "16", "body": "Water side: board 3"}, {"id": "EX-08", "title": "17", "body": "CUT · GAP"}, {"id": "EX-08", "title": "18", "body": "Water side: board 4"}], "sealedRecords": [{"id": "CC08-03", "title": "Contact Proof, Cut Fit, and Search Return", "issuer": "Sheriff’s Technical Unit · X-01 / X-02 · 2026", "body": "Family print, shed fragment, and dive recovery were booked separately.", "notes": "Frame 17’s image was recovered from the family proof. The missing negative was physically compared at the lab later.", "columns": ["SOURCE", "ID", "OBSERVATION / ENTRY"], "rows": [["X-01", "22-671-17", "2022 family proof shows Wells and Monroe holding opposite edges of the same plat on the ramp."], ["X-02A", "M-17", "Bag from the rack assigned to Monroe. Negative fragment fits both cut edges."], ["X-02B", "M-STR", "Broken length of Wells’s watch strap in the same bag."], ["X-02C", "DIVE-2", "Human remains beneath the ramp. Dental comparison and healed fracture support identification as Wells."]], "photos": [], "bank": null}, {"id": "CC08-04", "title": "Shoreline Plat Counterpart Comparison", "issuer": "County Land File · X-03 · #HF-0709", "body": "Both plats derive from the same survey sheet. Boundary notation, public access, and escrow receipt are excerpted below.", "notes": "The survey examiner compared the two sheets against the fixed post and corner P-7.", "columns": ["FIELD", "WELLS COPY", "ESCROW COPY"], "rows": [["Shore access", "Public easement, ramp A–B.", "A–B inside Monroe family tract."], ["Boundary marker", "P-7", "P-7 shifted toward the water."], ["Signature chain", "A. Wells · shoreline rider initialed.", "E. Monroe · escrow delivery receipt."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Retained 2022 contact proof", "body": "A second proof from order 22-671, retained by a camper’s family, preserves frame 17. Wells and Monroe are both in frame at the ramp, pulling at the shoreline plat."}, {"id": "X-02", "title": "Boat-shed property receipt", "body": "The locked rack assigned to Monroe held a dry bag containing Wells’s broken watch strap and negative 17. Both cut edges fit the surviving strip. A second dive recovered Wells’s remains beneath the ramp; a healed fracture in his 2022 medical file confirmed the identification alongside the dental comparison."}, {"id": "X-03", "title": "Surveyor’s plat comparison", "body": "The original in Wells’s hands preserves the public boat ramp. Monroe’s escrow copy moves it into his family’s private tract."}], "questions": [{"label": "Which frame was cut from the strip?", "options": [["option-1", "16"], ["option-2", "18"], ["verified", "17"]], "answer": "verified"}, {"label": "What window matches the neighboring shadows?", "options": [["verified", "16:10–16:20"], ["option-1", "09:35–09:45"], ["option-2", "12:00–12:10"]], "answer": "verified"}, {"label": "Who signed into the infirmary at 4:19 PM?", "options": [["option-2", "Jonah Lee"], ["verified", "Ellis Monroe"], ["option-1", "Aaron Wells"]], "answer": "verified"}, {"label": "Who appears together at the ramp in frame 17?", "options": [["option-1", "Lee / Beck"], ["option-2", "Wells / Fry"], ["verified", "Wells / Monroe"]], "answer": "verified"}, {"label": "What did the substituted plat move into private land?", "options": [["verified", "The camp boat ramp"], ["option-1", "The infirmary"], ["option-2", "Cabin 9"]], "answer": "verified"}], "solution": "Shadows in 16 and 18 put the struggle between 4:10 and 4:20 PM. The family’s proof puts Wells and Monroe together at the ramp in frame 17. The cut negative and Wells’s broken strap were in the same bag on Monroe’s locked rack. A second dive recovered Wells’s remains beneath the ramp. The original plat would have exposed the transfer of the public ramp into Monroe’s family tract.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-0709 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-22-0704", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-22-0704)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

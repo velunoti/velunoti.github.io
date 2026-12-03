@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-26-9012", "title": "Soğuk Cüzdan: 12 Kelime", "unlockType": "seed12", "unlockCode": "legal winner thank year wave sausage worth useful legal winner thank yellow", "vaultSlots": [], "gatePrompt": "Kartları köşelerindeki küçük basım numarasına göre sıraladığınızda üç dörtlü grup ortaya çıkar. Her kartın İngilizce sözcükleri olduğu gibi ve kart içi sırayla geçer. Oyun ekranı yalnızca dosyadaki test sözcükleri içindir.", "openRecords": [{"id": "D-01", "title": "Ailenin teslim beyanı", "body": "Kardeşi Erin mutfak kasasının alt rafında üç eğitim kartı buldu ve her kartı ayrı belgede savcılığa verdi. Teslim zarfının cebindeki C kartı (05): legal winner thank yellow."}, {"id": "D-02", "title": "Halcyon emaneti · tahsilat kaydı", "body": "Halcyon Emanet Hizmetleri #HF-9012. Şirket hazinesinin tek kullanımlık tahsilat adresleri imzalı lehtar fişleriyle doğrulanır."}, {"id": "E-03", "title": "Bakım dosyasında B kartı", "body": "Test ekranı bakım kılıfına zımbalanmış kenar numarası 03: wave sausage worth useful."}, {"id": "E-04", "title": "Ellis’in indeks notu", "body": "“Kartların küçük sayıları basım sırası. Küçükten büyüğe diziyorum. Her karttaki dört sözcüğe soldan sağa dokunmadan geç.”"}, {"id": "E-05", "title": "Ekran kopyası muhafazası", "body": "Sentinel cüzdan ekranı kurgusal ve çevrimdışıdır. Arşiv kopyasında saatler yerel saatle, işlem ve adresler kısaltılmış etiketle verilir."}, {"id": "E-06", "title": "Yükleme tutanağı", "body": "Seri 62-Q, Ellis Wynn adına kayıtlı. Ertesi sabah şirket avukatına teslim randevusu, kağıt tutanakta 09.00. Arka yüzde 02 köşe numaralı A kartı: legal winner thank year."}, {"id": "EX-17", "title": "Ailenin teslim zarfı", "body": "D-01   ____ / ____ / ____ / ____"}, {"id": "EX-17", "title": "Bakım kılıfı", "body": "E-03   ____ / ____ / ____ / ____"}, {"id": "EX-17", "title": "Yükleme tutanağı", "body": "E-06   ____ / ____ / ____ / ____"}], "sealedRecords": [{"id": "X-01", "title": "Cüzdan kopyası · işlem", "body": "21.26 · işlem 7D21…F092 · 8,40 BTC · W-132…9E71 adresine çıkış. Bu gönderim için ikinci bir ödeme yok."}, {"id": "X-02", "title": "İmzalı lehtar fişi", "body": "Adres W-132…9E71, Halcyon #HF-9012 emanet dosyasında Bridget Shaw adına. Shaw teslim defterindeki QR adresi ve lehtar imzasıyla eşleşiyor."}, {"id": "X-03", "title": "Koridor görüntüsü ve adli inceleme", "body": "21.10’da bina kamerası Shaw’ı tek ziyaretçi olarak gösteriyor; 21.23’te aynı kadrajdan elinde 62-Q etiketli koyu taşıma çantasıyla çıkıyor. Çantadaki kopuk fermuar ucu olay yerinde bulundu."}], "questions": [{"label": "Kartların doğru sırası hangisi?", "options": [["option-1", "C / A / B"], ["option-2", "B / C / A"], ["verified", "A / B / C"]], "answer": "verified"}, {"label": "Transfer saat kaçta gerçekleşti?", "options": [["verified", "21:26"], ["option-1", "21:10"], ["option-2", "09:00"]], "answer": "verified"}, {"label": "Lehtar fişinde hangi adres dizesi eşleşiyor?", "options": [["option-2", "7D21…F092"], ["verified", "W-132…9E71"], ["option-1", "62-Q"]], "answer": "verified"}, {"label": "İşlemin lehtarı kim?", "options": [["option-1", "Erin Wynn"], ["option-2", "Dale Minh"], ["verified", "Bridget Shaw"]], "answer": "verified"}, {"label": "Ziyaretçiyi olay yerindeki çantaya ne bağlıyor?", "options": [["verified", "62-Q etiketi ve kopuk fermuar ucu"], ["option-1", "Mutfak kasası"], ["option-2", "Yazılım çıkış fişi"]], "answer": "verified"}], "solution": "A, B, C sırasındaki üç kart arşiv ekranını açar. Saat 21.26’da 8,40 BTC’lik tek transfer #HF-9012’de Bridget Shaw’a kayıtlı W-132…9E71 adresine gitti. Kamera, Shaw’ın olay aralığından önce girip 62-Q çantayla çıktığını gösterir. Olay yerindeki fermuar parçası çantayı doğrular.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-9012 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-9012", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-9012)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-26-9012", "title": "Soğuk Cüzdan: 12 Kelime", "unlockType": "seed12", "unlockCode": "harborlamp ledgerfold grayfolio wharfgate dockstamp brasscard crateblue northpouch quayleaf folioslip boxmarker sealdesk", "vaultSlots": [], "gatePrompt": "Kartları köşelerindeki küçük basım numarasına göre sıraladığınızda üç dörtlü grup ortaya çıkar. Her kartın İngilizce sözcükleri olduğu gibi ve kart içi sırayla geçer. Oyun ekranı yalnızca dosyadaki Velunoti erişim etiketleri için çalışır.", "openRecords": [{"id": "SI17-01", "title": "Aile teslim zarfı · ayrı kart cebi", "issuer": "Aile teslim alındısı · Erin Wynn · D-01", "body": "C kartı zarfın iç cebinde çıktı. Baskı numarası sağ alt köşeden okunmuştur.", "notes": "Kart bir eğitim sözcük grubudur. Oyun portalında yalnızca dosyada gösterilen İngilizce kart sözcükleri kullanılır.", "columns": ["ALAN", "KARTTAKİ"], "rows": [["Kart adı", "C"], ["Köşe baskısı", "05"], ["Dört sözcük", "quayleaf · folioslip · boxmarker · sealdesk"], ["Muhafaza", "Kâğıt, zarfıyla birlikte D-01’de tutuldu."]], "photos": [], "bank": null}, {"id": "SI17-02", "title": "Bakım kılıfı ve dizin notu", "issuer": "Ellis Wynn çalışma kâğıtları · E-03 / E-04", "body": "Ellis aynı kılıfa bakım satırını ve numaralı kartı zımbalamış.", "notes": "Dizin notu Ellis’in bakım kılıfındaki ilk nüshadan okunmuştur.", "columns": ["ALAN", "KARTTAKİ"], "rows": [["Kart adı", "B"], ["Köşe baskısı", "03"], ["Dört sözcük", "dockstamp · brasscard · crateblue · northpouch"], ["Dizin notu", "Küçük basım numarası önce. Kart içindeki kelime sırası değişmiyor."]], "photos": [], "bank": null}, {"id": "SI17-03", "title": "Donanım teslim ve zimmet tutanağı", "issuer": "Şirket avukatlığı · cihaz 62-Q · E-06", "body": "Zimmetin arka yüzündeki A kartı ve teslim satırı.", "notes": "Arşiv dosyası, taşıma çantasının seri numarasını kartın küçük basım numarasından ayrı tutar.", "columns": ["ALAN", "EVRAKTAKİ"], "rows": [["Cihaz zinciri", "62-Q · Ellis Wynn"], ["Teslim randevusu", "Ertesi sabah 09.00 · şirket avukatı."], ["Arka yüz kartı", "A / 02"], ["Dört sözcük", "harborlamp · ledgerfold · grayfolio · wharfgate"], ["Çanta", "Koyu taşıma çantası · seri 62-Q etiketli."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Ailenin teslim beyanı", "body": "Kardeşi Erin mutfak kasasının alt rafında üç eğitim kartı buldu ve her kartı ayrı belgede savcılığa verdi. Teslim zarfının cebindeki C kartı (05): quayleaf folioslip boxmarker sealdesk."}, {"id": "D-02", "title": "Halcyon emaneti · tahsilat kaydı", "body": "Halcyon Emanet Hizmetleri #HF-9012. Şirket hazinesinin tek kullanımlık tahsilat adresleri imzalı lehtar fişleriyle doğrulanır."}, {"id": "E-03", "title": "Bakım dosyasında B kartı", "body": "Test ekranı bakım kılıfına zımbalanmış kenar numarası 03: dockstamp brasscard crateblue northpouch."}, {"id": "E-04", "title": "Ellis’in indeks notu", "body": "“Kartların küçük sayıları basım sırası. Küçükten büyüğe diziyorum. Her karttaki dört sözcüğe soldan sağa dokunmadan geç.”"}, {"id": "E-05", "title": "Ekran kopyası muhafazası", "body": "Sentinel cüzdan ekranı kurgusal ve çevrimdışıdır. Arşiv kopyasında saatler yerel saatle, işlem ve adresler kısaltılmış etiketle verilir."}, {"id": "E-06", "title": "Yükleme tutanağı", "body": "Seri 62-Q, Ellis Wynn adına kayıtlı. Ertesi sabah şirket avukatına teslim randevusu, kağıt tutanakta 09.00. Arka yüzde 02 köşe numaralı A kartı: harborlamp ledgerfold grayfolio wharfgate."}, {"id": "EX-17", "title": "Ailenin teslim zarfı", "body": "D-01   ____ / ____ / ____ / ____"}, {"id": "EX-17", "title": "Bakım kılıfı", "body": "E-03   ____ / ____ / ____ / ____"}, {"id": "EX-17", "title": "Yükleme tutanağı", "body": "E-06   ____ / ____ / ____ / ____"}], "sealedRecords": [{"id": "SI17-04", "title": "İşlem arşiv fişi ve imzalı lehtar karşılığı", "issuer": "Sentinel oyun kasası · X-01 / X-02 · #HF-9012", "body": "Bu fiş, kurgusal oyundaki arşiv görüntüsünün okunabilir kopyasıdır. Yerel saat ve kısaltılmış etiketler kullanılmıştır.", "notes": "Alıcı adresi tahsilat fişinden, ziyaretçi ve cihaz ise ayrı olay yeri delillerinden doğrulanır.", "columns": ["KAYNAK", "ALAN", "KAYIT / GÖZLEM"], "rows": [["X-01", "Çıkış işlemi", "21.26 · 7D21…F092 · 8,40 BTC."], ["X-01", "Hedef", "W-132…9E71"], ["X-02", "Lehtar evrakı", "W-132…9E71 · Bridget Shaw imzası · #HF-9012."], ["X-03", "Yer ve zaman", "21.10 giriş / 21.23 çıkış · kamera aralığında tek ziyaretçi · 62-Q etiketli çanta."], ["X-03", "Çanta kırığı", "Olay yerindeki fermuar ucu, 62-Q çantanın kırığıyla fiziksel uyumlu."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Cüzdan kopyası · işlem", "body": "21.26 · işlem 7D21…F092 · 8,40 BTC · W-132…9E71 adresine çıkış. Bu gönderim için ikinci bir ödeme yok."}, {"id": "X-02", "title": "İmzalı lehtar fişi", "body": "Adres W-132…9E71, Halcyon #HF-9012 emanet dosyasında Bridget Shaw adına. Shaw teslim defterindeki QR adresi ve lehtar imzasıyla eşleşiyor."}, {"id": "X-03", "title": "Koridor görüntüsü ve adli inceleme", "body": "21.10’da bina kamerası Shaw’ı tek ziyaretçi olarak gösteriyor; 21.23’te aynı kadrajdan elinde 62-Q etiketli koyu taşıma çantasıyla çıkıyor. Çantadaki kopuk fermuar ucu olay yerinde bulundu."}], "questions": [{"label": "Kartların doğru sırası hangisi?", "options": [["option-1", "C / A / B"], ["option-2", "B / C / A"], ["verified", "A / B / C"]], "answer": "verified"}, {"label": "Transfer saat kaçta gerçekleşti?", "options": [["verified", "21:26"], ["option-1", "21:10"], ["option-2", "09:00"]], "answer": "verified"}, {"label": "Lehtar fişinde hangi adres dizesi eşleşiyor?", "options": [["option-2", "7D21…F092"], ["verified", "W-132…9E71"], ["option-1", "62-Q"]], "answer": "verified"}, {"label": "İşlemin lehtarı kim?", "options": [["option-1", "Erin Wynn"], ["option-2", "Dale Minh"], ["verified", "Bridget Shaw"]], "answer": "verified"}, {"label": "Ziyaretçiyi olay yerindeki çantaya ne bağlıyor?", "options": [["verified", "62-Q etiketi ve kopuk fermuar ucu"], ["option-1", "Mutfak kasası"], ["option-2", "Yazılım çıkış fişi"]], "answer": "verified"}], "solution": "A, B, C sırasındaki üç kart arşiv ekranını açar. Saat 21.26’da 8,40 BTC’lik tek transfer #HF-9012’de Bridget Shaw’a kayıtlı W-132…9E71 adresine gitti. Kamera, Shaw’ın olay aralığından önce girip 62-Q çantayla çıktığını gösterir. Olay yerindeki fermuar parçası çantayı doğrular.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-9012 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-9012", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-9012)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

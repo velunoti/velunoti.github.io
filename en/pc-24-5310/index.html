@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "PC-24-5310", "title": "Third Shift: The Dosage Chart", "unlockType": "pin", "unlockCode": "1872", "vaultSlots": [], "gatePrompt": "Use the room number and the two lot digits on E-03 to open the sealed packet.", "openRecords": [{"id": "D-01", "title": "Wet-signed controlled-drug ledger", "body": "1:05 AM · A-46 · Room 17 · Dana Ruiz. A lower row gives Room 18 and repeats the same signature pattern; the receiving signature is absent."}, {"id": "D-02", "title": "Clinical supply escrow agreement", "body": "Halcyon Fiduciary & Escrow #HF-5310. Chief pharmacist Voss held exception authority for lot B-72."}, {"id": "E-03", "title": "Infusion label", "body": "Room 18 · 1:19 AM · lot B-72. Single-copy station handoff strip on the lower edge."}, {"id": "E-04", "title": "Shift carbon copy", "body": "The A-46 entry ends at Room 17. The Room 18 line never transferred to the lower carbon."}, {"id": "E-05", "title": "Night shift assignment", "body": "Ruiz was responding to Room 17 from 1:12 to 1:28 with two independent staff members and a signed response card."}, {"id": "E-06", "title": "Review packet label", "body": "Annex index uses the patient’s room number followed by the digits of the actual lot. Omit the letter."}], "sealedRecords": [{"id": "X-01", "title": "Ink and impression examination", "body": "The bottom row was added in different ink after the carbon was pulled. The underlying leaf carries an impression from Voss’s signed B-72 exception slip."}, {"id": "X-02", "title": "Signed B-72 issue original", "body": "At 1:17 AM Voss signed for personal delivery of B-72 to Room 18. The infusion label carries the matching serial suffix."}, {"id": "X-03", "title": "Donor’s audit letter", "body": "Grant planned to take duplicate supply charges for Voss’s company to the board the next morning. The signed original was with Grant’s counsel."}], "questions": [{"label": "What lot appears on the Room 18 label?", "options": [["option-1", "A-46"], ["option-2", "B-46"], ["verified", "B-72"]], "answer": "verified"}, {"label": "Which room ends the original A-46 line?", "options": [["verified", "17"], ["option-1", "18"], ["option-2", "19"]], "answer": "verified"}, {"label": "When was the Room 18 line added?", "options": [["option-2", "Before the label was printed"], ["verified", "After the carbon was pulled"], ["option-1", "Before shift change"]], "answer": "verified"}, {"label": "Who took B-72 to Room 18?", "options": [["option-1", "Dana Ruiz"], ["option-2", "Reed Lowe"], ["verified", "Peter Voss"]], "answer": "verified"}, {"label": "What did Grant plan to take to the board?", "options": [["verified", "Duplicate supply charges"], ["option-1", "Nursing assignments"], ["option-2", "New room signs"]], "answer": "verified"}], "solution": "Room 18 received B-72. Dana’s A-46 entry belonged to Room 17. The carbon lacks the added row. The impression and the signed issue original show Voss delivered B-72 himself. Grant was about to bring Voss’s duplicate supply charges to the board.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-5310 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #PC-24-5310", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#PC-24-5310)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "PC-24-5310", "title": "Third Shift: The Dosage Chart", "unlockType": "pin", "unlockCode": "1872", "vaultSlots": [], "gatePrompt": "Use the room number and the two lot digits on E-03 to open the sealed packet.", "openRecords": [{"id": "PC07-01", "title": "Controlled Issue · Top Sheet and Carbon", "issuer": "Harbor East Pharmacy · book 17 / D-01 / E-04", "body": "Sep 9, 2024. Times, lots, rooms, and signatures are transcribed in separate fields.", "notes": "Neve Choi’s shift card shows the carbon was pulled at 1:28 AM. Ink and impression findings appear in X-01.", "columns": ["SOURCE", "TIME", "LOT / ROOM", "SIGNATURE FIELDS"], "rows": [["Top, line 17", "01:05", "A-46 / 17", "Dana Ruiz · issued by N. Choi."], ["Carbon, line 17", "01:05", "A-46 / 17", "Both signatures visible on the carbon."], ["Top, line 18", "01:19", "A-46 / 18", "Ruiz-like signature; issuer field blank."], ["Carbon, line 18", "—", "—", "Blank line; closing rule beneath."]], "photos": [], "bank": null}, {"id": "PC07-02", "title": "Room 18 Label and Room 17 Response Card", "issuer": "Family Property Return / Shift Card · E-03 / E-05", "body": "The label and response card are independent paper sources omitted from the initial licensing review.", "notes": "The family supplied the original tag and treatment counterpart with its 2026 petition; the board opened review on those exhibits.", "columns": ["FIELD", "LABEL / E-03", "RESPONSE CARD / E-05"], "rows": [["Location", "Room 18 · Leo Grant", "Room 17 · emergency response"], ["Time", "01:19", "01:12–01:28"], ["Lot / serial", "B-72 / 72-18K", "Room 17 issue A-46."], ["Handoff / witness", "Lower handoff strip intact.", "R. Lowe and M. Hsu · separate signatures."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Wet-signed controlled-drug ledger", "body": "1:05 AM · A-46 · Room 17 · Dana Ruiz. A lower row gives Room 18 and repeats the same signature pattern; the receiving signature is absent."}, {"id": "D-02", "title": "Clinical supply escrow agreement", "body": "Halcyon Fiduciary & Escrow #HF-5310. Chief pharmacist Voss held exception authority for lot B-72."}, {"id": "E-03", "title": "Infusion label", "body": "Room 18 · 1:19 AM · lot B-72. Single-copy station handoff strip on the lower edge."}, {"id": "E-04", "title": "Shift carbon copy", "body": "The A-46 entry ends at Room 17. The Room 18 line never transferred to the lower carbon."}, {"id": "E-05", "title": "Night shift assignment", "body": "Ruiz was responding to Room 17 from 1:12 to 1:28 with two independent staff members and a signed response card."}, {"id": "E-06", "title": "Review packet label", "body": "Annex index uses the patient’s room number followed by the digits of the actual lot. Omit the letter."}], "sealedRecords": [{"id": "PC07-03", "title": "Exception Handoff Original and Clinical Comparison", "issuer": "State Board Evidence Annex · X-01 / X-02 · 2026", "body": "The preserved specimen and issue slip from the Sep 9, 2024 event were examined together.", "notes": "The laboratory cross-reference was verified against the label serial. Clinical results were reviewed with the physician’s order.", "columns": ["SOURCE", "FIELD", "OBSERVATION / ENTRY"], "rows": [["X-01", "Document examination", "Line 18 uses separate ink. The underlying page bears an impression from the signed exception slip."], ["X-02", "Delivery", "1:17 AM · P. Voss · Room 18 · serial 72-18K."], ["72-18K", "Clinical residue", "Retained specimen contained a compound absent from the physician’s order. Lot tag and specimen sleeve match."], ["A-46", "Comparison", "Separate Room 17 specimen and issue; does not match the Room 18 finding."]], "photos": [], "bank": null}, {"id": "PC07-04", "title": "Board Audit Envelope · Duplicate Charges", "issuer": "Grant Counsel File · X-03 · #HF-5310", "body": "Two payment copies and a cover letter set aside by Grant for the following morning.", "notes": "Cross-check the shipment reference across both invoices to establish two claims against one delivery.", "columns": ["RECORD", "SHIPMENT ID", "OBSERVATION / ENTRY"], "rows": [["HG-145", "4206", "Single supply delivery · billed by Voss Medical Supply."], ["HG-177", "4206", "Same delivery; separate claim · Voss Medical Supply."], ["X-03", "#HF-5310", "Grant signature · 9:00 AM board audit · both copies enclosed physically."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Ink and impression examination", "body": "The bottom row was added in different ink after the carbon was pulled. The underlying leaf carries an impression from Voss’s signed B-72 exception slip."}, {"id": "X-02", "title": "Signed B-72 issue original", "body": "At 1:17 AM Voss signed for personal delivery of B-72 to Room 18. The infusion label carries the matching serial suffix."}, {"id": "X-03", "title": "Donor’s audit letter", "body": "Grant planned to take duplicate supply charges for Voss’s company to the board the next morning. The signed original was with Grant’s counsel."}], "questions": [{"label": "What lot appears on the Room 18 label?", "options": [["option-1", "A-46"], ["option-2", "B-46"], ["verified", "B-72"]], "answer": "verified"}, {"label": "Which room ends the original A-46 line?", "options": [["verified", "17"], ["option-1", "18"], ["option-2", "19"]], "answer": "verified"}, {"label": "When was the Room 18 line added?", "options": [["option-2", "Before the label was printed"], ["verified", "After the carbon was pulled"], ["option-1", "Before shift change"]], "answer": "verified"}, {"label": "Who took B-72 to Room 18?", "options": [["option-1", "Dana Ruiz"], ["option-2", "Reed Lowe"], ["verified", "Peter Voss"]], "answer": "verified"}, {"label": "What did Grant plan to take to the board?", "options": [["verified", "Duplicate supply charges"], ["option-1", "Nursing assignments"], ["option-2", "New room signs"]], "answer": "verified"}], "solution": "Room 18 received B-72. Dana’s A-46 entry belonged to Room 17. The carbon lacks the added row. The impression and the signed issue original show Voss delivered B-72 himself. Grant was about to bring Voss’s duplicate supply charges to the board.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-5310 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #PC-24-5310", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#PC-24-5310)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

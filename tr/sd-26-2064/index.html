@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SD-26-2064", "title": "14 Şubat Ekspresi: Kompartıman 6", "unlockType": "pin", "unlockCode": "0614", "vaultSlots": [], "gatePrompt": "Kompartıman numarası iki hane, POS fişinin dakika bölümü iki hane.", "openRecords": [{"id": "D-01", "title": "Eyalet hattı sefer notu", "body": "14 Şubat: sınır 21.02 CST’de geçildi. Kondüktör Central saatine geçti. Yemekli vagon POS’u EST’de kaldı."}, {"id": "D-02", "title": "Demiryolu poliçe emaneti", "body": "Halcyon Emanet Hizmetleri #HF-0214. Merrick’in arabuluculuk dosyası sabah sigortacıya verilecekti."}, {"id": "E-03", "title": "Yemek vagonu POS kopyası", "body": "22.14 EST · tepsi 6 · sıcak içecek · teslim görevlisine aktar. Adisyon vagon çıkışında yazdırılmış."}, {"id": "E-04", "title": "Kondüktör bilet çetelesi", "body": "21.08 CST: Durham, A vagonu; 21.12 CST: Lena, salon; 21.15 CST: Pike, 6 numaralı kompartıman koridoru."}, {"id": "E-05", "title": "Atölye POS misafir notu", "body": "Şubat bakım etiketi: işletme saati EST; CST için bir saat çıkarılır. Etiket numarası 420."}, {"id": "E-06", "title": "İade kartı", "body": "Kasa eki, kompartıman numarasını iki hane ve fişteki dakika sayısını iki hane kullanır. Saat dilimi değişiminde dakika aynı kalır."}, {"id": "EX-05", "title": "Doğu terminali", "body": "22:14 EST"}, {"id": "EX-05", "title": "Kondüktör çetelesi · Central", "body": "21:08 / 21:12 / 21:15"}, {"id": "EX-05", "title": "Eşleştirme satırı", "body": "POS karşılığı CST: ____   Teslim alan: ____"}], "sealedRecords": [{"id": "X-01", "title": "Garsonun ikinci nüsha adisyonu", "body": "21.14 CST’de 6 numaralı tepsiyi S. Pike teslim aldı. Konuk adı Leo Merrick. Pike’ın imzalı teslim hanesi ve kondüktör delgeci aynı tepside."}, {"id": "X-02", "title": "Arabulucu zarfı", "body": "Merrick, Pike’ın şirketi adına iki sahte sigorta talebinin asıllarını toplamıştı. 09.00 toplantısında poliçe ekleri açıklanacaktı."}, {"id": "X-03", "title": "Tepsi ve kabın temas raporu", "body": "Merrick’in fincanı ile Pike’ın kullandığı karbon teslim kartında aynı iz bulundu. Tepsiyi teslim eden görevli Pike’ı kol saatiyle teşhis etti."}], "questions": [{"label": "22.14 EST, Central saatinde kaç?", "options": [["option-1", "22:14"], ["option-2", "23:14"], ["verified", "21:14"]], "answer": "verified"}, {"label": "Kondüktör Pike’ı nerede işaretledi?", "options": [["verified", "6 numaralı kompartıman koridoru"], ["option-1", "Salon"], ["option-2", "A vagonu"]], "answer": "verified"}, {"label": "Tepsiyi kim teslim aldı?", "options": [["option-2", "Ira Durham"], ["verified", "Silas Pike"], ["option-1", "Lena Merrick"]], "answer": "verified"}, {"label": "İmzayı hangi belge taşıyor?", "options": [["option-1", "Poliçe başlığı"], ["option-2", "Oda krokisi"], ["verified", "Garsonun karbon adisyonu"]], "answer": "verified"}, {"label": "Sabah hangi belgeler açılacaktı?", "options": [["verified", "Sahte poliçe taleplerinin asılları"], ["option-1", "Yolcu biletleri"], ["option-2", "Bakım çizelgesi"]], "answer": "verified"}], "solution": "22.14 EST fişi 21.14 CST’ye karşılık gelir. Garsonun karbon nüshasında tepsiyi Pike alır; bir dakika sonraki kondüktör çetelesi onu 6 numara önüne yerleştirir. Merrick tepsiyi aldıktan sonra içeriden sürgüledi. Pike, sigorta sahtekârlığını ortaya çıkaracak 09.00 görüşmesini engellemek istiyordu.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-0214 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SD-26-2064", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SD-26-2064)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SD-26-2064", "title": "14 Şubat Ekspresi: Kompartıman 6", "unlockType": "pin", "unlockCode": "0614", "vaultSlots": [], "gatePrompt": "Kompartıman numarası iki hane, POS fişinin dakika bölümü iki hane.", "openRecords": [{"id": "SD05-01", "title": "Yemek vagonu POS adisyonu ve terminal ayarı", "issuer": "Night Crest · terminal DC-03 · 14.02.2026", "body": "Karbon nüsha tepsi toplandığında kompartımandaki kâğıtlardan alındı. Sefer kartı, POS’un sabit bölgesini açıklıyor.", "notes": "Terminal saati EST’de kaldı. Yolcu kol saatleri ayrı beyan olarak değerlendirilir.", "columns": ["ALAN", "BELGEDEKİ KAYIT"], "rows": [["Terminal", "DC-03 · EST"], ["İşlem damgası", "02/14/2026 · 22:14 EST"], ["Sipariş", "Sıcak içecek · kompartıman 06 · tepsi 06."], ["İmzalı teslim aslı", "Mühürlü kopya X-01. Üst karbon, teslim alan hanesini içermiyor."], ["Sefer kartı", "Eyalet ve saat dilimi hattı 21.02 CST’de geçildi."]], "photos": [], "bank": null}, {"id": "SD05-02", "title": "Kondüktör delgeç çetelesi", "issuer": "Kondüktör Perry Holt · vagon dolaşımı · 14.02.2026", "body": "Sınır geçildikten sonraki bütün satırlar CST. Delgeç biçimi her personelin fişinde aynı.", "notes": "Başlangıçtaki tarih damgası olay gecesine aittir. Kapatma saati 15 Şubat sabahı ayrı sayfada.", "columns": ["SAAT", "AD", "BULGU / İŞLEM"], "rows": [["21:08", "Ira Durham", "A vagonu geçidi · bilet 312."], ["21:12", "Lena Merrick", "Salon, koltuk 8 · bilet 118."], ["21:15", "Silas Pike", "6 numara koridoru · bilet 440."], ["21:16", "Leo Merrick", "Kompartıman eşiğinde sağ ve uyanık olarak görüldü. Konuk kartına işaret vuruldu."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Eyalet hattı sefer notu", "body": "14 Şubat: sınır 21.02 CST’de geçildi. Kondüktör Central saatine geçti. Yemekli vagon POS’u EST’de kaldı."}, {"id": "D-02", "title": "Demiryolu poliçe emaneti", "body": "Halcyon Emanet Hizmetleri #HF-0214. Merrick’in arabuluculuk dosyası sabah sigortacıya verilecekti."}, {"id": "E-03", "title": "Yemek vagonu POS kopyası", "body": "22.14 EST · tepsi 6 · sıcak içecek · teslim görevlisine aktar. Adisyon vagon çıkışında yazdırılmış."}, {"id": "E-04", "title": "Kondüktör bilet çetelesi", "body": "21.08 CST: Durham, A vagonu; 21.12 CST: Lena, salon; 21.15 CST: Pike, 6 numaralı kompartıman koridoru."}, {"id": "E-05", "title": "Atölye POS misafir notu", "body": "Şubat bakım etiketi: işletme saati EST; CST için bir saat çıkarılır. Etiket numarası 420."}, {"id": "E-06", "title": "İade kartı", "body": "Kasa eki, kompartıman numarasını iki hane ve fişteki dakika sayısını iki hane kullanır. Saat dilimi değişiminde dakika aynı kalır."}, {"id": "EX-05", "title": "Doğu terminali", "body": "22:14 EST"}, {"id": "EX-05", "title": "Kondüktör çetelesi · Central", "body": "21:08 / 21:12 / 21:15"}, {"id": "EX-05", "title": "Eşleştirme satırı", "body": "POS karşılığı CST: ____   Teslim alan: ____"}], "sealedRecords": [{"id": "SD05-03", "title": "İmzalı servis devri ve sürgü incelemesi", "issuer": "North Crest birlik incelemesi · X-01 / E-01", "body": "Garsonun sakladığı nüsha ve kondüktörün ilk ekip notu aynı tepsi numarasıyla karşılaştırıldı.", "notes": "Tepsi teslimi ile sabahki sürgü bulgusu farklı zamanları kapsar.", "columns": ["SAAT", "KAYNAK", "BULGU / İŞLEM"], "rows": [["21:14 CST", "X-01", "Tepsi 06 · S. Pike imzası · garson T. Grant teslim etti."], ["21:16 CST", "SD05-02", "Merrick eşiğinde görülüyor; kapı içerden kapanıyor."], ["06:14 CST", "E-01", "Kondüktör acil açmayı görevliyle kullandı; sürgü içeride kilitli ve çalışır."], ["Numune", "X-03", "Kapanışta alınan fincan ve tepsi kartının eşleştirme sonucu aynı aktarım izini gösterir."]], "photos": [], "bank": null}, {"id": "SD05-04", "title": "Arabuluculuk toplantı dosyası", "issuer": "Sigortacı belge teslim masası · X-02 · 15.02.2026", "body": "Saat 09.00 toplantı takvimine bağlı üç belge, vekilin teslim zarfından.", "notes": "Vekil nüshasında teslim tarihi ve arabulucu imzası doğrulandı.", "columns": ["KALEM", "BELGE ASLI", "BULGU / İŞLEM"], "rows": [["M-18", "İlk hasar iddiası", "Pike’ın şirketi · 21 Ocak · aynı fatura eki."], ["M-21", "İkinci hasar iddiası", "Pike’ın şirketi · 3 Şubat · değiştirilmiş tarih, aynı teslim satırı."], ["M-22", "Üretim alındısı", "Leo Merrick · asıl iddialar ve imza karşılaştırması · #HF-0214."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Garsonun ikinci nüsha adisyonu", "body": "21.14 CST’de 6 numaralı tepsiyi S. Pike teslim aldı. Konuk adı Leo Merrick. Pike’ın imzalı teslim hanesi ve kondüktör delgeci aynı tepside."}, {"id": "X-02", "title": "Arabulucu zarfı", "body": "Merrick, Pike’ın şirketi adına iki sahte sigorta talebinin asıllarını toplamıştı. 09.00 toplantısında poliçe ekleri açıklanacaktı."}, {"id": "X-03", "title": "Tepsi ve kabın temas raporu", "body": "Merrick’in fincanı ile Pike’ın kullandığı karbon teslim kartında aynı iz bulundu. Tepsiyi teslim eden görevli Pike’ı kol saatiyle teşhis etti."}], "questions": [{"label": "22.14 EST, Central saatinde kaç?", "options": [["option-1", "22:14"], ["option-2", "23:14"], ["verified", "21:14"]], "answer": "verified"}, {"label": "Kondüktör Pike’ı nerede işaretledi?", "options": [["verified", "6 numaralı kompartıman koridoru"], ["option-1", "Salon"], ["option-2", "A vagonu"]], "answer": "verified"}, {"label": "Tepsiyi kim teslim aldı?", "options": [["option-2", "Ira Durham"], ["verified", "Silas Pike"], ["option-1", "Lena Merrick"]], "answer": "verified"}, {"label": "İmzayı hangi belge taşıyor?", "options": [["option-1", "Poliçe başlığı"], ["option-2", "Oda krokisi"], ["verified", "Garsonun karbon adisyonu"]], "answer": "verified"}, {"label": "Sabah hangi belgeler açılacaktı?", "options": [["verified", "Sahte poliçe taleplerinin asılları"], ["option-1", "Yolcu biletleri"], ["option-2", "Bakım çizelgesi"]], "answer": "verified"}], "solution": "22.14 EST fişi 21.14 CST’ye karşılık gelir. Garsonun karbon nüshasında tepsiyi Pike alır; bir dakika sonraki kondüktör çetelesi onu 6 numara önüne yerleştirir. Merrick tepsiyi aldıktan sonra içeriden sürgüledi. Pike, sigorta sahtekârlığını ortaya çıkaracak 09.00 görüşmesini engellemek istiyordu.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-0214 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SD-26-2064", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SD-26-2064)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

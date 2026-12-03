@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SD-26-6080", "title": "Blood on Track 4", "unlockType": "pin", "unlockCode": "041643", "vaultSlots": [], "gatePrompt": "Enter the 6-digit customs inspection key to unseal the North Harbor Bonded Shed #7 seizure log ( Overweight tube # [2] + Excess mass in tenths of a kg [3] + Freight gate lane [1] ).", "openRecords": [{"id": "FD-302A", "title": "Lane 4 Apron & Freight Bay B Scene Report", "body": "Devon Brooks was found on Lane 4 at 05:40 AM, yet fixed anterior lividity proves he died indoors on a flat surface. His gray grip-tape roll and a clipped customs seal wire lay beside the Bay B pallet scale."}, {"id": "ME-04", "title": "Autopsy & Subungual Foil Tag Analysis", "body": "Death occurred ~22:48. Cranial toolmark matches 14 mm serrated steel customs seal-crimping pliers with 85% Pb / 15% Sn alloy residue. A torn foil tag reading '...60' was wedged under the right thumb."}, {"id": "EX-09", "title": "Toledo Air-Freight Weighbridge Slips", "body": "Standard loaded pole tubes weigh 18.4 kg. At 21:10 on June 17, Brooks's spare tube #US-TF-04 (seal #6080) weighed 34.8 kg; at 06:30 AM it weighed 18.4 kg under replacement seal #6081."}, {"id": "EX-10", "title": "Guardhouse Freight Gate Carbon Log", "body": "The sole vehicle leaving the complex after 22:48 was Logistics Director Martin Kellerman's gray station wagon clearing Freight Gate 3 at 23:42 with a declared ~17 kg sample case."}], "sealedRecords": [{"id": "ANX-14A", "title": "Bonded Shed #7 Seizure & Murder Weapon Recovery", "body": "Before charter departure, federal customs inspectors intercepted a private courier crate rented by Martin Kellerman inside North Harbor Bonded Shed #7. Nested inside custom foam sleeves cut to fit tube #US-TF-04 was a 16.4 kg tungsten-lined bundle holding $2,400,000 in Swiss bearer bonds and two cold-storage drives. Hidden beneath the foam lay Kellerman's steel seal-crimping pliers (Die Stamp #60), bearing Devon Brooks's blood inside the hinge."}, {"id": "ANX-14B", "title": "Halcyon Fiduciary Smuggling Retainer Ledger (#HF-6080)", "body": "Financial subpoena records establish that over fourteen months and four international athletics meets, Martin Kellerman made false declarations on ATA Carnet paperwork to move off-ledger bearer instruments for Halcyon Fiduciary & Escrow. Three wire disbursements from Halcyon Escrow Account '#HF-6080 — Temporary Equipment Admission' paid Kellerman $195,000 in courier retainers."}, {"id": "ANX-14C", "title": "Staged Track Accident & Forensic Reconstruction", "body": "At 22:22 on June 17, Devon Brooks entered Freight Bay B to swap a softer pole into spare tube #US-TF-04, snapping wire seal #6080 and uncovering the 16.4 kg Halcyon bearer-bond cache. Caught red-handed, Martin Kellerman struck Brooks across the right temple with his steel seal-crimping pliers at 22:48, wheeled the body on dolly #D-02 to the unlit Lane 4 apron around 23:20 to mimic a vaulting mishap or rivalry attack, and re-sealed the emptied tube with #6081."}], "questions": [{"label": "Who committed the murder of decathlete Devon Brooks?", "options": [["garrett", "Garrett Cole — #4 alternate decathlete trailing by 38 points"], ["roman", "Roman Vance — National Jumps & Combined Events Coach"], ["kellerman", "Martin Kellerman — Federation Logistics & ATA Carnet Director"], ["sterling", "Sterling Pike — Terminated sports agent (Apex Stride)"]], "answer": "kellerman"}, {"label": "What was the actual motive behind the murder?", "options": [["rivalry", "Eliminating Brooks to seize the final Olympic berth and shoe bonus"], ["doping", "Covering up a positive pre-charter anti-doping blood panel"], ["smuggling", "Concealing 16.4 kg of Halcyon bearer bonds & drives smuggled inside a pole tube declared as team equipment"], ["agency", "Retaliation over terminating a 15% agency commission before Trials"]], "answer": "smuggling"}, {"label": "Where did the fatal assault actually occur, and what weapon inflicted the blow?", "options": [["bay_pliers", "Bonded Freight Bay B (beside pallet scale) · #60 steel customs seal-crimping pliers"], ["track_pole", "Outdoor Track Lane 4 apron · 5.10-meter fiberglass vaulting pole"], ["shed_bar", "Lane 4 equipment shed · Steel crossbar upright crank"], ["gym_plate", "Complex weight room · Rubber-coated Olympic bumper plate"]], "answer": "bay_pliers"}, {"label": "How do the certified Toledo weighbridge slips expose the illicit cargo?", "options": [["tf01", "Tube #US-TF-01 bypassed the weighbridge without a printed slip"], ["tf04", "Spare tube #US-TF-04 weighed 34.8 kg (#6080) at 21:10, then dropped to 18.4 kg under new seal #6081"], ["tf03", "Primary tube #US-TF-03 recorded an empty tare weight of 5.0 kg"], ["all_heavy", "All five pole transport tubes weighed 34.8 kg identically"]], "answer": "tf04"}, {"label": "Which forensic finding proves Brooks did not die from a fall on Track Lane 4?", "options": [["lividity", "Fixed anterior livor mortis, Pb/Sn seal alloy in the skull wound, and Lane 4 granules on dolly #D-02"], ["blood_panel", "Potassium levels recorded in the 20:15 USADA anti-doping blood draw"], ["text_msg", "Maya Lin-Sato's unread 22:05 text message by the warm-up oval"], ["valet_slip", "The 23:36 itemized POS receipt from the Harbor Grill downtown"]], "answer": "lividity"}], "solution": "Every Olympic-rivalry suspect (Garrett Cole, Coach Roman Vance, Maya Lin-Sato, and Sterling Pike) is innocent. Federation Logistics Director Martin Kellerman was falsely declaring the tube as team equipment on ATA Carnet #US-NH-6080 to smuggle $2.4M in Swiss bearer bonds and cold-storage drives for Halcyon Fiduciary & Escrow (#HF-6080) inside Devon Brooks's spare pole tube (#US-TF-04), driving its 21:10 scale weight from 18.4 kg up to 34.8 kg. When Brooks walked into Bonded Freight Bay B at 22:22 to swap in a softer-flex pole and popped wire seal #6080, he uncovered the 16.4 kg contraband bundle. Kellerman fatally struck him at 22:48 with his #60 steel seal-crimping pliers, wheeled the body on dolly #D-02 to the Lane 4 landing apron at 23:20 to stage a vaulting accident, re-crimped the emptied tube with seal #6081, and drove the contraband out Freight Gate 3 at 23:42.", "halcyonNote": "HALCYON FIDUCIARY TRACE LOGGED: Customs Escrow Seal Reference [#HF-6080]. Commander, this reference also appears in the drawer index for the bonus vault dossier.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · SPECIAL JURISDICTION · DOSSIER #SD-26-6080", "phase1": "OPEN CASE EXHIBITS", "phase2": "BONDED CARGO TERMINAL GATE", "phase3": "UNSEALED CUSTOMS SEIZURE & HALCYON LEDGER", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#SD-26-6080)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SD-26-6080", "title": "Blood on Track 4", "unlockType": "pin", "unlockCode": "041643", "vaultSlots": [], "gatePrompt": "Enter the 6-digit customs inspection key to unseal the North Harbor Bonded Shed #7 seizure log ( Overweight tube # [2] + Excess mass in tenths of a kg [3] + Freight gate lane [1] ).", "openRecords": [{"id": "SD14-01", "title": "ATA Carnet Rider and Scale Control", "issuer": "Federation Shipping Desk · #US-NH-6080 / EX-09", "body": "Temporary-admission declaration and two scale carbons. Kilograms throughout. Control-card tolerance ±0.1 kg.", "notes": "The carnet lists equipment admitted temporarily without duty. The shipment remains subject to customs examination.", "columns": ["RECORD", "TUBE / SEAL", "KG", "ENTRY / OBSERVATION"], "rows": [["#US-NH-6080", "#US-TF-04 / #6080", "18.4", "Declared: 11.2 kg tare, plus three poles at 2.4 kg each."], ["WB-884", "#US-TF-04 / #6080", "34.8", "Jun 17 · 9:10 PM · original scale print."], ["WB-P06", "#US-TF-04 / #6081", "18.4", "Jun 18 · 6:30 AM · police and operator cosigned reweigh."]], "photos": [], "bank": null}, {"id": "SD14-02", "title": "Freight Exit and Seal Counterfoil", "issuer": "Freight Bay B Security · EX-10 · Jun 17", "body": "Gate and seal clerks retained separate paper counterparts. The two seal numbers from the weigh tickets are preserved.", "notes": "The 11:42 entry records the driver’s declaration. The seized bundle’s exact weight is in the sealed return.", "columns": ["TIME / SEQ.", "SOURCE", "ENTRY / OBSERVATION"], "rows": [["21:10", "#6080", "Initial weigh, first seal on #US-TF-04."], ["22:22", "Handoff note", "Brooks seen in Freight Bay B to collect his spare pole. Attendant retained signed account."], ["23:42", "FG-3", "Gray wagon · M. Kellerman · sample case declared at approximately 17 kg."], ["06:30", "#6081", "Replacement seal observed during reweigh. Clipped fragment of first seal recovered beside pallet scale."]], "photos": [], "bank": null}, {"id": "FD-302A", "title": "Lane 4 Apron & Freight Bay B Scene Report", "body": "Devon Brooks was found on Lane 4 at 05:40 AM, lying face up. Anterior lividity indicates an earlier face-down position. His gray grip-tape roll and a clipped customs seal wire lay beside the Bay B pallet scale."}, {"id": "ME-04", "title": "Autopsy & Subungual Foil Tag Analysis", "body": "Estimated death window: 22:35–23:00. Cranial toolmark matches 14 mm serrated steel customs seal-crimping pliers with 85% Pb / 15% Sn alloy residue. A torn foil tag reading '...60' was wedged under the right thumb."}, {"id": "EX-09", "title": "Toledo Air-Freight Weighbridge Slips", "body": "Standard loaded pole tubes weigh 18.4 kg. At 21:10 on June 17, Brooks's spare tube #US-TF-04 (seal #6080) weighed 34.8 kg; at 06:30 AM it weighed 18.4 kg under replacement seal #6081."}, {"id": "EX-10", "title": "Guardhouse Freight Gate Carbon Log", "body": "The sole vehicle leaving the complex from the post-23:00 gate slips was Logistics Director Martin Kellerman's gray station wagon clearing Freight Gate 3 at 23:42 with a declared ~17 kg sample case."}], "sealedRecords": [{"id": "SD14-03", "title": "Bonded Shed 7 Return and Comparison Samples", "issuer": "Customs Examination Team · ANX-14A/C", "body": "Bundle, pliers, and cart trace were packaged under separate property numbers.", "notes": "The injury time is an estimate. The custody sheet distinguishes scale-side recoveries from the body’s discovery at the track.", "columns": ["ITEM", "SOURCE", "ENTRY / OBSERVATION"], "rows": [["CS-7A", "ANX-14A", "Crate booked to Kellerman · inner bundle 16.4 kg · bearer bonds and two drives."], ["CS-7B", "#60", "Blood profile from pliers hinge corresponds to Brooks. Tool-face pattern consistent with injury observations."], ["WB-T", "D-02", "Red track granules on cart; cut seal and Brooks’s tape roll at the scale retained separately."], ["ME-04", "Examiner", "Postmortem lividity bears on initial body position. Injury, location, and transfer evidence were evaluated together."]], "photos": [], "bank": null}, {"id": "SD14-04", "title": "Escrow Retainers and Recipient Bank Return", "issuer": "Financial Review Unit · ANX-14B · #HF-6080", "body": "Three recipient-bank lines cross-referenced by number to the freight schedule.", "notes": "Total: $195,000. The escrow reference and customs property identifier are independently documented.", "columns": ["DATE", "AMOUNT", "ENTRY / OBSERVATION"], "rows": [["2025-11-14", "$60,000", "Brussels · M. Kellerman · #HF-6080."], ["2026-02-09", "$65,000", "Geneva · M. Kellerman · #HF-6080."], ["2026-06-15", "$70,000", "Zurich shipment · M. Kellerman · #HF-6080."]], "photos": [], "bank": null}, {"id": "ANX-14A", "title": "Bonded Shed #7 Seizure & Murder Weapon Recovery", "body": "Before charter departure, federal customs inspectors intercepted a private courier crate rented by Martin Kellerman inside North Harbor Bonded Shed #7. Nested inside custom foam sleeves cut to fit tube #US-TF-04 was a 16.4 kg tungsten-lined bundle holding $2,400,000 in Swiss bearer bonds and two cold-storage drives. Hidden beneath the foam lay Kellerman's steel seal-crimping pliers (Die Stamp #60), bearing Devon Brooks's blood inside the hinge."}, {"id": "ANX-14B", "title": "Halcyon Fiduciary Smuggling Retainer Ledger (#HF-6080)", "body": "Financial subpoena records establish that over fourteen months and four international athletics meets, Martin Kellerman made false declarations on ATA Carnet paperwork to move off-ledger bearer instruments for Halcyon Fiduciary & Escrow. Three wire disbursements from Halcyon Escrow Account '#HF-6080 — Temporary Equipment Admission' paid Kellerman $195,000 in courier retainers."}, {"id": "ANX-14C", "title": "Staged Track Accident & Forensic Reconstruction", "body": "At 22:22 on June 17, Devon Brooks entered Freight Bay B to swap a softer pole into spare tube #US-TF-04, snapping wire seal #6080 and uncovering the 16.4 kg Halcyon bearer-bond cache. Caught red-handed, Martin Kellerman struck Brooks across the right temple with his steel seal-crimping pliers within the 22:35–23:00 medical window, wheeled the body on dolly #D-02 to the unlit Lane 4 apron before the 23:42 gate exit to mimic a vaulting mishap or rivalry attack, and re-sealed the emptied tube with #6081."}], "questions": [{"label": "Who committed the murder of decathlete Devon Brooks?", "options": [["garrett", "Garrett Cole — #4 alternate decathlete trailing by 38 points"], ["roman", "Roman Vance — National Jumps & Combined Events Coach"], ["kellerman", "Martin Kellerman — Federation Logistics & ATA Carnet Director"], ["sterling", "Sterling Pike — Terminated sports agent (Apex Stride)"]], "answer": "kellerman"}, {"label": "What was the actual motive behind the murder?", "options": [["rivalry", "Eliminating Brooks to seize the final Olympic berth and shoe bonus"], ["doping", "Covering up a positive pre-charter anti-doping blood panel"], ["smuggling", "Concealing 16.4 kg of Halcyon bearer bonds & drives smuggled inside a pole tube declared as team equipment"], ["agency", "Retaliation over terminating a 15% agency commission before Trials"]], "answer": "smuggling"}, {"label": "Where did the fatal assault actually occur, and what weapon inflicted the blow?", "options": [["bay_pliers", "Bonded Freight Bay B (beside pallet scale) · #60 steel customs seal-crimping pliers"], ["track_pole", "Outdoor Track Lane 4 apron · 5.10-meter fiberglass vaulting pole"], ["shed_bar", "Lane 4 equipment shed · Steel crossbar upright crank"], ["gym_plate", "Complex weight room · Rubber-coated Olympic bumper plate"]], "answer": "bay_pliers"}, {"label": "How do the certified Toledo weighbridge slips expose the illicit cargo?", "options": [["tf01", "Tube #US-TF-01 bypassed the weighbridge without a printed slip"], ["tf04", "Spare tube #US-TF-04 weighed 34.8 kg (#6080) at 21:10, then dropped to 18.4 kg under new seal #6081"], ["tf03", "Primary tube #US-TF-03 recorded an empty tare weight of 5.0 kg"], ["all_heavy", "All five pole transport tubes weighed 34.8 kg identically"]], "answer": "tf04"}, {"label": "Which combination supports a pre-discovery injury and movement to Track Lane 4?", "options": [["lividity", "Anterior lividity despite face-up discovery, seal alloy in the wound, and Lane 4 granules on dolly #D-02"], ["blood_panel", "Potassium levels recorded in the 20:15 USADA anti-doping blood draw"], ["text_msg", "Maya Lin-Sato's unread 22:05 text message by the warm-up oval"], ["valet_slip", "The 23:36 itemized POS receipt from the Harbor Grill downtown"]], "answer": "lividity"}], "solution": "Every Olympic-rivalry suspect (Garrett Cole, Coach Roman Vance, Maya Lin-Sato, and Sterling Pike) is innocent. Federation Logistics Director Martin Kellerman was falsely declaring the tube as team equipment on ATA Carnet #US-NH-6080 to smuggle $2.4M in Swiss bearer bonds and cold-storage drives for Halcyon Fiduciary & Escrow (#HF-6080) inside Devon Brooks's spare pole tube (#US-TF-04), driving its 21:10 scale weight from 18.4 kg up to 34.8 kg. When Brooks walked into Bonded Freight Bay B at 22:22 to swap in a softer-flex pole and popped wire seal #6080, he uncovered the 16.4 kg contraband bundle. Kellerman fatally struck him within the 22:35–23:00 medical window with his #60 steel seal-crimping pliers, wheeled the body on dolly #D-02 to the Lane 4 landing apron before the 23:42 gate exit to stage a vaulting accident, re-crimped the emptied tube with seal #6081, and drove the contraband out Freight Gate 3 at 23:42.", "halcyonNote": "HALCYON FIDUCIARY TRACE LOGGED: Customs Escrow Seal Reference [#HF-6080]. Commander, this reference also appears in the drawer index for the bonus vault dossier.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · SPECIAL JURISDICTION · DOSSIER #SD-26-6080", "phase1": "OPEN CASE EXHIBITS", "phase2": "BONDED CARGO TERMINAL GATE", "phase3": "UNSEALED CUSTOMS SEIZURE & HALCYON LEDGER", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#SD-26-6080)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

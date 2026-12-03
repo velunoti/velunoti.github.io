@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-26-5840", "title": "Sessiz Kütüphane: 14. Folio", "unlockType": "pin", "unlockCode": "5814", "vaultSlots": [], "gatePrompt": "Dorse numarasının ardından fırın odasının iki hanesi gelir.", "openRecords": [{"id": "D-01", "title": "Havayolu satış ve yolcu listesi", "body": "Calder adına uluslararası bilet 19.18’de oluşturuldu. Koltuk 14C. Biniş kartı okutulmadı, yolcu listesinde işareti yok."}, {"id": "D-02", "title": "Müzayede kasası girişi", "body": "Halcyon Emanet Hizmetleri #HF-1410. Eser bedeli, yazının çözüm metni ve doğrulama imzası teslim edilince ödenecek."}, {"id": "E-03", "title": "Profesörün sözlük notu", "body": "“Basement” diye çizilmiş; altına “kiln room · bay 14” eklenmiş. Kağıtta taş baskı atölyesinin ıslak turuncu sevk damgası var."}, {"id": "E-04", "title": "Arka otopark fişi", "body": "19.23 · renk turuncu · Dorse 58 · North Press giriş görevlisi Maren Coe. Dış kamera, aynı yazılı aracı servis kapısında gösteriyor."}, {"id": "E-05", "title": "North Press bina çizimi", "body": "Arka taşıma rampası, fırın odası 14’e açılıyor. Odada bir dış pencere ve dışa açılan tek servis kapısı var."}, {"id": "E-06", "title": "Arama paketi dizini", "body": "Dorse numarası ve fırın odası numarası, bu sırayla. Her alan iki hane."}], "sealedRecords": [{"id": "X-01", "title": "Satış terminali ve ödeme alındısı", "body": "Bilet, 19.18’de kampüs dışı bağımsız acenteden Maren Coe’nun elden verdiği kredi kartıyla alındı. Calder aynı anda salon kamerasındaydı."}, {"id": "X-02", "title": "Arama emri dönüşü", "body": "Fırın odası 14’te Calder sağ bulundu. Masada Folio XIV, yarım çeviri ve Coe’nun müzayede talimatının imzalı nüshası vardı."}, {"id": "X-03", "title": "Kurtarılan profesörün beyanı", "body": "Coe eseri okumaya zorladı. Profesör, ilk tartışmada Coe’nun sevk notunu sözlüğe sıkıştırdı; Coe aracı servis kapısına getirip onu ve folyoyu birlikte götürdü."}], "questions": [{"label": "Bilet alınırken Calder neredeydi?", "options": [["option-1", "Acentede"], ["option-2", "Havaalanında"], ["verified", "Okuma salonunda"]], "answer": "verified"}, {"label": "Bilet parasını kim verdi?", "options": [["verified", "Maren Coe"], ["option-1", "Ruth Calder"], ["option-2", "Seth Dunn"]], "answer": "verified"}, {"label": "Profesör nerede bulundu?", "options": [["option-2", "Kütüphane deposu"], ["verified", "North Press fırın odası 14"], ["option-1", "Koltuk 14C"]], "answer": "verified"}, {"label": "Coe profesöre neden ihtiyaç duyuyordu?", "options": [["option-1", "Pasaportu teslim etmesi için"], ["option-2", "Dorseyi sürmesi için"], ["verified", "Eseri okuyup imzalı doğrulama vermesi için"]], "answer": "verified"}, {"label": "Hangi iki belge aramayı doğru odaya bağladı?", "options": [["verified", "Sözlük notu ve arka otopark fişi"], ["option-1", "Bilet ve pasaport"], ["option-2", "Mühür ve yolcu listesi"]], "answer": "verified"}], "solution": "Coe, Calder okuma salonundayken onun adına bilet aldı. Sözlükteki not ve dorse fişi North Press’teki fırın odası 14’ü gösterdi. Calder sağ bulundu, Folio XIV aynı odadaydı. Coe, müzayede ödemesi için Calder’ı folyonun yazısını okumaya ve doğrulamaya zorlamıştı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1410 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-5840", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-5840)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-26-5840", "title": "Sessiz Kütüphane: 14. Folio", "unlockType": "pin", "unlockCode": "5814", "vaultSlots": [], "gatePrompt": "Dorse numarasının ardından fırın odasının iki hanesi gelir.", "openRecords": [{"id": "SI10-01", "title": "Havayolu satış fişi, biniş ve kamera dizini", "issuer": "Seyahat acentesi ve üniversite · D-01 / E-01", "body": "Üç bağımsız kaynağın yerel saatleri karşılaştırıldı. Bilette görünen yolcu ile ödeme kartı alanı ayrıdır.", "notes": "Ödemeyi yapanın kartı ayrı mühürlü belgede açıklanıyor.", "columns": ["SAAT / SIRA", "KAYNAK", "GÖZLEM / İŞLEM"], "rows": [["19:14", "E-01 / 141", "Calder okuma salonunda; görevli masaya defter bırakıyor."], ["19:18", "D-01 / 14C", "Uluslararası bilet Ruth Calder adına; acente tezgâhından satış."], ["19:18", "E-01 / 149", "Calder aynı masada. Elle kitap sayfasını çeviriyor."], ["19:20", "E-01 / 153", "Kesintisiz kayıt burada biter; Calder masada."], ["Uçuş kapanışı", "D-01B", "Biniş alanı boş. Calder pasaportu evdeki delil zarfına alındı."]], "photos": [], "bank": null}, {"id": "SI10-02", "title": "Sözlük ayracı ve arka otopark karbonu", "issuer": "Nadir eserler güvenliği · E-03 / E-04 / E-05", "body": "Sözlük arasındaki şerit ve arka kapı görevlisinin fişi ayrı paketlerde teslim edildi.", "notes": "Renk, kurum adı ve alan numarası iki kâğıdı aynı sevkiyat bağlamına yerleştirir.", "columns": ["KAYNAK", "ALAN", "GÖZLEM / İŞLEM"], "rows": [["E-03", "Çizili kelime", "Basement"], ["E-03", "Eklenen satır", "kiln room · bay 14"], ["E-03", "Damga", "Turuncu sevk damgası · North Press."], ["E-04", "Fiş", "19.23 · turuncu dorse 58 · North Press · irtibat M. Coe."], ["E-05", "Bina", "Servis rampası → fırın bölmesi 14. Bina planı sürüm P-03."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Havayolu satış ve yolcu listesi", "body": "Calder adına uluslararası bilet 19.18’de oluşturuldu. Koltuk 14C. Biniş kartı okutulmadı, yolcu listesinde işareti yok."}, {"id": "D-02", "title": "Müzayede kasası girişi", "body": "Halcyon Emanet Hizmetleri #HF-1410. Eser bedeli, yazının çözüm metni ve doğrulama imzası teslim edilince ödenecek."}, {"id": "E-03", "title": "Profesörün sözlük notu", "body": "“Basement” diye çizilmiş; altına “kiln room · bay 14” eklenmiş. Kağıtta taş baskı atölyesinin ıslak turuncu sevk damgası var."}, {"id": "E-04", "title": "Arka otopark fişi", "body": "19.23 · renk turuncu · Dorse 58 · North Press giriş görevlisi Maren Coe. Dış kamera, aynı yazılı aracı servis kapısında gösteriyor."}, {"id": "E-05", "title": "North Press bina çizimi", "body": "Arka taşıma rampası, fırın odası 14’e açılıyor. Odada bir dış pencere ve dışa açılan tek servis kapısı var."}, {"id": "E-06", "title": "Arama paketi dizini", "body": "Dorse numarası ve fırın odası numarası, bu sırayla. Her alan iki hane."}], "sealedRecords": [{"id": "SI10-03", "title": "Ödeme aslı ve arama emri teslim tutanağı", "issuer": "Eyaletler arası eser birimi · X-01 / X-02", "body": "Arama yetkisi North Press fırın bölmesi 14 ve bağlı servis alanıyla sınırlıydı.", "notes": "İnsan ve eser teslimleri farklı görevlilerce imzalandı; fiziksel dosyada iki alındı ayrı zarflarda.", "columns": ["KAYNAK", "ALAN", "GÖZLEM / İŞLEM"], "rows": [["X-01", "19.18 ödeme", "Maren Coe; elden teslim edilen kart, kasa alındısı ve acente tanığı eşleşiyor."], ["X-02A", "Kişi teslimi", "Ruth Calder sağ; sağlık ekibine teslim edildi."], ["X-02B", "Eser", "Folio XIV, masa üzerinde; envanter mührü üniversite kartıyla uyumlu."], ["X-02C", "Kâğıtlar", "Yarım çeviri ve Coe’nun imzalı müzayede eki."]], "photos": [], "bank": null}, {"id": "SI10-04", "title": "Kurtarılan profesörün beyanı ve eşik ödeme şartı", "issuer": "İmzalı beyan X-03 · müzayede şartnamesi #HF-1410", "body": "İfade, kurtarmanın ardından sağlık görevlisinin onayıyla kayda geçirildi.", "notes": "Acentedeki bilet araştırması burada teslim gerekçesinden ayrı tutuldu.", "columns": ["ALAN", "KAYIT"], "rows": [["Beyan · Calder", "“Coe folyonun yazısını kendisine okumamı istedi. Çıkmama izin vermedi. Sevk şeridini ilk tartışmada sözlüğe bıraktım.”"], ["Teslim koşulu", "Yazı çözümü, imzalı doğrulama ve eser teslimi tamamlanınca ödeme."], ["Emanet alanı", "#HF-1410"], ["Eşleştirme", "Kurtarma masasında bulunan yarım çeviri, müzayede ekinde istenen alıntıyla aynı satırda bitiyor."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Satış terminali ve ödeme alındısı", "body": "Bilet, 19.18’de kampüs dışı bağımsız acenteden Maren Coe’nun elden verdiği kredi kartıyla alındı. Calder aynı anda salon kamerasındaydı."}, {"id": "X-02", "title": "Arama emri dönüşü", "body": "Fırın odası 14’te Calder sağ bulundu. Masada Folio XIV, yarım çeviri ve Coe’nun müzayede talimatının imzalı nüshası vardı."}, {"id": "X-03", "title": "Kurtarılan profesörün beyanı", "body": "Coe eseri okumaya zorladı. Profesör, ilk tartışmada Coe’nun sevk notunu sözlüğe sıkıştırdı; Coe aracı servis kapısına getirip onu ve folyoyu birlikte götürdü."}], "questions": [{"label": "Bilet alınırken Calder neredeydi?", "options": [["option-1", "Acentede"], ["option-2", "Havaalanında"], ["verified", "Okuma salonunda"]], "answer": "verified"}, {"label": "Bilet parasını kim verdi?", "options": [["verified", "Maren Coe"], ["option-1", "Ruth Calder"], ["option-2", "Seth Dunn"]], "answer": "verified"}, {"label": "Profesör nerede bulundu?", "options": [["option-2", "Kütüphane deposu"], ["verified", "North Press fırın odası 14"], ["option-1", "Koltuk 14C"]], "answer": "verified"}, {"label": "Coe profesöre neden ihtiyaç duyuyordu?", "options": [["option-1", "Pasaportu teslim etmesi için"], ["option-2", "Dorseyi sürmesi için"], ["verified", "Eseri okuyup imzalı doğrulama vermesi için"]], "answer": "verified"}, {"label": "Hangi iki belge aramayı doğru odaya bağladı?", "options": [["verified", "Sözlük notu ve arka otopark fişi"], ["option-1", "Bilet ve pasaport"], ["option-2", "Mühür ve yolcu listesi"]], "answer": "verified"}], "solution": "Coe, Calder okuma salonundayken onun adına bilet aldı. Sözlükteki not ve dorse fişi North Press’teki fırın odası 14’ü gösterdi. Calder sağ bulundu, Folio XIV aynı odadaydı. Coe, müzayede ödemesi için Calder’ı folyonun yazısını okumaya ve doğrulamaya zorlamıştı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1410 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-5840", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-5840)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

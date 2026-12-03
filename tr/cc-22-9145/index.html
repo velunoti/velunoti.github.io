@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "CC-22-9145", "title": "24 Aralık: Kar Altındaki Dağ Evi", "unlockType": "pin", "unlockCode": "7804", "vaultSlots": [], "gatePrompt": "E-06’daki noter pulunun okunabilir son dört hanesi arşiv paketinin anahtarıdır.", "openRecords": [{"id": "D-01", "title": "Baca buluntu tutanağı", "body": "2 Aralık 2026: Damper taşının arkasından deri noter kesesi ve pirinç pul çıkarıldı. Tutanak eki pulun damgasını olduğu gibi aktarır."}, {"id": "D-02", "title": "Emeklilik fonu emanet cetveli", "body": "Halcyon Emanet Hizmetleri #HF-7804. Harlan, fon adına yapılan üç ödemenin asıl talimatlarını noterde saklatmıştı."}, {"id": "E-03", "title": "Fatura eki · Crane Sırtı", "body": "24 Aralık 2022 · dağıtım hattı 3. Ekteki saha görevlisi çizelgesinde 22.30–23.15 aralığında sağlayıcı kesintisi bulunmadığı belirtiliyor. Karşı sırtın aynı hatta bağlı sayacı servis boyunca enerji almış."}, {"id": "E-04", "title": "11 numaralı fotoğraf · şalter", "body": "Bodrum panosu, 19 numaralı ana kol. Kolun üstünde lacivert ince lif ve damlamış mum; çevresindeki toz tabakası bütün. Ev içi enerjinin bu koldan kesildiği devre şemasında görülüyor."}, {"id": "E-05", "title": "İki saatin karşılaştırması", "body": "Senkron elektrikli masa saati: 22.50. Aynı kare dizisinde mekanik hol saati: 23.06. Bakım fişi, masa saatinin şebeke kesildiğinde durduğunu doğruluyor."}, {"id": "E-06", "title": "Pirinç pul sürtme kopyası", "body": "Noter pulu üzerindeki okunabilir dizi: ••-7804. Kutu dizini, pulun son dört hanesini kullanır."}, {"id": "E-07", "title": "1 · Saat tablosu", "body": "Hol saati: 22.40 / 22.56 / 23.06\nMasa saati: 22.40 / 22.40 / 22.50\nFotoğraflar aynı oda turunda numaralandırıldı."}, {"id": "E-07", "title": "2 · Seri sürtme kopyası", "body": "••-7804"}], "sealedRecords": [{"id": "X-01", "title": "Şalter lifi ve mum karşılaştırması", "body": "19 numaralı kolun lifi, Keane'in lacivert kaşmir hırkasındaki yeni sökükle aynı renk ve lif profiline sahip. Mum, Keane'in masasında bulunan yeşil boyalı mumdan alınan örnekle uyumlu."}, {"id": "X-02", "title": "Noter paketi 7804", "body": "Harlan'ın imzalı itirazı, üç emeklilik ödemesinin Keane'in kontrolündeki hesaba yönlendirildiğini belgeliyor. Belge teslimi Noel sabahına ayrılmıştı."}, {"id": "X-03", "title": "Kırık gözlük menteşesi", "body": "Menteşenin iç yüzündeki kanlı iz Harlan'a, taze deri örneği Keane'e uyuyor. İlk müdahaleci, Keane'in parmağındaki yeni kesiği kayda geçirmişti."}], "questions": [{"label": "Kesinti nerede başladı?", "options": [["option-1", "Dağıtım hattında"], ["option-2", "Karşı sırtta"], ["verified", "Dağ evinin 19 numaralı şalterinde"]], "answer": "verified"}, {"label": "Masa saati 22.50 iken gerçek saat kaçtı?", "options": [["verified", "23:06"], ["option-1", "22:34"], ["option-2", "22:50"]], "answer": "verified"}, {"label": "Menteşedeki taze temas örneği kime uyuyor?", "options": [["option-2", "Evan Price"], ["verified", "Graham Keane"], ["option-1", "Caleb Mott"]], "answer": "verified"}, {"label": "Mum ve lacivert lif nerede bulundu?", "options": [["option-1", "Hol saatinde"], ["option-2", "Baca taşında"], ["verified", "Şalter 19'un kolunda"]], "answer": "verified"}, {"label": "Harlan'ın hangi belgesi Keane için tehlike yaratıyordu?", "options": [["verified", "Üç emeklilik ödemesine itiraz"], ["option-1", "Elektrik faturası"], ["option-2", "Kömür teslim fişi"]], "answer": "verified"}], "solution": "Graham Keane ev elektriğini şalter 19’dan 16 dakika kesti. Kaşmir lifi ve mum bu müdahaleyi ona bağlıyor. 22.50 diye andığı an gerçekte 23.06’ydı. Kırık menteşe Keane’i boğuşmaya, noter paketi ise emeklilik parasının yönlendirilmesine bağlıyor. Tadilatta bulunan kese, kayıp asıl belgeleri ortaya çıkardı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-7804 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-22-9145", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-22-9145)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "CC-22-9145", "title": "24 Aralık: Kar Altındaki Dağ Evi", "unlockType": "pin", "unlockCode": "7804", "vaultSlots": [], "gatePrompt": "E-06’daki noter pulunun okunabilir son dört hanesi arşiv paketinin anahtarıdır.", "openRecords": [{"id": "CC03-01", "title": "Dağıtım hattı fatura eki ve iç pano fişi", "issuer": "Crane Ridge Electric · hat 3 · arşiv karbonu", "body": "24 Aralık 2022. Fatura eki komşu sırtta tutulmuş; iç pano fişi olay yeri ekibine ait.", "notes": "Kuzey dağıtım hattı ile evin iç panosu ayrı kontrol noktalarıdır. Kâğıt plan E-04’te şalter 19 ana kol olarak işaretli.", "columns": ["SAAT", "KAYNAK", "BULGU / İŞLEM"], "rows": [["22:30–23:15", "E-03", "Hat 3 · dağıtıcı kesinti satırı boş · karşı sırtta hizmet kesilmedi."], ["22:40", "I-03", "Mekanik hol saati; evin iç ışıkları söndü."], ["22:56", "I-04", "Mekanik hol saati; evin iç ışıkları döndü."], ["İlk inceleme", "E-04", "19 numaralı ana kol; temas yüzeyinde lacivert lif ve mum."]], "photos": [], "bank": null}, {"id": "CC03-02", "title": "Saat fotoğrafları ve saatçi iş emri", "issuer": "Olay yeri kare dizisi E-05 · saatçi fişi 22-190", "body": "Her satır tanık kaydı veya aynı anda alınan çift kareye dayanır.", "notes": "Saatçi fişi 22-190: masa saatinde yedek güç veya otomatik ayar yok. Mekanik saat ayrı zemberekle çalışıyor.", "columns": ["KAYNAK", "HOL / MEKANİK", "MASA / PRİZLİ", "BULGU / İŞLEM"], "rows": [["I-03", "22:40", "22:40", "İç enerji kesildiği anda senkron saat durdu."], ["I-04", "22:56", "22:40", "İç enerji döndü; masa saati yürümeye başladı."], ["E-05A/B", "23:06", "22:50", "Fotoğraflarda aynı karşılaştırma anı."]], "photos": [], "bank": null}, {"id": "CC03-03", "title": "Baca buluntusu ve noter seri kopyası", "issuer": "Crane Ridge Şerifliği · D-01 / E-06 · 02.12.2026", "body": "Damper onarımı sırasında taşın arkasından çıkanlar ustanın yanında teslim alındı.", "notes": "Kese ve pul ayrı paketlendi. Sürtme kopyası okunabilir rakamları kaydeder, aşınmış ön eki açık bırakır.", "columns": ["KALEM", "BULGU / İŞLEM"], "rows": [["D-01A", "Dış yüzü isli, kısmen yanmış deri kese. Taşı çıkaran usta R. Hill."], ["D-01B", "Pirinç pul · okunabilir bölüm ••-7804. Seri sonu paket diziniyle aynı."], ["D-01C", "Noter zimmet kartı · 24.12.2022 · teslim alan Harlan Voss."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Baca buluntu tutanağı", "body": "2 Aralık 2026: Damper taşının arkasından deri noter kesesi ve pirinç pul çıkarıldı. Tutanak eki pulun damgasını olduğu gibi aktarır."}, {"id": "D-02", "title": "Emeklilik fonu emanet cetveli", "body": "Halcyon Emanet Hizmetleri #HF-7804. Harlan, fon adına yapılan üç ödemenin asıl talimatlarını noterde saklatmıştı."}, {"id": "E-03", "title": "Fatura eki · Crane Sırtı", "body": "24 Aralık 2022 · dağıtım hattı 3. Ekteki saha görevlisi çizelgesinde 22.30–23.15 aralığında sağlayıcı kesintisi bulunmadığı belirtiliyor. Karşı sırtın aynı hatta bağlı sayacı servis boyunca enerji almış."}, {"id": "E-04", "title": "11 numaralı fotoğraf · şalter", "body": "Bodrum panosu, 19 numaralı ana kol. Kolun üstünde lacivert ince lif ve damlamış mum; çevresindeki toz tabakası bütün. Ev içi enerjinin bu koldan kesildiği devre şemasında görülüyor."}, {"id": "E-05", "title": "İki saatin karşılaştırması", "body": "Senkron elektrikli masa saati: 22.50. Aynı kare dizisinde mekanik hol saati: 23.06. Bakım fişi, masa saatinin şebeke kesildiğinde durduğunu doğruluyor."}, {"id": "E-06", "title": "Pirinç pul sürtme kopyası", "body": "Noter pulu üzerindeki okunabilir dizi: ••-7804. Kutu dizini, pulun son dört hanesini kullanır."}, {"id": "E-07", "title": "1 · Saat tablosu", "body": "Hol saati: 22.40 / 22.56 / 23.06\nMasa saati: 22.40 / 22.40 / 22.50\nFotoğraflar aynı oda turunda numaralandırıldı."}, {"id": "E-07", "title": "2 · Seri sürtme kopyası", "body": "••-7804"}], "sealedRecords": [{"id": "CC03-04", "title": "Fiziksel temas ve noter paketi sonuç sayfası", "issuer": "Eyalet delil laboratuvarı · X-01 / X-02 / X-03", "body": "Numune ve karşılaştırma öncelikleri laboratuvarın teslim ettiği sırayla verilmiştir.", "notes": "Lif ve mum bulguları tek başına kimlik belirlemez. Menteşe, iki saat arasındaki kayma ve noter paketi ayrı dayanaklardır.", "columns": ["KALEM", "KAYNAK", "BULGU / İŞLEM"], "rows": [["19-L", "X-01", "Lacivert kaşmir lif, Keane’in sökülmüş manşet örneğiyle renk ve lif sınıfı bakımından uyumlu."], ["19-M", "X-01", "Yeşil mum kalıntısı masa üzerindeki mumla uyumlu. Sınıf bulgusu."], ["7804", "X-02", "Üç emeklilik ödemesi · Harlan’ın imzalı itirazı · 25 Aralık teslimi."], ["G-03", "X-03", "Kırık menteşe iç yüzü · Harlan kan profili ve Keane temas profili. İlk ekip Keane’in taze parmak kesiğini kaydetti."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Şalter lifi ve mum karşılaştırması", "body": "19 numaralı kolun lifi, Keane'in lacivert kaşmir hırkasındaki yeni sökükle aynı renk ve lif profiline sahip. Mum, Keane'in masasında bulunan yeşil boyalı mumdan alınan örnekle uyumlu."}, {"id": "X-02", "title": "Noter paketi 7804", "body": "Harlan'ın imzalı itirazı, üç emeklilik ödemesinin Keane'in kontrolündeki hesaba yönlendirildiğini belgeliyor. Belge teslimi Noel sabahına ayrılmıştı."}, {"id": "X-03", "title": "Kırık gözlük menteşesi", "body": "Menteşenin iç yüzündeki kanlı iz Harlan'a, taze deri örneği Keane'e uyuyor. İlk müdahaleci, Keane'in parmağındaki yeni kesiği kayda geçirmişti."}], "questions": [{"label": "Kesinti nerede başladı?", "options": [["option-1", "Dağıtım hattında"], ["option-2", "Karşı sırtta"], ["verified", "Dağ evinin 19 numaralı şalterinde"]], "answer": "verified"}, {"label": "Masa saati 22.50 iken gerçek saat kaçtı?", "options": [["verified", "23:06"], ["option-1", "22:34"], ["option-2", "22:50"]], "answer": "verified"}, {"label": "Menteşedeki taze temas örneği kime uyuyor?", "options": [["option-2", "Evan Price"], ["verified", "Graham Keane"], ["option-1", "Caleb Mott"]], "answer": "verified"}, {"label": "Mum ve lacivert lif nerede bulundu?", "options": [["option-1", "Hol saatinde"], ["option-2", "Baca taşında"], ["verified", "Şalter 19'un kolunda"]], "answer": "verified"}, {"label": "Harlan'ın hangi belgesi Keane için tehlike yaratıyordu?", "options": [["verified", "Üç emeklilik ödemesine itiraz"], ["option-1", "Elektrik faturası"], ["option-2", "Kömür teslim fişi"]], "answer": "verified"}], "solution": "Graham Keane ev elektriğini şalter 19’dan 16 dakika kesti. Kaşmir lifi ve mum bu müdahaleyi ona bağlıyor. 22.50 diye andığı an gerçekte 23.06’ydı. Kırık menteşe Keane’i boğuşmaya, noter paketi ise emeklilik parasının yönlendirilmesine bağlıyor. Tadilatta bulunan kese, kayıp asıl belgeleri ortaya çıkardı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-7804 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-22-9145", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-22-9145)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

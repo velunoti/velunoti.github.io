@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "CC-19-3705", "title": "31 Ekim: Blackwood Maskeli Balosu", "unlockType": "pin", "unlockCode": "3123", "vaultSlots": [], "gatePrompt": "Turna kostümünün ilk koçan numarasından sonra bahçe kapısı taksisinin numarası gelir.", "openRecords": [{"id": "D-01", "title": "Vestiyer karbon koçanları", "body": "Fiş 31: Theo Marsh, düz siyah palto. Fiş 74: Leon Firth, gümüş düğmeli palto. Karşılıklı teslim konuklarca önceden imzalanmış; vestiyer 22.12’de deftere geçmiş: Marsh → 74, Firth → 31."}, {"id": "D-02", "title": "Konak vakfı kasası", "body": "Halcyon Emanet Hizmetleri #HF-1031, Blackwood bağış hesaplarını kapatıyordu. İmzalı hesap denetimi 1 Kasım’a ayarlanmış."}, {"id": "E-03", "title": "Kalibrasyon ölçümü", "body": "22.09: mavi salon kapısındaki figür 185–189 cm, sağ omuz 4 cm düşük. Turna maskesi ve gümüş düğmeli palto. Marsh 173 cm, iki omuz eşit; Firth 187 cm, sağ omuz düşük."}, {"id": "E-04", "title": "Bahçe kapısı taksi defteri", "body": "21.57: Theo Marsh, araç 23, bahçe kapısından çıkış. Taksi karbonu teslim adresini ve 22.23 imzasını taşıyor."}, {"id": "E-05", "title": "Konuk takas kuralı", "body": "Palto ve maske setleri birlikte teslim edildi. Marsh çıkmadan önce Firth’ün maskesini ve paltosunu aldı; personel devir kaydını kapanışta topluca yazdı."}, {"id": "E-06", "title": "Kasa ekinin fiş dizini", "body": "Turna kostümünün konuk listesinde yazan fişinden sonra, bahçe kapısından çıkan aracın numarası. İkisi de iki hane."}], "sealedRecords": [{"id": "X-01", "title": "Düğme kırığı karşılaştırması", "body": "Mavi salonun hizmet paneli eşiğindeki gümüş ayak, Firth’ün iade edilen paltosundaki eksik düğmeye oturuyor. Marsh, ödünç aldığı gümüş düğmeli seti taksiye binmeden kapıda bırakmış. Set 22.06’da vestiyere dönünce Firth kendi paltosunu giydi; Marsh’tan aldığı turna maskesini üzerinde tuttu."}, {"id": "X-02", "title": "İmzalı hibe denetimi", "body": "Iris, Leon Firth’ün vakıf üzerinden şahsi şirketine üç hibe kaydırdığını doğrulayan asılları hazırlamış. Pazartesi yayımlanacak haberin metni zarfta."}, {"id": "X-03", "title": "Taksi ve eşik zamanlaması", "body": "Araç 23’ün iki bağımsız fişi Marsh’ı olay aralığında dışarıda tutar. Hizmet paneli anahtarının o geceki ödünç nüshasını Leon Firth imzaladı."}], "questions": [{"label": "Kamera karesindeki boy ve omuz kime uyuyor?", "options": [["option-1", "Theo Marsh"], ["option-2", "Nico Holt"], ["verified", "Leon Firth"]], "answer": "verified"}, {"label": "Taksi 23’ün yolcusu kim?", "options": [["verified", "Theo Marsh"], ["option-1", "Leon Firth"], ["option-2", "Iris Lane"]], "answer": "verified"}, {"label": "Hizmet panelinde ne bulundu?", "options": [["option-2", "Koçan 31"], ["verified", "Gümüş düğme ayağı"], ["option-1", "Taksi anahtarı"]], "answer": "verified"}, {"label": "İlk teşhisi mümkün kılan varsayım hangisiydi?", "options": [["option-1", "Taksinin sabah çıktığı"], ["option-2", "Kapının açık olduğu"], ["verified", "Maskeyi konuk listesindeki kişinin taşıdığı"]], "answer": "verified"}, {"label": "Iris hangi para hareketini yayımlayacaktı?", "options": [["verified", "Firth’ün şirketine kaydırılan üç hibe"], ["option-1", "Yeni taksi fiyatları"], ["option-2", "Konak tadilat ödemesi"]], "answer": "verified"}], "solution": "Maskenin konuk listesindeki sahibi Marsh taksi 23’le ayrılmıştı. 22.09 karesindeki 187 santimetrelik, sağ omzu düşük kişi Firth’e uyuyor. Eşikteki gümüş düğme ayağı ve anahtar alındısı onu salona bağlar. Iris, Firth’ün şirketine yönlendirilen üç hibeyi açıklayacaktı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1031 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-19-3705", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-19-3705)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "CC-19-3705", "title": "31 Ekim: Blackwood Maskeli Balosu", "unlockType": "pin", "unlockCode": "3123", "vaultSlots": [], "gatePrompt": "Turna kostümünün ilk koçan numarasından sonra bahçe kapısı taksisinin numarası gelir.", "openRecords": [{"id": "CC11-01", "title": "Vestiyer asıl koçanları ve geç giriş", "issuer": "Blackwood vestiyeri · D-01 · 31.10.2019", "body": "Tadilatta çıkan karbonların konuk ve giysi alanları. Defter satırının saati, görevlinin yazıya aldığı andır.", "notes": "Takas saati yok; 22.12 defter kaydı, 21.57 taksi binişiyle çelişmez. Asıl koçanlar 2026 onarımında kıstırıldıkları çıtadan alındı.", "columns": ["SAAT / SIRA", "BELGE", "KAYIT / GÖZLEM"], "rows": [["20:52", "31", "Theo Marsh · siyah turna maskesi · düz siyah palto."], ["20:55", "74", "Leon Firth · altın maske · gümüş düğmeli palto."], ["Çıkış öncesi", "31 ↔ 74", "İki konuk takas nüshalarını imzaladı. 31 Firth’e, 74 Marsh’a verildi."], ["22:06", "74-R", "Marsh’ın taksiden önce kapıda bıraktığı set vestiyere döndü. Gümüş palto Firth’e geri verildi."], ["22:12", "D-01", "Görevli önceki iki imzayı defterde aynı satıra geçirdi."]], "photos": [], "bank": null}, {"id": "CC11-02", "title": "Çerçeve ölçümü ve kamera kare karşılaştırması", "issuer": "İlçe görüntü incelemesi · E-03 · koridor dışa aktarımı", "body": "Ölçüler, aynı düzlemdeki kapı çerçevesi üzerinden alındı. Aksesuar satırı gözlem düzeyindedir.", "notes": "Boy hesabı perspektif payıyla aralık halinde verilmiştir. Yüz teşhisi için görüntü yetersizdir.", "columns": ["KAYNAK", "BOY ARALIĞI", "OMUZ / GÖRSEL İZ"], "rows": [["22:09 / E-03", "185–189 cm", "Sağ omuz yaklaşık 4 cm düşük. Turna maskesi, gümüş düğme parlaması."], ["I-01 / Marsh", "173 cm", "Omuzlar aynı hizada."], ["I-02 / Firth", "187 cm", "Sağ omuz düşük; ifade fotoğrafında ölçülebildi."]], "photos": [], "bank": null}, {"id": "CC11-03", "title": "Bahçe kapısı ve taksi karbonları", "issuer": "Blackwood güvenliği / taksi 23 · E-04", "body": "Taksiye biniş ve yolcunun varış imzası farklı kişilerce yazıldı.", "notes": "Her iki fişte 23 numarası ve aynı sürücü adı var. Güzergâh saati, 22.09 kadrajından bağımsız alibi sağlar.", "columns": ["SAAT / SIRA", "KAYNAK", "KAYIT / GÖZLEM"], "rows": [["21:57", "Bahçe kapısı defteri", "Araç 23 · Theo Marsh · yedek palto ile bindi."], ["22:06", "74-R", "Kapıda bırakılan set, görevli Aly Rowe’a döndü."], ["22:23", "Taksi karbonu", "23 numaralı araç · Pine Station · imza T. Marsh."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Vestiyer karbon koçanları", "body": "Fiş 31: Theo Marsh, düz siyah palto. Fiş 74: Leon Firth, gümüş düğmeli palto. Karşılıklı teslim konuklarca önceden imzalanmış; vestiyer 22.12’de deftere geçmiş: Marsh → 74, Firth → 31."}, {"id": "D-02", "title": "Konak vakfı kasası", "body": "Halcyon Emanet Hizmetleri #HF-1031, Blackwood bağış hesaplarını kapatıyordu. İmzalı hesap denetimi 1 Kasım’a ayarlanmış."}, {"id": "E-03", "title": "Kalibrasyon ölçümü", "body": "22.09: mavi salon kapısındaki figür 185–189 cm, sağ omuz 4 cm düşük. Turna maskesi ve gümüş düğmeli palto. Marsh 173 cm, iki omuz eşit; Firth 187 cm, sağ omuz düşük."}, {"id": "E-04", "title": "Bahçe kapısı taksi defteri", "body": "21.57: Theo Marsh, araç 23, bahçe kapısından çıkış. Taksi karbonu teslim adresini ve 22.23 imzasını taşıyor."}, {"id": "E-05", "title": "Konuk takas kuralı", "body": "Palto ve maske setleri birlikte teslim edildi. Marsh çıkmadan önce Firth’ün maskesini ve paltosunu aldı; personel devir kaydını kapanışta topluca yazdı."}, {"id": "E-06", "title": "Kasa ekinin fiş dizini", "body": "Turna kostümünün konuk listesinde yazan fişinden sonra, bahçe kapısından çıkan aracın numarası. İkisi de iki hane."}], "sealedRecords": [{"id": "CC11-04", "title": "Panel anahtarı, düğme kırığı ve hibe denetimi", "issuer": "Ceza inceleme eki · X-01/02/03", "body": "Üç maddi kaynağın asıl alındıları korunmuştur.", "notes": "Görüntü benzerliğini, panel anahtarı ve fiziksel kırık eşleşmesi destekler.", "columns": ["KAYNAK", "ALAN", "KAYIT / GÖZLEM"], "rows": [["X-01", "Panel eşiği", "Gümüş düğme ayağı, 74 numaralı paltonun eksik düğme tabanına fiziksel olarak oturuyor."], ["X-03", "Anahtar", "Mavi salon hizmet paneli · gece ödünç alındısı · L. Firth imzası."], ["X-02", "Hibe çekleri", "Üç ayrı vakıf çeki · Firth’ün şirketi · Iris Lane’in imzalı denetim notu."], ["#HF-1031", "Teslim kaydı", "Hibe ekinin numarası yayın zarfında ve vakıf zimmetinde aynı."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Düğme kırığı karşılaştırması", "body": "Mavi salonun hizmet paneli eşiğindeki gümüş ayak, Firth’ün iade edilen paltosundaki eksik düğmeye oturuyor. Marsh, ödünç aldığı gümüş düğmeli seti taksiye binmeden kapıda bırakmış. Set 22.06’da vestiyere dönünce Firth kendi paltosunu giydi; Marsh’tan aldığı turna maskesini üzerinde tuttu."}, {"id": "X-02", "title": "İmzalı hibe denetimi", "body": "Iris, Leon Firth’ün vakıf üzerinden şahsi şirketine üç hibe kaydırdığını doğrulayan asılları hazırlamış. Pazartesi yayımlanacak haberin metni zarfta."}, {"id": "X-03", "title": "Taksi ve eşik zamanlaması", "body": "Araç 23’ün iki bağımsız fişi Marsh’ı olay aralığında dışarıda tutar. Hizmet paneli anahtarının o geceki ödünç nüshasını Leon Firth imzaladı."}], "questions": [{"label": "Kamera karesindeki boy ve omuz kime uyuyor?", "options": [["option-1", "Theo Marsh"], ["option-2", "Nico Holt"], ["verified", "Leon Firth"]], "answer": "verified"}, {"label": "Taksi 23’ün yolcusu kim?", "options": [["verified", "Theo Marsh"], ["option-1", "Leon Firth"], ["option-2", "Iris Lane"]], "answer": "verified"}, {"label": "Hizmet panelinde ne bulundu?", "options": [["option-2", "Koçan 31"], ["verified", "Gümüş düğme ayağı"], ["option-1", "Taksi anahtarı"]], "answer": "verified"}, {"label": "İlk teşhisi mümkün kılan varsayım hangisiydi?", "options": [["option-1", "Taksinin sabah çıktığı"], ["option-2", "Kapının açık olduğu"], ["verified", "Maskeyi konuk listesindeki kişinin taşıdığı"]], "answer": "verified"}, {"label": "Iris hangi para hareketini yayımlayacaktı?", "options": [["verified", "Firth’ün şirketine kaydırılan üç hibe"], ["option-1", "Yeni taksi fiyatları"], ["option-2", "Konak tadilat ödemesi"]], "answer": "verified"}], "solution": "Maskenin konuk listesindeki sahibi Marsh taksi 23’le ayrılmıştı. 22.09 karesindeki 187 santimetrelik, sağ omzu düşük kişi Firth’e uyuyor. Eşikteki gümüş düğme ayağı ve anahtar alındısı onu salona bağlar. Iris, Firth’ün şirketine yönlendirilen üç hibeyi açıklayacaktı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1031 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #CC-19-3705", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#CC-19-3705)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

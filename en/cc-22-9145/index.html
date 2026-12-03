@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "CC-22-9145", "title": "December 24: Snowbound Lodge", "unlockType": "pin", "unlockCode": "7804", "vaultSlots": [], "gatePrompt": "The final four legible digits of the notary seal in E-06 index the sealed deed packet.", "openRecords": [{"id": "D-01", "title": "Chimney recovery receipt", "body": "December 2, 2026: Leather notary pouch and brass seal removed from behind the damper stone. The attached rubbing preserves the stamp as found."}, {"id": "D-02", "title": "Retirement escrow schedule", "body": "Halcyon Fiduciary & Escrow #HF-7804. Harlan had deposited the original instructions for three fund disbursements with the notary."}, {"id": "E-03", "title": "Utility bill enclosure · Crane Ridge", "body": "December 24, 2022 · feeder 3. The field operator’s outage sheet attached to the bill shows continuous utility service from 10:30 to 11:15 PM. The opposite ridge’s meter on the same feeder remained energized."}, {"id": "E-04", "title": "Photograph 11 · breaker", "body": "Basement panel, main breaker marked 19. A fine navy fiber and a wax drop lie on the handle against otherwise undisturbed dust. The service diagram identifies it as the lodge’s main disconnect."}, {"id": "E-05", "title": "Two-clock comparison", "body": "Plug-in synchronous desk clock: 10:50 PM. The mechanical hall clock in the contemporaneous photo sequence reads 11:06 PM. The repair slip confirms the desk clock stops when power is interrupted."}, {"id": "E-06", "title": "Brass seal rubbing", "body": "Legible stamp on the brass notary seal: ••-7804. The deed-packet index uses the final four digits."}, {"id": "E-07", "title": "1 · Clock comparison", "body": "Hall clock: 10:40 / 10:56 / 11:06 PM\nDesk clock: 10:40 / 10:40 / 10:50 PM\nPhotographs were numbered in the same room sweep."}, {"id": "E-07", "title": "2 · Serial rubbing", "body": "••-7804"}], "sealedRecords": [{"id": "X-01", "title": "Fiber and wax comparison", "body": "The fiber from breaker 19 is consistent with the newly snagged cuff of Keane’s navy cashmere cardigan in color and fiber profile. The wax is consistent with the green-dyed candle on his desk."}, {"id": "X-02", "title": "Notary packet 7804", "body": "Harlan’s signed objection documents three retirement disbursements diverted to an account Keane controlled. The envelope was marked for delivery Christmas morning."}, {"id": "X-03", "title": "Broken eyeglass hinge", "body": "Blood inside the broken hinge matches Harlan, and the fresh contact sample from the same protected recess matches Keane. The first deputy recorded a fresh cut on Keane’s finger."}], "questions": [{"label": "Where did the outage begin?", "options": [["option-1", "At the distribution feeder"], ["option-2", "Across the ridge"], ["verified", "At lodge breaker 19"]], "answer": "verified"}, {"label": "What was the actual time when the study clock read 10:50 PM?", "options": [["verified", "23:06"], ["option-1", "22:34"], ["option-2", "22:50"]], "answer": "verified"}, {"label": "Whose contact sample was found inside the broken hinge?", "options": [["option-2", "Evan Price"], ["verified", "Graham Keane"], ["option-1", "Caleb Mott"]], "answer": "verified"}, {"label": "Where were the wax and navy fiber recovered?", "options": [["option-1", "On the hall clock"], ["option-2", "On the damper stone"], ["verified", "On the handle of breaker 19"]], "answer": "verified"}, {"label": "Which document threatened to expose Keane?", "options": [["verified", "The objection to three retirement disbursements"], ["option-1", "The utility bill"], ["option-2", "The coal receipt"]], "answer": "verified"}], "solution": "Graham Keane cut lodge power at breaker 19 for sixteen minutes. The cashmere and wax tie him to the panel. His claimed 10:50 was actually 11:06. The broken hinge puts him in the struggle, and the deed packet establishes the diverted retirement funds. The damper repair put the missing originals back into evidence.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-7804 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-22-9145", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-22-9145)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "CC-22-9145", "title": "December 24: Snowbound Lodge", "unlockType": "pin", "unlockCode": "7804", "vaultSlots": [], "gatePrompt": "The final four legible digits of the notary seal in E-06 index the sealed deed packet.", "openRecords": [{"id": "CC03-01", "title": "Utility Bill Enclosure and Breaker Inspection", "issuer": "Crane Ridge Electric · feeder 3 · retained carbon", "body": "Dec 24, 2022. The bill enclosure was retained across the ridge; the breaker card is from the scene team.", "notes": "Utility feeder and indoor panel are separate points of control. The paper plan in E-04 marks breaker 19 as the main disconnect.", "columns": ["TIME", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["22:30–23:15", "E-03", "Feeder 3 · no utility outage recorded · service continuous across ridge."], ["22:40", "I-03", "Mechanical hall clock; lights inside the lodge went out."], ["22:56", "I-04", "Mechanical hall clock; lights inside the lodge came back."], ["Scene intake", "E-04", "Main handle 19; navy fiber and wax recovered from its contact surface."]], "photos": [], "bank": null}, {"id": "CC03-02", "title": "Clock Photo Sequence and Repair Ticket", "issuer": "Scene frame sequence E-05 · shop ticket 22-190", "body": "Each row is sourced to a witness observation or a paired image taken in the same sweep.", "notes": "Shop ticket 22-190: the desk clock has no power reserve or self-setting mechanism. The hall clock runs on a separate mainspring.", "columns": ["SOURCE", "HALL / MECHANICAL", "DESK / PLUG-IN", "OBSERVATION / ENTRY"], "rows": [["I-03", "22:40", "22:40", "Synchronous clock stopped when indoor power was lost."], ["I-04", "22:56", "22:40", "Power returned; desk clock resumed."], ["E-05A/B", "23:06", "22:50", "Paired images preserve the same comparison instant."]], "photos": [], "bank": null}, {"id": "CC03-03", "title": "Chimney Recovery and Notary Stamp Rubbing", "issuer": "Crane Ridge Sheriff · D-01 / E-06 · Dec 2, 2026", "body": "Items recovered behind the damper stone were received in the mason’s presence.", "notes": "Pouch and stamp were packaged separately. The rubbing records the legible digits and leaves the worn prefix unresolved.", "columns": ["ITEM", "OBSERVATION / ENTRY"], "rows": [["D-01A", "Sooted, partly burned leather pouch. Mason who moved the stone: R. Hill."], ["D-01B", "Brass stamp · legible section ••-7804. Suffix indexes the deed packet."], ["D-01C", "Notary issue card · Dec 24, 2022 · signed out to Harlan Voss."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Chimney recovery receipt", "body": "December 2, 2026: Leather notary pouch and brass seal removed from behind the damper stone. The attached rubbing preserves the stamp as found."}, {"id": "D-02", "title": "Retirement escrow schedule", "body": "Halcyon Fiduciary & Escrow #HF-7804. Harlan had deposited the original instructions for three fund disbursements with the notary."}, {"id": "E-03", "title": "Utility bill enclosure · Crane Ridge", "body": "December 24, 2022 · feeder 3. The field operator’s outage sheet attached to the bill shows continuous utility service from 10:30 to 11:15 PM. The opposite ridge’s meter on the same feeder remained energized."}, {"id": "E-04", "title": "Photograph 11 · breaker", "body": "Basement panel, main breaker marked 19. A fine navy fiber and a wax drop lie on the handle against otherwise undisturbed dust. The service diagram identifies it as the lodge’s main disconnect."}, {"id": "E-05", "title": "Two-clock comparison", "body": "Plug-in synchronous desk clock: 10:50 PM. The mechanical hall clock in the contemporaneous photo sequence reads 11:06 PM. The repair slip confirms the desk clock stops when power is interrupted."}, {"id": "E-06", "title": "Brass seal rubbing", "body": "Legible stamp on the brass notary seal: ••-7804. The deed-packet index uses the final four digits."}, {"id": "E-07", "title": "1 · Clock comparison", "body": "Hall clock: 10:40 / 10:56 / 11:06 PM\nDesk clock: 10:40 / 10:40 / 10:50 PM\nPhotographs were numbered in the same room sweep."}, {"id": "E-07", "title": "2 · Serial rubbing", "body": "••-7804"}], "sealedRecords": [{"id": "CC03-04", "title": "Physical Comparison and Deed-Packet Return", "issuer": "State Evidence Laboratory · X-01 / X-02 / X-03", "body": "Samples and comparisons are listed in laboratory intake order.", "notes": "The fiber and wax are class evidence. The hinge comparison, clock offset, and deed packet provide separate support.", "columns": ["ITEM", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["19-L", "X-01", "Navy cashmere fiber consistent in color and class with Keane’s snagged cuff."], ["19-M", "X-01", "Green wax consistent with the desk candle. Class-level comparison."], ["7804", "X-02", "Three retirement disbursements · Harlan’s signed objection · Dec 25 delivery."], ["G-03", "X-03", "Inside broken hinge · Harlan blood profile and Keane contact profile. First responder noted Keane’s fresh finger cut."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Fiber and wax comparison", "body": "The fiber from breaker 19 is consistent with the newly snagged cuff of Keane’s navy cashmere cardigan in color and fiber profile. The wax is consistent with the green-dyed candle on his desk."}, {"id": "X-02", "title": "Notary packet 7804", "body": "Harlan’s signed objection documents three retirement disbursements diverted to an account Keane controlled. The envelope was marked for delivery Christmas morning."}, {"id": "X-03", "title": "Broken eyeglass hinge", "body": "Blood inside the broken hinge matches Harlan, and the fresh contact sample from the same protected recess matches Keane. The first deputy recorded a fresh cut on Keane’s finger."}], "questions": [{"label": "Where did the outage begin?", "options": [["option-1", "At the distribution feeder"], ["option-2", "Across the ridge"], ["verified", "At lodge breaker 19"]], "answer": "verified"}, {"label": "What was the actual time when the study clock read 10:50 PM?", "options": [["verified", "23:06"], ["option-1", "22:34"], ["option-2", "22:50"]], "answer": "verified"}, {"label": "Whose contact sample was found inside the broken hinge?", "options": [["option-2", "Evan Price"], ["verified", "Graham Keane"], ["option-1", "Caleb Mott"]], "answer": "verified"}, {"label": "Where were the wax and navy fiber recovered?", "options": [["option-1", "On the hall clock"], ["option-2", "On the damper stone"], ["verified", "On the handle of breaker 19"]], "answer": "verified"}, {"label": "Which document threatened to expose Keane?", "options": [["verified", "The objection to three retirement disbursements"], ["option-1", "The utility bill"], ["option-2", "The coal receipt"]], "answer": "verified"}], "solution": "Graham Keane cut lodge power at breaker 19 for sixteen minutes. The cashmere and wax tie him to the panel. His claimed 10:50 was actually 11:06. The broken hinge puts him in the struggle, and the deed packet establishes the diverted retirement funds. The damper repair put the missing originals back into evidence.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-7804 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-22-9145", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-22-9145)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

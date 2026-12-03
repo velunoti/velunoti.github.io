@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-26-7315", "title": "Sisli İskele: 04:15 Feribotu", "unlockType": "pin", "unlockCode": "8414", "vaultSlots": [], "gatePrompt": "Mühürlü kayıkhane arama tutanaklarını açmak için fazla ağırlık (kg) ve panelvan birim numarasından oluşan 4 haneli kodu giriniz.", "openRecords": [{"id": "REC-01", "title": "04:15 Feribot Güverte Bulgusu (Cesetsiz Kayıp)", "body": "22 Ağu 04:52'de üst kıç korkulukta Julian Mercer'ın iç astarı kuru yün paltosu, sağ ayakkabısı ve açık iPhone'u bulundu. Mercer 04:03'te yaya turnikesinden geçmişti; 72 saatlik deniz taramasında ceset çıkmadı."}, {"id": "REC-02", "title": "IMG_4092.JPG Güneş Gölgesi ve EXIF Hilesi", "body": "Telefondaki son kare '04:10 AM' görünse de 'Otomatik Saat' kapatılmıştır. 22 Ağu'da gün doğumu 06:12'dir (04:10 zifiri karanlık), oysa fotoğrafta radar direğinin 42° keskin öğleden sonra güneş gölgesi vardır (21 Ağu ~16:10)."}, {"id": "REC-03", "title": "Denetçi Uyarısı ve ESDA Bloknot İzi", "body": "Denetçi Nora Lindqvist, CFO Grant Holloway'in 2,8M$ açığını Halcyon (#HF-0415) hesabına aktardığını yakalamıştı. Mercer'ın bloknot izi, Holloway ile 3M$ poliçeyi paylaşmak üzere sahte kayboluş planladıklarını gösterdi."}, {"id": "REC-04", "title": "DOT Aks Kantarı Giriş/Çıkış Tonaj Kayıtları", "body": "04:15 feribotundaki 5 ticari araçtan 4'ü sıfır farkla çıkarken, Grant Holloway'in sürdüğü Kestrel #K-14 panelvan 03:56 girişte 2.840 kg, 05:08 ada çıkışında 2.924 kg (+84 kg = Mercer'ın tam kilosu) tartıldı."}], "sealedRecords": [{"id": "ANX-01", "title": "Koy Burnu Kayıkhanesi #3 Arama ve Kan Bulgusu", "body": "Halcyon Deniz Sigorta (#HF-0415) paravan kira sözleşmesiyle tutulan Kuzey Adası Koy Burnu Kayıkhanesi'nde #K-14 panelvanın çamurlu lastik izleri bulundu. Kayıkhane zemini ve #K-14'ün arka paspası altında Julian Mercer'ın AB Rh(-) kanı, kırık titanyum gözlüğü ve ağır yatıştırıcı (temazepam) katılmış termos ele geçirildi."}, {"id": "ANX-02", "title": "Eksik 40 kg Demir Tonoz ve Çifte İhanet", "body": "Kayıkhane envanterinden 40 kg'lık dökme demir tonoz ağırlığı ve 6 metre paslanmaz zincir eksiktir; Holloway'in çizmesinde kayıkhane vinç gresi saptandı. Holloway, 3M$ poliçeyi bölüşmek ve şantajcı ortağı bırakmamak için Mercer'a kendi sahte ölümünü hazırlatıp onu 05:25'te kayıkhanede öldürerek açık kanala attı."}, {"id": "ANX-03", "title": "Halcyon #HF-0415 Tek Lehtar Devir Kaydı", "body": "Halcyon Deniz Sigorta (#HF-0415) emanet kayıtları, Holloway'in 20 Ağustos'ta poliçe tahsilat yetkisini tek imzalı acil yedek hesabına yönlendirdiğini ve Victoria'ya hiçbir tekne kiralamadığını ortaya koydu. Sahil Güvenlik ROV taraması kayıkhane açığında 58 metre derinlikte zincirli tonozu tespit etti."}], "questions": [{"label": "Telefondaki '04:10 AM' korkuluk fotoğrafının sahte bir sahneleme olduğunu hangi fiziksel bulgu kanıtlar?", "options": [["lens_fog", "Telefon kamerasının deniz sisi nedeniyle buğulanmış olması"], ["solar_shadow", "06:12 gün doğumundan önceki zifiri karanlığa rağmen güvertede 42° keskin güneş gölgesi bulunması"], ["battery_dead", "Cihaz pilinin saat 03:30'da tamamen kapanmış olması"], ["wrong_ship", "Korkuluk renginin başka bir feribot hattına ait olması"]], "answer": "solar_shadow"}, {"label": "Julian Mercer'ın feribotta denize düşmeyip Kuzey Adası'na sağ çıktığını hangi resmi kayıt kesinleştirir?", "options": [["island_scale_84kg", "#K-14 panelvanın çıkış aks kantarında tam +84 kg (2.840'tan 2.924 kg'a) ağırlaşması"], ["reefer_camera", "Soğutuculu kamyonun iç kabin ses kaydı"], ["ticket_refund", "Mercer'ın dönüş biletini gişede nakde çevirmesi"], ["life_ring", "Can simidinin yerinden hiç çıkarılmamış olması"]], "answer": "island_scale_84kg"}, {"label": "Hem 3.000.000 dolarlık sigorta sahteciliğinin hem de kayıkhanedeki cinayetin faili kimdir?", "options": [["valerie_mercer", "Valerie Mercer — Ayrı Yaşadığı Eşi"], ["mateo_silva", "Mateo Silva — Gece Güverte Gemicisi"], ["grant_holloway", "Grant Holloway — Kestrel Finans Direktörü (CFO)"], ["cole_brennan", "Cole Brennan — Soğutuculu Kamyon Şoförü"]], "answer": "grant_holloway"}, {"label": "Julian Mercer neden kendi paltosunu korkuluğa bırakıp gizlice #K-14 panelvana bindi?", "options": [["kidnapped_deck", "Üst güvertede silah zoruyla bayıltılıp taşındığı için"], ["collusive_vanish", "Holloway ile 3M$ poliçeyi bölüşüp denetimden kaçmak için anlaşmalı kayboluş planladığından"], ["witness_protection", "Gizli tanık koruma programına alındığı için"], ["hypothermia", "Üst güvertede üşüyüp ısınmak için açık bir araç aradığından"]], "answer": "collusive_vanish"}, {"label": "Yedek akçe açığının, 3M$ poliçenin ve Koy Burnu Kayıkhanesi kirasının bağlandığı Halcyon referansı nedir?", "options": [["HF-7315", "#HF-7315"], ["HF-0415", "#HF-0415"], ["HF-2840", "#HF-2840"], ["HF-0612", "#HF-0612"]], "answer": "HF-0415"}], "solution": "Başmuhasebeci Julian Mercer (84 kg), CFO Grant Holloway'in 2,8 milyon dolarlık Kestrel yedek akçesini Halcyon (#HF-0415) hesabına kaydırdığı denetimde ortaya çıkınca Holloway ile anlaşarak 3 milyon dolarlık kilit yönetici poliçesini paylaşmak üzere sahte kayboluş tezgâhladı. Mercer, 21 Ağustos Cuma saat ~16:10 güneşinde kıç korkuluk fotoğrafını çekip (42° keskin direk gölgesi kanıtlar) telefon saatini manuel olarak '04:10 AM'e aldı; 22 Ağustos 04:03'te yaya binip paltosunu korkuluğa bıraktı ve alt güvertede Holloway'in #K-14 panelvanına gizlendi (giriş kantarı 2.840 kg, Kuzey Adası çıkış kantarı 2.924 kg = tam +84 kg). Ancak Holloway şantajcı ortak bırakmamak için 05:08–06:15 boşluğunda Koy Burnu Kayıkhanesi'nde Mercer'ı temazepamla bayıltıp öldürdü ve 40 kg tonozla açık kanala attı.", "halcyonNote": "HALCYON KASA İZİ KAYDEDİLDİ: Deniz Sigorta & Kayıkhane Emanet Referansı [#HF-0415]. Bu kodu 19. Final Dosyası (Sektör 09 / Panel 14) için saklayınız.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "JCIU ÖZEL SORUŞTURMA MASASI · DENİZ SİGORTA SEVKİ · DOSYA #SI-26-7315", "phase1": "AÇIK SORUŞTURMA KAYITLARI (SAYFA 3–10)", "phase2": "SENTINEL KANTAR ANAHTARI DOĞRULAMASI", "phase3": "MÜHÜRLÜ EK: KOY BURNU KAYIKHANESİ BASKINI", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-7315)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-26-7315", "title": "Sisli İskele: 04:15 Feribotu", "unlockType": "pin", "unlockCode": "8414", "vaultSlots": [], "gatePrompt": "Mühürlü kayıkhane arama tutanaklarını açmak için fazla ağırlık (kg) ve panelvan birim numarasından oluşan 4 haneli kodu giriniz.", "openRecords": [{"id": "SI09-01", "title": "Korkuluk fotoğrafı ve çevre kontrolü", "issuer": "Deniz birimi görüntü incelemesi · IMG_4092.JPG / REC-02", "body": "Kopya cihazdan alındı. Dosya saati ile görüntüdeki fiziksel ışık ayrı veri kabul edildi.", "notes": "Gölge kesin çekim dakikasından çok gün ışığı koşulunu ortaya koyar. Önceki biniş gözlemi karşılaştırma için ayrı tutuldu.", "columns": ["ALAN", "KAYNAK", "GÖZLEM / İŞLEM"], "rows": [["Dosya damgası", "IMG_4092", "04.10; otomatik saat ayarı kapalı."], ["Mast gölgesi", "IMG_4092", "Keskin gölge; yaklaşık 42° ölçüm. Parlama yönü borda ışıklarıyla uyuşmuyor."], ["Sabah referansı", "06:12", "Gündoğumu. İlk seferden önce güverte lambaları açık."], ["Önceki sefer", "21 AUG / 16:10", "Gündüz güverte karşılaştırma karesi benzer gölge yönünü gösteriyor."]], "photos": [], "bank": null}, {"id": "SI09-02", "title": "Biniş ve çıkış aks kantarı fişleri", "issuer": "Feribot işletmesi · WB-8812 / ada rampası · 22 Ağustos", "body": "Ağırlıklar aynı yüklü araçla, iki rampada ölçüldü. Karbon fişlerde sürücü ve araç birim numarası var.", "notes": "Sürücü her iki tartımda da araçta. Tartı kontrol kartlarında her iki kantarın aynı kontrol ağırlığına cevabı ±2 kg içinde.", "columns": ["ARAÇ", "BİNİŞ KG", "ÇIKIŞ KG", "GÖZLEM / İŞLEM"], "rows": [["K-14", "2,840", "2,924", "03.56 / 05.08 · Grant Holloway · üç vana kasası."], ["R-08", "6,410", "6,410", "Cole Brennan · aynı yük beyanı."], ["Kontrol", "3 araç", "Aynı", "Diğer üç aracın biniş ve çıkış fişlerinde değişim yok."]], "photos": [], "bank": null}, {"id": "SI09-03", "title": "Güverte ve ada rampası gözlemleri", "issuer": "Salish Star soruşturma alındısı · 22 Ağustos", "body": "Saha tutanağı, iki tanığın ayrı görüşmelerinden doğrudan alıntılar içerir.", "notes": "Sürücü ifadeleri, fişler ve sonraki maddi bulgular birlikte değerlendirilir. Tanıklar taşınan kişiyi yüzünden tanımadı.", "columns": ["SAAT / SIRA", "KAYNAK", "GÖZLEM / İŞLEM"], "rows": [["04:20 / 04:52", "Mateo Silva", "“İlk turda korkuluk boştu. İkinci turda palto ve telefon vardı.”"], ["04:32", "Cole Brennan", "“K-14’ün kapısı açılınca aynada kabin arkasını gördüm. Birinin ayağı içeri kalktı; sürücü kapıyı kapattı.”"], ["05:08", "Ada çıkış kantarcısı", "“K-14 durduğunda arka taraftan iki kısa vuruş duydum. Kasalar fişte üç görünüyordu.”"]], "photos": [], "bank": null}, {"id": "REC-01", "title": "04:15 Feribot Güverte Bulgusu (Cesetsiz Kayıp)", "body": "22 Ağu 04:52'de üst kıç korkulukta Julian Ridley'ın iç astarı kuru yün paltosu, sağ ayakkabısı ve açık iPhone'u bulundu. Ridley 04:03'te yaya turnikesinden geçmişti; 72 saatlik deniz taramasında ceset çıkmadı."}, {"id": "REC-02", "title": "IMG_4092.JPG Güneş Gölgesi ve EXIF Hilesi", "body": "Telefondaki son kare '04:10 AM' görünse de 'Otomatik Saat' kapatılmıştır. 22 Ağu'da gün doğumu 06:12'dir (04:10 zifiri karanlık), oysa fotoğrafta radar direğinin 42° keskin öğleden sonra güneş gölgesi vardır (21 Ağu ~16:10)."}, {"id": "REC-03", "title": "Denetçi Uyarısı ve ESDA Bloknot İzi", "body": "Denetçi Nora Lindqvist, CFO Grant Holloway'in 2,8M$ açığını Halcyon (#HF-0415) hesabına aktardığını yakalamıştı. Ridley'ın bloknot izi, Holloway ile 3M$ poliçeyi paylaşmak üzere sahte kayboluş planladıklarını gösterdi."}, {"id": "REC-04", "title": "DOT Aks Kantarı Giriş/Çıkış Tonaj Kayıtları", "body": "04:15 feribotundaki 5 ticari araçtan 4'ü sıfır farkla çıkarken, Grant Holloway'in sürdüğü Kestrel #K-14 panelvan 03:56 girişte 2.840 kg, 05:08 ada çıkışında 2.924 kg (+84 kg = Ridley'ın tam kilosu) tartıldı."}], "sealedRecords": [{"id": "SI09-04", "title": "Kayıkhane arama kapsamı ve poliçe ödeme eki", "issuer": "Cove Point Bay 3 · ANX-01/03 · #HF-0415", "body": "Arama ve ödeme kayıtları kayıp ile olay sonrası çıkarı araştırmak üzere birlikte dosyalandı.", "notes": "Arama tutanağının sonunda ceset bulunamadığı kayıtlı. Olay sırası fiziksel izler, rota ve ödeme evrakının ortak değerlendirmesidir.", "columns": ["KAYNAK", "ZAMAN / KAYIT", "GÖZLEM / İŞLEM"], "rows": [["K-14", "05:08–06:15", "Ada rampası çıkışı ile tekne tersanesi ilk imzası arasındaki doğrulanmış aralık."], ["ANX-01", "Bay 3", "Araç tabanı ve vinçten alınan lekelerde Ridley DNA profili; gözlük parçası ayrı delil."], ["ANX-02", "INV-40", "Önceki envanterdeki numaralı tonoz ağırlığı yerinde değil. Deniz taraması aynı numaralı ağırlığı buldu."], ["ANX-03", "20 AUG", "Holloway tek imzalı hesaba poliçe yönlendirme emri verdi; lehtar imza alanı asıl nüshada."]], "photos": [], "bank": null}, {"id": "ANX-01", "title": "Koy Burnu Kayıkhanesi #3 Arama ve Kan Bulgusu", "body": "Halcyon Deniz Sigorta (#HF-0415) paravan kira sözleşmesiyle tutulan Kuzey Adası Koy Burnu Kayıkhanesi'nde #K-14 panelvanın çamurlu lastik izleri bulundu. Kayıkhane zemini ve #K-14'ün arka paspası altında Julian Ridley'ın AB Rh(-) kanı, kırık titanyum gözlüğü ve ağır yatıştırıcı (temazepam) katılmış termos ele geçirildi."}, {"id": "ANX-02", "title": "Eksik 40 kg Demir Tonoz ve Çifte İhanet", "body": "Kayıkhane envanterindeki numaralı tonoz ağırlığı ve zincir yerinde bulunmadı. Holloway’in çizmesindeki gres kayıkhane vinciyle uyumludur. Feribot çıkışı ve tersane varışı arasındaki aralık 05.08–06.15’tir."}, {"id": "ANX-03", "title": "Halcyon #HF-0415 Tek Lehtar Devir Kaydı", "body": "Halcyon Deniz Sigorta (#HF-0415) emanet kayıtları, Holloway'in 20 Ağustos'ta poliçe tahsilat yetkisini tek imzalı acil yedek hesabına yönlendirdiğini ve Victoria'ya hiçbir tekne kiralamadığını ortaya koydu. Sahil Güvenlik ROV taraması kayıkhane açığında 58 metre derinlikte zincirli tonozu tespit etti."}], "questions": [{"label": "Telefondaki '04:10 AM' korkuluk fotoğrafının sahte bir sahneleme olduğunu hangi fiziksel bulgu kanıtlar?", "options": [["lens_fog", "Telefon kamerasının deniz sisi nedeniyle buğulanmış olması"], ["solar_shadow", "06:12 gün doğumundan önceki zifiri karanlığa rağmen güvertede 42° keskin güneş gölgesi bulunması"], ["battery_dead", "Cihaz pilinin saat 03:30'da tamamen kapanmış olması"], ["wrong_ship", "Korkuluk renginin başka bir feribot hattına ait olması"]], "answer": "solar_shadow"}, {"label": "Rampa tanıkları ve yük kontrolüyle birlikte hangi resmî kayıt Ridley’ın K-14 ile taşındığını destekliyor?", "options": [["island_scale_84kg", "#K-14 panelvanın çıkış aks kantarında tam +84 kg (2.840'tan 2.924 kg'a) ağırlaşması"], ["reefer_camera", "Soğutuculu kamyonun iç kabin ses kaydı"], ["ticket_refund", "Ridley'ın dönüş biletini gişede nakde çevirmesi"], ["life_ring", "Can simidinin yerinden hiç çıkarılmamış olması"]], "answer": "island_scale_84kg"}, {"label": "Hem 3.000.000 dolarlık sigorta sahteciliğinin hem de kayıkhanedeki cinayetin faili kimdir?", "options": [["valerie_mercer", "Valerie Ridley — Ayrı Yaşadığı Eşi"], ["mateo_silva", "Mateo Silva — Gece Güverte Gemicisi"], ["grant_holloway", "Grant Holloway — Kestrel Finans Direktörü (CFO)"], ["cole_brennan", "Cole Brennan — Soğutuculu Kamyon Şoförü"]], "answer": "grant_holloway"}, {"label": "Julian Ridley neden kendi paltosunu korkuluğa bırakıp gizlice #K-14 panelvana bindi?", "options": [["kidnapped_deck", "Üst güvertede silah zoruyla bayıltılıp taşındığı için"], ["collusive_vanish", "Holloway ile 3M$ poliçeyi bölüşüp denetimden kaçmak için anlaşmalı kayboluş planladığından"], ["witness_protection", "Gizli tanık koruma programına alındığı için"], ["hypothermia", "Üst güvertede üşüyüp ısınmak için açık bir araç aradığından"]], "answer": "collusive_vanish"}, {"label": "Yedek akçe açığının, 3M$ poliçenin ve Koy Burnu Kayıkhanesi kirasının bağlandığı Halcyon referansı nedir?", "options": [["HF-7315", "#HF-7315"], ["HF-0415", "#HF-0415"], ["HF-2840", "#HF-2840"], ["HF-0612", "#HF-0612"]], "answer": "HF-0415"}], "solution": "Başmuhasebeci Julian Ridley ve Grant Holloway, #HF-0415 hesabındaki aktarım denetiminden ve 3 milyon dolarlık poliçeden çıkar sağlamaya çalıştı. Gündüz gölgesi 04.10 damgasıyla uyuşmuyor. Güverte ve rampa tanıkları ile 84 kg fark Ridley’ın K-14’te taşındığını destekliyor. Kayıkhane ve panelvandaki biyolojik izler, eksik ağırlık ve tek imzalı poliçe talimatı Holloway’i 05.08–06.15 aralığındaki muhtemel ölümle ilişkilendiriyor. Dosyadaki sonuç, cesetsiz kayıp hakkında kuvvetli adli kanaattir.", "halcyonNote": "HALCYON KASA İZİ KAYDEDİLDİ: Deniz Sigorta & Kayıkhane Emanet Referansı [#HF-0415]. Bu kodu 19. Final Dosyası (Sektör 09 / Panel 14) için saklayınız.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "JCIU ÖZEL SORUŞTURMA MASASI · DENİZ SİGORTA SEVKİ · DOSYA #SI-26-7315", "phase1": "AÇIK SORUŞTURMA KAYITLARI (SAYFA 3–10)", "phase2": "SENTINEL KANTAR ANAHTARI DOĞRULAMASI", "phase3": "MÜHÜRLÜ EK: KOY BURNU KAYIKHANESİ BASKINI", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-7315)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

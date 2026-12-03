@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "PC-24-5310", "title": "3. Vardiya: Doz Çizelgesi", "unlockType": "pin", "unlockCode": "1872", "vaultSlots": [], "gatePrompt": "E-03 üzerindeki oda numarası ve lotun iki rakamı mühürlü dosyayı açar.", "openRecords": [{"id": "D-01", "title": "İmzalı narkotik teslim defteri", "body": "01.05 · A-46 · oda 17 · Dana Ruiz. Alt satırda oda 18 numarası ve aynı imza örneği var; teslim imzası görünmüyor."}, {"id": "D-02", "title": "Klinik tedarik emanet sözleşmesi", "body": "Halcyon Emanet Hizmetleri #HF-5310. Baş eczacı Voss, B-72 için istisna imza yetkisine sahipti."}, {"id": "E-03", "title": "Serum etiketi", "body": "Oda 18 · 01.19 · lot B-72. Alt kenarda hemşire istasyonuna teslim için tek nüshalı baskı bandı."}, {"id": "E-04", "title": "Vardiya karbonu", "body": "A-46 satırı oda 17 ile biter. Oda 18 cümlesi alt karbon nüshasına hiç geçmemiş."}, {"id": "E-05", "title": "Gece vardiyası görev listesi", "body": "Ruiz 01.12–01.28’de oda 17’deki acil müdahalede; bağımsız iki görevli ve imzalı müdahale kartı var."}, {"id": "E-06", "title": "İnceleme dosyası etiketi", "body": "Ek anahtarı, hasta oda numarası ve gerçek lotun rakamlarından oluşur. Harfler kod dışı."}], "sealedRecords": [{"id": "X-01", "title": "Mürekkep ve basınç raporu", "body": "Son satır farklı mürekkeple karbon alındıktan sonra eklendi. Altındaki kâğıtta Voss’un imzalı B-72 istisna fişinin basınç izi var."}, {"id": "X-02", "title": "B-72 imzalı sevk aslı", "body": "Voss 01.17’de B-72’yi oda 18’e kendisi teslim ettiğini imzaladı. Serum etiketinde aynı imha edilmemiş seri dizesi var."}, {"id": "X-03", "title": "Bağışçı denetim yazısı", "body": "Grant, Voss’un şirketi adına alınmış mükerrer tedarik bedellerini ertesi sabah yönetime iletecekti. İmzalı asıl, Grant’ın hukuk dosyasındaydı."}], "questions": [{"label": "Oda 18 etiketindeki lot nedir?", "options": [["option-1", "A-46"], ["option-2", "B-46"], ["verified", "B-72"]], "answer": "verified"}, {"label": "A-46’nın özgün satırı hangi odada biter?", "options": [["verified", "17"], ["option-1", "18"], ["option-2", "19"]], "answer": "verified"}, {"label": "Oda 18 satırı ne zaman eklendi?", "options": [["option-2", "Etiket basılmadan önce"], ["verified", "Karbon ayrıldıktan sonra"], ["option-1", "Devirden önce"]], "answer": "verified"}, {"label": "B-72’yi oda 18’e kim teslim etti?", "options": [["option-1", "Dana Ruiz"], ["option-2", "Reed Lowe"], ["verified", "Peter Voss"]], "answer": "verified"}, {"label": "Grant ertesi sabah neyi bildirecekti?", "options": [["verified", "Mükerrer tedarik bedellerini"], ["option-1", "Hemşire vardiyalarını"], ["option-2", "Yeni oda tabelalarını"]], "answer": "verified"}], "solution": "Oda 18’de B-72 kullanıldı; Dana’nın A-46 kaydı oda 17 içindi. Sonradan eklenen satır karbon nüshasında yok. Basınç izi ve sevk aslı Voss’un B-72’yi bizzat teslim ettiğini doğruluyor. Grant ertesi sabah Voss’un mükerrer tedarik ödemelerini yönetime sunacaktı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-5310 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #PC-24-5310", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#PC-24-5310)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "PC-24-5310", "title": "3. Vardiya: Doz Çizelgesi", "unlockType": "pin", "unlockCode": "1872", "vaultSlots": [], "gatePrompt": "E-03 üzerindeki oda numarası ve lotun iki rakamı mühürlü dosyayı açar.", "openRecords": [{"id": "PC07-01", "title": "Narkotik zimmeti · üst sayfa ve alt karbon", "issuer": "Harbor East eczanesi · defter 17 / D-01 / E-04", "body": "9 Eylül 2024. Dar sütunlardaki zaman, lot, oda ve imzalar ayrı ayrı aktarılmıştır.", "notes": "Neve Choi’nin devir kartı, karbonun 01.28’de ayrıldığını gösteriyor. Yazı ve basınç incelemesi X-01’dedir.", "columns": ["KAYNAK", "SAAT", "LOT / ODA", "İMZA HANELERİ"], "rows": [["Üst, satır 17", "01:05", "A-46 / 17", "Dana Ruiz · teslim eden: N. Choi."], ["Karbon, satır 17", "01:05", "A-46 / 17", "İki imza karbon baskısında okunuyor."], ["Üst, satır 18", "01:19", "A-46 / 18", "Ruiz’e benzer imza; teslim eden hanesi boş."], ["Karbon, satır 18", "—", "—", "Satır boş; bitiş çizgisi altta."]], "photos": [], "bank": null}, {"id": "PC07-02", "title": "Oda 18 etiket aslı ve oda 17 müdahale kartı", "issuer": "Hasta yakını teslimi / vardiya kartı · E-03 / E-05", "body": "Etiket ve müdahale kartı, ilk lisans değerlendirmesine eklenmeyen iki bağımsız fiziksel kaynaktır.", "notes": "Aile 2026 başvurusunda etiket aslı ile tedavi kopyasını birlikte sundu; kurul bu iki kayıt üzerine inceleme açtı.", "columns": ["ALAN", "ETİKET / E-03", "MÜDAHALE KARTI / E-05"], "rows": [["Yer", "Oda 18 · Leo Grant", "Oda 17 · acil müdahale"], ["Zaman", "01:19", "01:12–01:28"], ["Lot / seri", "B-72 / 72-18K", "Oda 17 zimmeti A-46."], ["Teslim / tanık", "Alt kenar etiketi sağlam.", "R. Lowe ve M. Hsu · ayrı imzalar."]], "photos": [], "bank": null}, {"id": "D-01", "title": "İmzalı narkotik teslim defteri", "body": "01.05 · A-46 · oda 17 · Dana Ruiz. Alt satırda oda 18 numarası ve aynı imza örneği var; teslim imzası görünmüyor."}, {"id": "D-02", "title": "Klinik tedarik emanet sözleşmesi", "body": "Halcyon Emanet Hizmetleri #HF-5310. Baş eczacı Voss, B-72 için istisna imza yetkisine sahipti."}, {"id": "E-03", "title": "Serum etiketi", "body": "Oda 18 · 01.19 · lot B-72. Alt kenarda hemşire istasyonuna teslim için tek nüshalı baskı bandı."}, {"id": "E-04", "title": "Vardiya karbonu", "body": "A-46 satırı oda 17 ile biter. Oda 18 cümlesi alt karbon nüshasına hiç geçmemiş."}, {"id": "E-05", "title": "Gece vardiyası görev listesi", "body": "Ruiz 01.12–01.28’de oda 17’deki acil müdahalede; bağımsız iki görevli ve imzalı müdahale kartı var."}, {"id": "E-06", "title": "İnceleme dosyası etiketi", "body": "Ek anahtarı, hasta oda numarası ve gerçek lotun rakamlarından oluşur. Harfler kod dışı."}], "sealedRecords": [{"id": "PC07-03", "title": "İstisna sevk aslı ve klinik karşılaştırma", "issuer": "Eyalet kurulu delil eki · X-01 / X-02 · 2026", "body": "9 Eylül 2024 olayına ait muhafaza edilmiş örnek ve sevk fişi değerlendirildi.", "notes": "Laboratuvarın karşılaştırma numarası etiket seri numarasıyla doğrulandı. Klinik sonuçlar reçete kaydıyla birlikte incelendi.", "columns": ["KAYNAK", "ALAN", "GÖZLEM / İŞLEM"], "rows": [["X-01", "Belge tekniği", "Üst defterde satır 18 ek mürekkeple yazılmış. Alt yaprakta imzalı istisna fişinin basınç izi var."], ["X-02", "Teslim", "01.17 · P. Voss · oda 18 · seri 72-18K."], ["72-18K", "Klinik kalıntı", "Muhafaza edilen örnekte klinik emirde yer almayan madde saptandı. Lot etiketi ve örnek kılıfı eşleşti."], ["A-46", "Karşılaştırma", "Oda 17’ye ait ayrı örnek ve zimmet; oda 18 bulgusuyla uyuşmuyor."]], "photos": [], "bank": null}, {"id": "PC07-04", "title": "Yönetim denetim zarfı · mükerrer sipariş", "issuer": "Grant hukuk dosyası · X-03 · #HF-5310", "body": "Grant’ın ertesi sabaha ayırdığı iki ödeme nüshası ve üst yazı.", "notes": "Fatura sayılarını sevk numarasıyla karşılaştırmak tek teslim için iki talebi gösterir.", "columns": ["BELGE", "SEVK NO", "GÖZLEM / İŞLEM"], "rows": [["HG-145", "4206", "Tek tedarik teslimi · Voss Medical Supply adına fatura."], ["HG-177", "4206", "Aynı teslim; ayrı ödeme talebi · Voss Medical Supply."], ["X-03", "#HF-5310", "Grant imzası · 09.00 yönetim denetimi · iki nüsha fiziksel zarf içinde."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Mürekkep ve basınç raporu", "body": "Son satır farklı mürekkeple karbon alındıktan sonra eklendi. Altındaki kâğıtta Voss’un imzalı B-72 istisna fişinin basınç izi var."}, {"id": "X-02", "title": "B-72 imzalı sevk aslı", "body": "Voss 01.17’de B-72’yi oda 18’e kendisi teslim ettiğini imzaladı. Serum etiketinde aynı imha edilmemiş seri dizesi var."}, {"id": "X-03", "title": "Bağışçı denetim yazısı", "body": "Grant, Voss’un şirketi adına alınmış mükerrer tedarik bedellerini ertesi sabah yönetime iletecekti. İmzalı asıl, Grant’ın hukuk dosyasındaydı."}], "questions": [{"label": "Oda 18 etiketindeki lot nedir?", "options": [["option-1", "A-46"], ["option-2", "B-46"], ["verified", "B-72"]], "answer": "verified"}, {"label": "A-46’nın özgün satırı hangi odada biter?", "options": [["verified", "17"], ["option-1", "18"], ["option-2", "19"]], "answer": "verified"}, {"label": "Oda 18 satırı ne zaman eklendi?", "options": [["option-2", "Etiket basılmadan önce"], ["verified", "Karbon ayrıldıktan sonra"], ["option-1", "Devirden önce"]], "answer": "verified"}, {"label": "B-72’yi oda 18’e kim teslim etti?", "options": [["option-1", "Dana Ruiz"], ["option-2", "Reed Lowe"], ["verified", "Peter Voss"]], "answer": "verified"}, {"label": "Grant ertesi sabah neyi bildirecekti?", "options": [["verified", "Mükerrer tedarik bedellerini"], ["option-1", "Hemşire vardiyalarını"], ["option-2", "Yeni oda tabelalarını"]], "answer": "verified"}], "solution": "Oda 18’de B-72 kullanıldı; Dana’nın A-46 kaydı oda 17 içindi. Sonradan eklenen satır karbon nüshasında yok. Basınç izi ve sevk aslı Voss’un B-72’yi bizzat teslim ettiğini doğruluyor. Grant ertesi sabah Voss’un mükerrer tedarik ödemelerini yönetime sunacaktı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-5310 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #PC-24-5310", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#PC-24-5310)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

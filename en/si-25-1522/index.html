@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-25-1522", "title": "Reefer -22°C: The 15th Crewman", "unlockType": "pin", "unlockCode": "1522", "vaultSlots": [], "gatePrompt": "Use the stores hand’s line number, then the meat reefer rack number.", "openRecords": [{"id": "D-01", "title": "Outbound crew manifest", "body": "Fifteen names. Radio: Owen Marr. Galley stores: Emil Rusk, line 15. Signed by the master and stamped at port."}, {"id": "D-02", "title": "Container registry", "body": "Halcyon Fiduciary & Escrow #HF-1522. An insulated crate between spare pallets appears on the ship’s predeparture papers."}, {"id": "E-03", "title": "Day 18 muster", "body": "Fourteen living on deck plus Owen Marr’s body. The reefer body was added later on a separate search rider."}, {"id": "E-04", "title": "Provisions and watch sheets", "body": "Emil Rusk’s signature is consistent on days 1–3. Letter spacing and stroke change from day 4 onward. On day 4, Rusk was the last worker marked onto provisions rack 22."}, {"id": "E-05", "title": "Ship medical dental chart", "body": "Emil Rusk’s lower-right appliance is P-662. The number appears on the back of the predeparture radiograph and in the treatment card."}, {"id": "E-06", "title": "Port annex index", "body": "Use the galley stores line from the manifest, then the rack number in the meat reefer. Both are two digits."}, {"id": "EX-15", "title": "Outbound manifest", "body": "15 listed · Stores hand, line 15."}, {"id": "EX-15", "title": "First port muster", "body": "14 alive · 1 body on deck."}, {"id": "EX-15", "title": "Search rider", "body": "1 body in reefer · actual total ____"}], "sealedRecords": [{"id": "X-01", "title": "Dental identification", "body": "The P-662 stamp and restoration pattern match Emil Rusk. The second body was the original stores hand."}, {"id": "X-02", "title": "Port identity comparison", "body": "The survivor claiming to be Rusk matches former dockworker Tad Renn’s identification card. A loading photograph shows a supposedly empty crate signed off by Renn; the inside lid carries his print."}, {"id": "X-03", "title": "Radio officer’s unfinished report", "body": "Marr recorded the changed Rusk signature and noted seeing the second body on day 17. A torn work glove in the radio room physically fits the piece recovered from Renn’s locker."}], "questions": [{"label": "How many survivors stood in the first day-18 muster?", "options": [["option-1", "15"], ["option-2", "16"], ["verified", "14"]], "answer": "verified"}, {"label": "Who was the person in the reefer?", "options": [["verified", "Emil Rusk"], ["option-1", "Owen Marr"], ["option-2", "Tad Renn"]], "answer": "verified"}, {"label": "Who mustered under Rusk’s name?", "options": [["option-2", "Wes Alder"], ["verified", "Tad Renn"], ["option-1", "Gus North"]], "answer": "verified"}, {"label": "Which personal exhibit identifies the body?", "options": [["option-1", "Galley apron"], ["option-2", "Master’s watch schedule"], ["verified", "P-662 dental appliance and medical radiograph"]], "answer": "verified"}, {"label": "What traces Renn to the radio room?", "options": [["verified", "The glove tear that fits the piece in his locker"], ["option-1", "Port departure stamp"], ["option-2", "Muster whistle"]], "answer": "verified"}], "solution": "Fifteen people were on the manifest. Renn boarded as an extra and assumed Emil Rusk’s name after day four. Rusk’s body was in the reefer. Marr recorded the discovery and was killed; the radio-room glove ties Renn to that room. Fourteen survivors and two bodies account for sixteen people.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-1522 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #SI-25-1522", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#SI-25-1522)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-25-1522", "title": "Reefer -22°C: The 15th Crewman", "unlockType": "pin", "unlockCode": "1522", "vaultSlots": [], "gatePrompt": "Use the stores hand’s line number, then the meat reefer rack number.", "openRecords": [{"id": "SI15-01", "title": "Departure Roster and Initial Port Muster", "issuer": "MV North Finch · D-01 / E-03 · Master I. Vale", "body": "Departure roster and first day-18 muster use the same line numbers. Responses were recorded before identification was completed.", "notes": "The first muster covers 14 living people and the radio-room decedent. The reefer search has a separate rider.", "columns": ["LINE", "LISTED AT DEPARTURE", "FIRST PORT MUSTER"], "rows": [["01", "Iona Vale", "Present"], ["02", "Gus North", "Present"], ["03", "Pia Crane", "Present"], ["04", "Wes Alder", "Present"], ["05", "Owen Marr", "Radio-room decedent"], ["06", "Etta Bell", "Present"], ["07", "Rory Chen", "Present"], ["08", "Eli Page", "Present"], ["09", "Samuel Dunn", "Present"], ["10", "Ava Ross", "Present"], ["11", "Jae Lin", "Present"], ["12", "Nora Cruz", "Present"], ["13", "Colm Grant", "Present"], ["14", "Lee Hall", "Present"], ["15", "Emil Rusk", "One living person answered to Rusk."]], "photos": [], "bank": null}, {"id": "SI15-02", "title": "Stores Signatures and Rack 22 Sheet", "issuer": "Vessel Stores Originals · E-04 · watch counterpart", "body": "The chief cook filed the first three days apart from the entries beginning day four.", "notes": "The change in writing is a substitution indicator. Identification comes from the separate forensic return.", "columns": ["DAY", "SOURCE", "ENTRY / OBSERVATION"], "rows": [["1–3", "E. Rusk", "Same writing characteristics on original watch cards."], ["4 / 17:20", "Raf / Rack 22", "Last stores hand entering shown as Rusk. G. North closed the rack sheet."], ["4 / 20:05", "E. Rusk", "Signature now differs in entry stroke and letter spacing."], ["5–17", "E. Rusk", "Later signatures group with the day-four evening entry."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Outbound crew manifest", "body": "Fifteen names. Radio: Owen Marr. Galley stores: Emil Rusk, line 15. Signed by the master and stamped at port."}, {"id": "D-02", "title": "Container registry", "body": "Halcyon Fiduciary & Escrow #HF-1522. An insulated crate between spare pallets appears on the ship’s predeparture papers."}, {"id": "E-03", "title": "Day 18 muster", "body": "Fourteen living on deck plus Owen Marr’s body. The reefer body was added later on a separate search rider."}, {"id": "E-04", "title": "Provisions and watch sheets", "body": "Emil Rusk’s signature is consistent on days 1–3. Letter spacing and stroke change from day 4 onward. On day 4, Rusk was the last worker marked onto provisions rack 22."}, {"id": "E-05", "title": "Ship medical dental chart", "body": "Emil Rusk’s lower-right appliance is P-662. The number appears on the back of the predeparture radiograph and in the treatment card."}, {"id": "E-06", "title": "Port annex index", "body": "Use the galley stores line from the manifest, then the rack number in the meat reefer. Both are two digits."}, {"id": "EX-15", "title": "Outbound manifest", "body": "15 listed · Stores hand, line 15."}, {"id": "EX-15", "title": "First port muster", "body": "14 alive · 1 body on deck."}, {"id": "EX-15", "title": "Search rider", "body": "1 body in reefer · actual total ____"}], "sealedRecords": [{"id": "SI15-03", "title": "Dental Appliance and Port Identity Comparison", "issuer": "Maritime Identification Unit · X-01 / X-02", "body": "Separate files were opened for the reefer decedent and the living person who answered at muster.", "notes": "One additional person aboard before departure accounts for both the identity findings and the two counts.", "columns": ["RECORD", "SOURCE", "ENTRY / OBSERVATION"], "rows": [["X-01", "P-662", "Lower-right appliance stamp and prior radiograph restorations identify Emil Rusk."], ["X-02", "PORT-RN", "Survivor’s prints correspond to Tad Renn’s former port-worker record."], ["#HF-1522", "CRATE-R", "Insulated crate declared empty before sailing was signed by Renn. Contact print recovered inside lid."]], "photos": [], "bank": null}, {"id": "SI15-04", "title": "Radio Report and Two Separate Scene Returns", "issuer": "Port Investigation · X-03 · Days 17–18", "body": "Reverse of the signed watch counterpart and separately bagged glove fragments.", "notes": "The radio room and reefer returns were signed by separate search teams.", "columns": ["TIME / SEQ.", "RECORD", "ENTRY / OBSERVATION"], "rows": [["Day 17", "MARR-17", "Marr: ‘I saw a second person behind rack 22. The Rusk signature changes on day four.’"], ["Day 18", "R-18G", "Torn glove tip booked from radio-room threshold."], ["Port search", "RN-GL", "Glove remnant in Renn’s assigned locker physically fits R-18G at the tear."], ["Supplemental muster", "REEFER-2", "Additional decedent beyond the first muster; reefer thermometer −22°C / −8°F."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Dental identification", "body": "The P-662 stamp and restoration pattern match Emil Rusk. The second body was the original stores hand."}, {"id": "X-02", "title": "Port identity comparison", "body": "The survivor claiming to be Rusk matches former dockworker Tad Renn’s identification card. A loading photograph shows a supposedly empty crate signed off by Renn; the inside lid carries his print."}, {"id": "X-03", "title": "Radio officer’s unfinished report", "body": "Marr recorded the changed Rusk signature and noted seeing the second body on day 17. A torn work glove in the radio room physically fits the piece recovered from Renn’s locker."}], "questions": [{"label": "How many survivors stood in the first day-18 muster?", "options": [["option-1", "15"], ["option-2", "16"], ["verified", "14"]], "answer": "verified"}, {"label": "Who was the person in the reefer?", "options": [["verified", "Emil Rusk"], ["option-1", "Owen Marr"], ["option-2", "Tad Renn"]], "answer": "verified"}, {"label": "Who mustered under Rusk’s name?", "options": [["option-2", "Wes Alder"], ["verified", "Tad Renn"], ["option-1", "Gus North"]], "answer": "verified"}, {"label": "Which personal exhibit identifies the body?", "options": [["option-1", "Galley apron"], ["option-2", "Master’s watch schedule"], ["verified", "P-662 dental appliance and medical radiograph"]], "answer": "verified"}, {"label": "What traces Renn to the radio room?", "options": [["verified", "The glove tear that fits the piece in his locker"], ["option-1", "Port departure stamp"], ["option-2", "Muster whistle"]], "answer": "verified"}], "solution": "Fifteen people were on the manifest. Renn boarded as an extra and assumed Emil Rusk’s name after day four. Rusk’s body was in the reefer. Marr recorded the discovery and was killed; the radio-room glove ties Renn to that room. Fourteen survivors and two bodies account for sixteen people.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-1522 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #SI-25-1522", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#SI-25-1522)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

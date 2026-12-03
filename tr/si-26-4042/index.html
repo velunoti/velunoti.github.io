@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-26-4042", "title": "4. Kat Sakinleri: Çöp Odası", "unlockType": "pin", "unlockCode": "0484", "vaultSlots": [], "gatePrompt": "Katın iki hanesi ardından 4B fişinin son iki hanesi.", "openRecords": [{"id": "D-01", "title": "Atık toplama kontrolü", "body": "4A–4E ayrı klipsli. Görevli her kapıdan aldığı torbayı daire kilidiyle mühürledi. Asıl defterde beş teslim imzası bulunuyor."}, {"id": "D-02", "title": "Emanet kutusu sicili", "body": "Halcyon Emanet Hizmetleri #HF-4042. Lyle beş kiracının şahsi belgelerini aynı kutuya adına yazdırdı."}, {"id": "E-03", "title": "Poşet sayım paftası", "body": "4A ve 4E: plan parçaları. 4B: 84 sonlu makbuz. 4C: sarı kenarlı bordo bez. 4D: imzalı ilaç kutusu fişi. Asıl görünümler EX-13’te tarifli."}, {"id": "E-04", "title": "Merdiven eşiği tutanağı", "body": "Lyle’ın giysisindeki bordo lifler ve eşikte duran parça, üç sarı iplik hattı ile aynı yönde bükülüyor. Poşetteki bez ayrı torbada karşılaştırmaya alındı."}, {"id": "E-05", "title": "4B fiş karbonu", "body": "18.21 · North Quay market · işlem 6584. Ödeme nüshası A. Shaw’ın adını taşıyor. Ambalajda aynı ürün kodu var."}, {"id": "E-06", "title": "Emanet anahtar fişi", "body": "İki haneli kat numarası ve 4B fişinin son iki hanesi, bu sırayla."}, {"id": "EX-13", "title": "4A · M. Penn", "body": "Saatler ve isimler yazılı yırtık planın ilk yarısı. Kurşunkalem kodu: VARDİYA."}, {"id": "EX-13", "title": "4B · A. Shaw", "body": "Yapışkanlı ambalaj ve 18.21 makbuzu. Makbuz seri numarasının sonu 84."}, {"id": "EX-13", "title": "4C · S. Cope", "body": "Üçte biri kesilmiş bordo temizlik bezi. Kesik ağızda üç sıra sarı iplik."}, {"id": "EX-13", "title": "4D · N. Voss", "body": "Kırışık boş ilaç kutusu, numaralı hasta etiketi çıkarılmış. İlaç kutusu içindeki teslim fişinde N. Voss imzası."}, {"id": "EX-13", "title": "4E · R. Beck", "body": "Planın ikinci yarısı. 4A yaprağına oturan yırtık; arka yüzde beş kişilik teslim çizelgesi."}], "sealedRecords": [{"id": "X-01", "title": "İki parçalı imza planı", "body": "Kopma çizgileri ve yazı 4A ile 4E’yi birleştiriyor. Arka yüzde beş ıslak imza var. Plan, Lyle’a karşı ortak saldırıyı ve beş ayrı görevi açıkça yazıyor."}, {"id": "X-02", "title": "Görev ve nesne eşleştirmesi", "body": "Penn programı yazdı. Shaw ambalajı temin etti. Cope olay yerini sildi; bez eşiğe oturdu. Voss boş kutunun teslimini imzaladı. Beck anahtarı ve planın dağıtımını üstlendi."}, {"id": "X-03", "title": "Şantaj mektupları ve kutu içeriği", "body": "Aynı beş daireye gönderilen ayrı ödeme talepleri, Lyle’ın kutusundaki belge numaralarını taşıyor. Bölge savcılığı, beş imzanın da kendi gerçek el yazısı örneğine uyduğunu kaydetti."}], "questions": [{"label": "Hangi iki torbanın kağıdı birleşiyor?", "options": [["option-1", "4B / 4C"], ["option-2", "4C / 4D"], ["verified", "4A / 4E"]], "answer": "verified"}, {"label": "Eşikteki bez hangi torbayla eşleşiyor?", "options": [["verified", "4C"], ["option-1", "4B"], ["option-2", "4E"]], "answer": "verified"}, {"label": "4B makbuzundaki imzalı ödeme kime ait?", "options": [["option-2", "Reed Beck"], ["verified", "Arden Shaw"], ["option-1", "Marla Penn"]], "answer": "verified"}, {"label": "Kimler ortak planı imzaladı?", "options": [["option-1", "Yalnızca 4A ve 4E"], ["option-2", "Temizlik görevlisi ve yönetici"], ["verified", "4A–4E’deki beş kişi"]], "answer": "verified"}, {"label": "Lyle beş sakinden neden ödeme istiyordu?", "options": [["verified", "Emanetteki şahsi belgeleri ifşa etmekle tehdit etti."], ["option-1", "Yeni kira sözleşmeleri gelmişti."], ["option-2", "Temizlik ekibi ödeme bekliyordu."]], "answer": "verified"}], "solution": "4A ve 4E yırtıkları beş kişinin imzasını taşıyan ortak planı birleştirir. 4B makbuzu, 4C’nin eşiğe uyan bezi ve 4D’nin imzalı kutusu ayrı rolleri doğrular. Beck’in dağıttığı plan Lyle’ın şantaj belgelerini hedefliyordu. Beş komşu ortak saldırıya farklı görevlerle katıldı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-4042 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-4042", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-4042)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-26-4042", "title": "4. Kat Sakinleri: Çöp Odası", "unlockType": "pin", "unlockCode": "0484", "vaultSlots": [], "gatePrompt": "Katın iki hanesi ardından 4B fişinin son iki hanesi.", "openRecords": [{"id": "SI13-01", "title": "Çöp odası beş ayrı muhafaza kaydı", "issuer": "Ash Court temizlik defteri · 06.15 teslimi", "body": "Daria Lowe klipsi kapıda taktı. Ekip her poşeti ayrı mühürledi ve üst etiketi korudu.", "notes": "İlk poşet açılışından önce klips, kapatma düğümü ve mühür birlikte fotoğraflandı.", "columns": ["DAİRE", "MÜHÜR", "KAYIT / GÖZLEM"], "rows": [["4A", "AC-01", "Planın üst parçası · uçta ‘...00 / PAY’ notu."], ["4B", "AC-02", "Ambalaj ve kasa fişi 6584 · imzalı ödeme nüshası ayrı."], ["4C", "AC-03", "Bordo bez · üç sarı dikiş sırası, kopuk kenar."], ["4D", "AC-04", "Boş kutu · imzalı teslim fişi kutunun içinde."], ["4E", "AC-05", "Planın alt parçası · kopuk üst kenar; arka yüzde imza alanı."]], "photos": [], "bank": null}, {"id": "SI13-02", "title": "Fiş, kumaş ve kutu karşılaştırma fişi", "issuer": "Kuzey Limanı iz birimi · E-04 / E-05", "body": "Aşağıdaki karşılaştırma, numaralı malzeme ile olay yeri parçalarını aynı sayfada buluşturuyor.", "notes": "Ürünün teslimi ile ortak amaç farklı delil başlıklarında değerlendirilir.", "columns": ["KAYNAK", "BULUNTU", "KAYIT / GÖZLEM"], "rows": [["AC-02", "6584 karbonu", "18.21 · A. Shaw · ambalaj ürün satırı 640-22."], ["AC-03", "Bezin kesik yüzü", "Eşikteki parçaya kenar uyumu. Üç sarı çizgi kesik hattında hizalanıyor."], ["AC-04", "İlaç kutusu teslimi", "Teslim alan N. Voss · eşleşen ambalaj ve barkod etiketi ayrı dosyalandı."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Atık toplama kontrolü", "body": "4A–4E ayrı klipsli. Görevli her kapıdan aldığı torbayı daire kilidiyle mühürledi. Asıl defterde beş teslim imzası bulunuyor."}, {"id": "D-02", "title": "Emanet kutusu sicili", "body": "Halcyon Emanet Hizmetleri #HF-4042. Lyle beş kiracının şahsi belgelerini aynı kutuya adına yazdırdı."}, {"id": "E-03", "title": "Poşet sayım paftası", "body": "4A ve 4E: plan parçaları. 4B: 84 sonlu makbuz. 4C: sarı kenarlı bordo bez. 4D: imzalı ilaç kutusu fişi. Asıl görünümler EX-13’te tarifli."}, {"id": "E-04", "title": "Merdiven eşiği tutanağı", "body": "Lyle’ın giysisindeki bordo lifler ve eşikte duran parça, üç sarı iplik hattı ile aynı yönde bükülüyor. Poşetteki bez ayrı torbada karşılaştırmaya alındı."}, {"id": "E-05", "title": "4B fiş karbonu", "body": "18.21 · North Quay market · işlem 6584. Ödeme nüshası A. Shaw’ın adını taşıyor. Ambalajda aynı ürün kodu var."}, {"id": "E-06", "title": "Emanet anahtar fişi", "body": "İki haneli kat numarası ve 4B fişinin son iki hanesi, bu sırayla."}, {"id": "EX-13", "title": "4A · M. Penn", "body": "Saatler ve isimler yazılı yırtık planın ilk yarısı. Kurşunkalem kodu: VARDİYA."}, {"id": "EX-13", "title": "4B · A. Shaw", "body": "Yapışkanlı ambalaj ve 18.21 makbuzu. Makbuz seri numarasının sonu 84."}, {"id": "EX-13", "title": "4C · S. Cope", "body": "Üçte biri kesilmiş bordo temizlik bezi. Kesik ağızda üç sıra sarı iplik."}, {"id": "EX-13", "title": "4D · N. Voss", "body": "Kırışık boş ilaç kutusu, numaralı hasta etiketi çıkarılmış. İlaç kutusu içindeki teslim fişinde N. Voss imzası."}, {"id": "EX-13", "title": "4E · R. Beck", "body": "Planın ikinci yarısı. 4A yaprağına oturan yırtık; arka yüzde beş kişilik teslim çizelgesi."}], "sealedRecords": [{"id": "SI13-03", "title": "Birleştirilmiş plan · ön ve arka yüz dökümü", "issuer": "İlçe savcılığı belge birimi · X-01 / X-02", "body": "4A ve 4E parçası üç düzensiz kopma noktasında birleşiyor; yazı ve çizgiler kesik hattında devam ediyor.", "notes": "Arka yüzdeki “beşimiz de Lyle’a karşı planı kabul ettik” satırı beş imzanın üstünde. Görev satırları bağımsız maddi delillerle sınanır.", "columns": ["İMZA", "PLAN HÜCRESİ", "BAĞIMSIZ İZ"], "rows": [["M. Penn", "Saat sırasının yazımı", "AC-01"], ["A. Shaw", "Ambalaj temini", "AC-02 / 6584"], ["S. Cope", "Olay yeri temizliği", "AC-03 / E-04"], ["N. Voss", "Kutunun teslimi", "AC-04"], ["R. Beck", "Anahtar ve planın dağıtımı", "AC-05 / X-02"]], "photos": [], "bank": null}, {"id": "SI13-04", "title": "Şantaj talepleri ve emanet kutusu envanteri", "issuer": "Halcyon kutu zimmeti · X-03 · #HF-4042", "body": "Ayrı zarflara konan talepler, aynı kutudaki numaralı belgeleri teker teker işaret ediyor.", "notes": "Talep zarfında ortak koşul ertesi güne dek ödeme; anahtarın etiket numarası kutunun siciliyle uyumlu.", "columns": ["DAİRE", "TALEP EKİ", "KUTU ENVANTERİ"], "rows": [["4A", "L-04A", "BX-01"], ["4B", "L-04B", "BX-02"], ["4C", "L-04C", "BX-03"], ["4D", "L-04D", "BX-04"], ["4E", "L-04E", "BX-05"]], "photos": [], "bank": null}, {"id": "X-01", "title": "İki parçalı imza planı", "body": "Kopma çizgileri ve yazı 4A ile 4E’yi birleştiriyor. Arka yüzde beş ıslak imza var. Plan, Lyle’a karşı ortak saldırıyı ve beş ayrı görevi açıkça yazıyor."}, {"id": "X-02", "title": "Görev ve nesne eşleştirmesi", "body": "Penn programı yazdı. Shaw ambalajı temin etti. Cope olay yerini sildi; bez eşiğe oturdu. Voss boş kutunun teslimini imzaladı. Beck anahtarı ve planın dağıtımını üstlendi."}, {"id": "X-03", "title": "Şantaj mektupları ve kutu içeriği", "body": "Aynı beş daireye gönderilen ayrı ödeme talepleri, Lyle’ın kutusundaki belge numaralarını taşıyor. Bölge savcılığı, beş imzanın da kendi gerçek el yazısı örneğine uyduğunu kaydetti."}], "questions": [{"label": "Hangi iki torbanın kağıdı birleşiyor?", "options": [["option-1", "4B / 4C"], ["option-2", "4C / 4D"], ["verified", "4A / 4E"]], "answer": "verified"}, {"label": "Eşikteki bez hangi torbayla eşleşiyor?", "options": [["verified", "4C"], ["option-1", "4B"], ["option-2", "4E"]], "answer": "verified"}, {"label": "4B makbuzundaki imzalı ödeme kime ait?", "options": [["option-2", "Reed Beck"], ["verified", "Arden Shaw"], ["option-1", "Marla Penn"]], "answer": "verified"}, {"label": "Kimler ortak planı imzaladı?", "options": [["option-1", "Yalnızca 4A ve 4E"], ["option-2", "Temizlik görevlisi ve yönetici"], ["verified", "4A–4E’deki beş kişi"]], "answer": "verified"}, {"label": "Lyle beş sakinden neden ödeme istiyordu?", "options": [["verified", "Emanetteki şahsi belgeleri ifşa etmekle tehdit etti."], ["option-1", "Yeni kira sözleşmeleri gelmişti."], ["option-2", "Temizlik ekibi ödeme bekliyordu."]], "answer": "verified"}], "solution": "4A ve 4E yırtıkları beş kişinin imzasını taşıyan ortak planı birleştirir. 4B makbuzu, 4C’nin eşiğe uyan bezi ve 4D’nin imzalı kutusu ayrı rolleri doğrular. Beck’in dağıttığı plan Lyle’ın şantaj belgelerini hedefliyordu. Beş komşu ortak saldırıya farklı görevlerle katıldı.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-4042 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-26-4042", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-26-4042)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

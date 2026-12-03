@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "PC-14-0892", "title": "Kayıp Çekin İzi", "unlockType": "pin", "unlockCode": "2741", "vaultSlots": [], "gatePrompt": "Dosyanın 11. sayfasında belirtilen iki haneli otopark terminal numarası ile çek seri sonunu birleştirerek dört haneli anahtarı girin.", "openRecords": [{"id": "E-03", "title": "Clara Reed’in bulduğu 5 Kasım 2014 mektubu", "body": "Mara, eniştesi Adrian Vale’in Clara’nın vakfından 184.000$ çektiğini ve R-208 iş emrini iki kez faturalandırdığını belgeleyip Cuma akşamı arşivde yüzleşeceğini yazmıştır."}, {"id": "D-01", "title": "Kıyı Otoparkı Terminal #27 ve Nezarethane Defteri", "body": "Daniel Reed 21:06’dan itibaren Hücre 03’te kilitliyken, Mara’nın 7745 sonlu kartı 21:41:08’de Kıyı Otoparkı Terminal 27’ye çiple sokulmuştur."}, {"id": "D-02", "title": "0841 seri numaralı çek mukayesesi", "body": "19:46’da Mara Reed adına kesilen 86,40 dolarlık 0841 seri numaralı çek, 10 Kasım’da 3816 sonlu kimlikle ‘Colin Shaw’ adına 860,40 dolar olarak tahsil edilmiştir."}, {"id": "D-03", "title": "C-02 kamera saat düzeltmesi (4 dk ileri)", "body": "Ekranda 20:20:18 görünen kare gerçekte 20:16:18’dir ve Vale Sound’a ait tamir bantlı VS-2082 minibüsünü arka servis rampasında gösterir."}], "sealedRecords": [{"id": "X-01", "title": "B17 Depo Envanteri ve Halcyon Yediemin Kaydı (#HF-1706)", "body": "3 Mayıs 2017’de Halcyon Emanet Hizmetleri (#HF-1706) denetiminde açılan Kuzey İstifi B17 deposunda pirinç tokalı kahverengi deri cüzdan, içinde Mara Reed adına 7745 sonlu banka kartı, 0841 çek teslim fişi ve Clara’nın eğitim fonundan Halcyon #HF-1706 hesabına aktarılan 184.000 dolarlık dekont ele geçirildi."}, {"id": "X-02", "title": "Sahte Kimlik ve Kira Sözleşmesi Eşleştirmesi", "body": "B17 deposunun ‘Colin Shaw’ adına düzenlenmiş kira sözleşmesindeki ıslak imza ve ekli 3816 sonlu sahte sürücü belgesindeki fotoğrafın, Mara’nın eniştesi Adrian Vale’e ait olduğu kendi imzalı ikrarıyla doğrulandı."}, {"id": "X-03", "title": "M14-04B Tırnak DNA Testi ve Tren/Belediye Görüntüleri", "body": "2026 hassas DNA analizi, Mara’nın tırnak altındaki M14-04B sürüntüsünün Adrian Vale ile tam eşleştiğini (Daniel Reed kesin olarak dışlandı) ortaya koydu. Ayrıca 2014’te ayrı bir trafik dosyasına kopyalanan belediye yol ekibi görüntüsü Adrian’ın 20:19’da VS-2082 minibüsünden inip servis kapısından girdiğini ve 20:22’de çıktığını; savunmanın 2014’te sakladığı peron kamerası kopyası ise Daniel’in 20:04 trenine binip 20:32’de karşı yakada indiğini belgeledi."}], "questions": [{"label": "Mara’nın kartı saat 21:41’de Kıyı Otoparkı’nda okutulduğunda eşi Daniel Reed neredeydi?", "options": [["train", "Kuzey İstasyonu peronunda"], ["custody", "Emniyet Nezarethanesi Hücre 03’te kilitliydi (B-14)"], ["shop", "Marangoz atölyesinde"], ["ramp", "Arşivin arka servis girişinde"]], "answer": "custody"}, {"label": "Arşiv karbon koçanındaki masraf çekini üç gün sonra bozdurulan sahte çekle birleştiren değişmez bilgi nedir?", "options": [["payee", "Alacaklı imzası"], ["amount", "Ödenen rakam"], ["serial", "0841 çek seri numarası (D-02A/B)"], ["branch", "Banka şube müdürü onayı"]], "answer": "serial"}, {"label": "Mara Reed’i kim öldürdü ve ‘Colin Shaw’ kimliğini kim kullandı?", "options": [["daniel", "Daniel Reed"], ["adrian", "Adrian Vale (Eniştesi)"], ["evelyn", "Evelyn Vale"], ["owen", "Owen Pike"], ["nina", "Nina Holt"], ["ellis", "Ellis Ward"]], "answer": "adrian"}, {"label": "Faili tam cinayet dakikasına ve fiziksel boğuşmaya bağlayan iki bağımsız kanıt hangisidir?", "options": [["depot", "Kuzey deposu defteri + lobi kamerası"], ["bus", "Otobüs kamerası + fuaye telefon dökümü"], ["contact", "Belediye yol ekibi kamerası (VS-2082) + M14-04B tırnak altı DNA eşleşmesi"], ["drawer", "Çekmece parmak izi + iptal edilen giriş kartı"]], "answer": "contact"}, {"label": "Clara’nın bulduğu mektup ve B17 deposundaki belgelerle kanıtlanan gerçek cinayet sebebi neydi?", "options": [["lumber", "Ortak hesaptan çekilen 4.200 dolarlık marangozluk parası"], ["badge", "Sabah iptal edilen teknisyen geçiş kartı"], ["trust", "Clara’nın eğitim fonundan Halcyon (#HF-1706) hesabına kaçırılan 184.000$ ve çift faturaların ifşasını önlemek"], ["loan", "Gece bekçisinin kumar borcu"]], "answer": "trust"}], "solution": "Daniel Reed’in kızı Clara’nın başvurusuyla açılan incelemede gerçek failin Mara’nın eniştesi Adrian Vale olduğu kanıtlanmıştır. Mara, Adrian’ın Clara’nın eğitim vakfından 184.000 doları Halcyon Emanet (#HF-1706) hesabına aktardığını ve arşive çift fatura kestiğini belgeleyip Cuma akşamı yüzleşmek istemiştir. Daniel 20:04 trenine binip 21:06’da nezarethaneye konduktan sonra saat 21:41’de Mara’nın kartı Kıyı Otoparkı Terminal 27’de Adrian tarafından denenmiş; 0841 seri numaralı çek ise ‘Colin Shaw’ sahte kimliğiyle 860,40 dolara çevrilip tahsil edilmiştir. 2017’de açılan B17 deposu cüzdanı ve sahte kimliği Adrian’a, yol ekibi kamerası ve M14-04B tırnak DNA’sı ise 20:19–20:22 arasındaki cinayete bağlar.", "halcyonNote": "KİŞİSEL NOT — ÖZEL AJAN OLIVIA VELUNOTI: B17 deposunun yediemin sicilinde ve vakıf transferinde karşılaştığımız Halcyon Emanet Hizmetleri [#HF-1706] kaydını özel dosyamıza ekledim Sayın Başdedektifim. Uygun görürseniz bu numarayı ilerisi için muhafaza etmenizi rica ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI  /  HAKSIZ HÜKÜMLER BİRİMİ · DOSYA #PC-14-0892", "phase1": "AİLE BAŞVURUSU VE 2014 BANKA EKLERİ", "phase2": "MÜHÜRLÜ DEPO DOSYASI 17-112 ERİŞİM KİLİDİ", "phase3": "2017 B17 DEPO ENVANTERİ VE 2026 DNA SONUÇLARI", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#PC-14-0892)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "PC-14-0892", "title": "Kayıp Çekin İzi", "unlockType": "pin", "unlockCode": "2741", "vaultSlots": [], "gatePrompt": "Dosyanın 11. sayfasında belirtilen iki haneli otopark terminal numarası ile çek seri sonunu birleştirerek dört haneli anahtarı girin.", "openRecords": [{"id": "PC02-01", "title": "Çek koçanı ve gişe tahsil nüshası", "issuer": "North Harbor Sound Archive / Quay Exchange · D-02A/B", "body": "Kart üzerindeki alanlar iki kaynaktan ayrı ayrı aktarıldı. Seri numarası baskı alanından okunur.", "notes": "Asıl koçan Nina Holt’un defterinden, tahsil kopyası 14 Kasım 2014 tarihli banka cevabından alındı. Kopyaların dosya mühürleri B14-18.", "columns": ["ALAN", "D-02A", "D-02B"], "rows": [["Seri", "0841", "0841"], ["Tarih", "7 Kasım 2014 · 19.46", "10 Kasım 2014 · 09.12"], ["Alacaklı", "Mara Reed", "Colin Shaw"], ["Tutar", "86,40 USD", "860,40 USD"], ["Kimlik (son dört)", "Masraf çeki teslimi · Nina Holt", "3816"]], "photos": [], "bank": null}, {"id": "PC02-02", "title": "Kart terminali ve nezarethane defteri", "issuer": "Quay Garage / North Harbor precinct · D-01 / B-14", "body": "Kayıtlar 7 Kasım 2014 tarihli. Banka ve nezarethane birbirinden bağımsız kaynaklardır.", "notes": "Terminal işlemi kartın kullanıldığını gösterir. Kartı kimin taşıdığı D-02 ve B17 ekleriyle karşılaştırılır.", "columns": ["SAAT", "KAYNAK", "BULGU / İŞLEM"], "rows": [["21:06", "B-14", "Daniel Reed · Hücre 03 · ilk kabul · görevli S. Grant."], ["21:41:08", "D-01", "Kart ••••7745 · Terminal 27 · çip okundu · işlem onaylanmadı."], ["22:03", "B-14", "Hücre 03 kontrolü · Daniel Reed içeride · teslim yok."]], "photos": [], "bank": null}, {"id": "PC02-03", "title": "Kamera ve görüntü muhafaza çizelgesi", "issuer": "Savcılık delil birimi · görüntü ekleri D-03 / M14", "body": "İncelemeye alınan üç kopya farklı arşivlerden geldi.", "notes": "Kamera saat farkı yalnızca C-02’ye uygulanır. Diğer iki kopya kendi zaman kaynağıyla muhafaza edildi.", "columns": ["KAYNAK", "KORUNAN KOPYA", "BULGU / İŞLEM"], "rows": [["C-02", "2014 servis rampası asıl kopyası", "Ekran 20.20.18 · referans olay 20.16.18 · fark +4 dk."], ["Belediye aracı", "2014 trafik dosyası eki", "20.19 giriş ve 20.22 çıkış. VS-2082’nin kapısında beyaz tamir bandı."], ["Kuzey İstasyonu", "Savunma soruşturmacısının 2014 kopyası", "20.04 biniş · Eastbank 20.32 çıkış."]], "photos": [], "bank": null}, {"id": "E-03", "title": "Clara Reed’in bulduğu 5 Kasım 2014 mektubu", "body": "Mara, eniştesi Adrian Vale’in Clara’nın vakfından 184.000$ çektiğini ve R-208 iş emrini iki kez faturalandırdığını belgeleyip Cuma akşamı arşivde yüzleşeceğini yazmıştır."}, {"id": "D-01", "title": "Kıyı Otoparkı Terminal #27 ve Nezarethane Defteri", "body": "Daniel Reed 21:06’dan itibaren Hücre 03’te kilitliyken, Mara’nın 7745 sonlu kartı 21:41:08’de Kıyı Otoparkı Terminal 27’ye çiple sokulmuştur."}, {"id": "D-02", "title": "0841 seri numaralı çek mukayesesi", "body": "19:46’da Mara Reed adına kesilen 86,40 dolarlık 0841 seri numaralı çek, 10 Kasım’da 3816 sonlu kimlikle ‘Colin Shaw’ adına 860,40 dolar olarak tahsil edilmiştir."}, {"id": "D-03", "title": "C-02 kamera saat düzeltmesi (4 dk ileri)", "body": "Ekranda 20:20:18 görünen kare gerçekte 20:16:18’dir ve Vale Sound’a ait tamir bantlı VS-2082 minibüsünü arka servis rampasında gösterir."}], "sealedRecords": [{"id": "PC02-04", "title": "B17 kasasından çıkan fiziksel deliller", "issuer": "North Stack yediemin teslimi · 17-112 · 03.05.2017", "body": "Kasa mührü #HF-1706. Her kalem ayrı zarf veya poşetle teslim edildi.", "notes": "M14-04B depodan çıkmadı. Tırnak numunesi depodaki mülkiyet kayıtlarıyla birlikte değerlendirilmek üzere ayrı satırda gösterilmiştir.", "columns": ["KALEM", "BULUNTU", "BULGU / İŞLEM"], "rows": [["B17-1", "Kahverengi deri cüzdan", "Cüzdanın iç cebinden ••••7745 ve 0841 teslim fişi."], ["B17-2", "Kira ve sahte kimlik", "Colin Shaw · 3816 · fotoğraf ve imza karşılaştırma eki X-02."], ["B17-3", "Banka havalesi", "184.000 USD · Clara eğitim fonu → #HF-1706."], ["M14-04B", "Ayrı 2014 numunesi", "Arşiv mührü sağlam. 2026 STR sonucu X-03’te."]], "photos": [], "bank": null}, {"id": "X-01", "title": "B17 Depo Envanteri ve Halcyon Yediemin Kaydı (#HF-1706)", "body": "3 Mayıs 2017’de Halcyon Emanet Hizmetleri (#HF-1706) denetiminde açılan Kuzey İstifi B17 deposunda pirinç tokalı kahverengi deri cüzdan, içinde Mara Reed adına 7745 sonlu banka kartı, 0841 çek teslim fişi ve Clara’nın eğitim fonundan Halcyon #HF-1706 hesabına aktarılan 184.000 dolarlık dekont ele geçirildi."}, {"id": "X-02", "title": "Sahte Kimlik ve Kira Sözleşmesi Eşleştirmesi", "body": "B17 deposunun ‘Colin Shaw’ adına düzenlenmiş kira sözleşmesindeki ıslak imza ve ekli 3816 sonlu sahte sürücü belgesindeki fotoğrafın, Mara’nın eniştesi Adrian Vale’e ait olduğu kendi imzalı ikrarıyla doğrulandı."}, {"id": "X-03", "title": "M14-04B Tırnak DNA Testi ve Tren/Belediye Görüntüleri", "body": "2026 hassas DNA analizi, Mara’nın tırnak altındaki M14-04B sürüntüsünün Adrian Vale ile tam eşleştiğini (Daniel Reed kesin olarak dışlandı) ortaya koydu. Ayrıca 2014’te ayrı bir trafik dosyasına kopyalanan belediye yol ekibi görüntüsü Adrian’ın 20:19’da VS-2082 minibüsünden inip servis kapısından girdiğini ve 20:22’de çıktığını; savunmanın 2014’te sakladığı peron kamerası kopyası ise Daniel’in 20:04 trenine binip 20:32’de karşı yakada indiğini belgeledi."}], "questions": [{"label": "Mara’nın kartı saat 21:41’de Kıyı Otoparkı’nda okutulduğunda eşi Daniel Reed neredeydi?", "options": [["train", "Kuzey İstasyonu peronunda"], ["custody", "Emniyet Nezarethanesi Hücre 03’te kilitliydi (B-14)"], ["shop", "Marangoz atölyesinde"], ["ramp", "Arşivin arka servis girişinde"]], "answer": "custody"}, {"label": "Arşiv karbon koçanındaki masraf çekini üç gün sonra bozdurulan sahte çekle birleştiren değişmez bilgi nedir?", "options": [["payee", "Alacaklı imzası"], ["amount", "Ödenen rakam"], ["serial", "0841 çek seri numarası (D-02A/B)"], ["branch", "Banka şube müdürü onayı"]], "answer": "serial"}, {"label": "Mara Reed’i kim öldürdü ve ‘Colin Shaw’ kimliğini kim kullandı?", "options": [["daniel", "Daniel Reed"], ["adrian", "Adrian Vale (Eniştesi)"], ["evelyn", "Evelyn Vale"], ["owen", "Owen Pike"], ["nina", "Nina Holt"], ["ellis", "Ellis Ward"]], "answer": "adrian"}, {"label": "Faili tam cinayet dakikasına ve fiziksel boğuşmaya bağlayan iki bağımsız kanıt hangisidir?", "options": [["depot", "Kuzey deposu defteri + lobi kamerası"], ["bus", "Otobüs kamerası + fuaye telefon dökümü"], ["contact", "Belediye yol ekibi kamerası (VS-2082) + M14-04B tırnak altı DNA eşleşmesi"], ["drawer", "Çekmece parmak izi + iptal edilen giriş kartı"]], "answer": "contact"}, {"label": "Clara’nın bulduğu mektup ve B17 deposundaki belgelerle kanıtlanan gerçek cinayet sebebi neydi?", "options": [["lumber", "Ortak hesaptan çekilen 4.200 dolarlık marangozluk parası"], ["badge", "Sabah iptal edilen teknisyen geçiş kartı"], ["trust", "Clara’nın eğitim fonundan Halcyon (#HF-1706) hesabına kaçırılan 184.000$ ve çift faturaların ifşasını önlemek"], ["loan", "Gece bekçisinin kumar borcu"]], "answer": "trust"}], "solution": "Daniel Reed’in kızı Clara’nın başvurusuyla açılan incelemede gerçek failin Mara’nın eniştesi Adrian Vale olduğu kanıtlanmıştır. Mara, Adrian’ın Clara’nın eğitim vakfından 184.000 doları Halcyon Emanet (#HF-1706) hesabına aktardığını ve arşive çift fatura kestiğini belgeleyip Cuma akşamı yüzleşmek istemiştir. Daniel 20:04 trenine binip 21:06’da nezarethaneye konduktan sonra saat 21:41’de Mara’nın kartı Kıyı Otoparkı Terminal 27’de Adrian tarafından denenmiş; 0841 seri numaralı çek ise ‘Colin Shaw’ sahte kimliğiyle 860,40 dolara çevrilip tahsil edilmiştir. 2017’de açılan B17 deposu cüzdanı ve sahte kimliği Adrian’a, yol ekibi kamerası ve M14-04B tırnak DNA’sı ise 20:19–20:22 arasındaki cinayete bağlar.", "halcyonNote": "KİŞİSEL NOT — ÖZEL AJAN OLIVIA VELUNOTI: B17 deposunun yediemin sicilinde ve vakıf transferinde karşılaştığımız Halcyon Emanet Hizmetleri [#HF-1706] kaydını özel dosyamıza ekledim Sayın Başdedektifim. Uygun görürseniz bu numarayı ilerisi için muhafaza etmenizi rica ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI  /  HAKSIZ HÜKÜMLER BİRİMİ · DOSYA #PC-14-0892", "phase1": "AİLE BAŞVURUSU VE 2014 BANKA EKLERİ", "phase2": "MÜHÜRLÜ DEPO DOSYASI 17-112 ERİŞİM KİLİDİ", "phase3": "2017 B17 DEPO ENVANTERİ VE 2026 DNA SONUÇLARI", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#PC-14-0892)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;

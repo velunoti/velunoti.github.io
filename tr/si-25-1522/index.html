@@ -52,6 +52,18 @@ button.primary:disabled{opacity:.55;cursor:default}
 .cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
 .subtle{color:var(--sub);font-size:.92rem}
 [hidden]{display:none!important}
+
+.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
+.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
+.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
+.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
+.source-table th { color:#fae3bd; background:#243346; }
+.source-table tr:nth-child(even) td { background:#1b2a3b; }
+.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+.source-photos figure { margin:0; }
+.source-photos img { display:block; width:100%; height:auto; }
+.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
+
 </style>
 </head>
 <body>
@@ -105,7 +117,7 @@ button.primary:disabled{opacity:.55;cursor:default}
     </div>
   </section>
 </main>
-<script id="payload" type="application/json">{"caseCode": "SI-25-1522", "title": "Açık Deniz: 15. Mürettebat", "unlockType": "pin", "unlockCode": "1522", "vaultSlots": [], "gatePrompt": "Kalkış listesindeki erzak görevlisinin sıra sayısı, sonra et dolabı rafı.", "openRecords": [{"id": "D-01", "title": "Çıkış mürettebat listesi", "body": "15 kişi. Telsiz: Owen Marr. Mutfak erzak görevlisi: Emil Rusk, sıra 15. Kaptan ve liman mührü var."}, {"id": "D-02", "title": "Konteyner sicili", "body": "Halcyon Emanet Hizmetleri #HF-1522. Yedek paletlerin arasına yerleştirilen yalıtımlı kasa, kalkıştan önce yalnızca gemi evrakında yer almış."}, {"id": "E-03", "title": "18. gün sayım cetveli", "body": "Güvertede 14 sağ ve Owen Marr’ın naaşı. Soğuk odadaki ikinci naaş aramadan sonra ayrı ek satıra yazıldı."}, {"id": "E-04", "title": "Erzak ve vardiya kayıtları", "body": "Emil Rusk imzası gün 1–3’te düzenli. 4. günden sonra Rusk satırında harf aralığı ve kıvrım değişiyor. Gün 4’te erzak rafı 22’ye giriş yapan son işçi Rusk."}, {"id": "E-05", "title": "Revir diş çizelgesi", "body": "Emil Rusk’un sağ alt protezi P-662. Aynı seri numarası, önceden alınan röntgenin arka sayfasında ve diş tedavi kartında var."}, {"id": "E-06", "title": "Liman eki dizini", "body": "İlk bölüm ad listesindeki erzak görevlisinin sıra sayısı. İkinci bölüm et dolabındaki erzak rafı. İki alan da iki hane."}, {"id": "EX-15", "title": "Kalkış defteri", "body": "Kayıtlı 15 · Erzak görevlisi, sıra 15."}, {"id": "EX-15", "title": "İlk liman sayımı", "body": "14 sağ · 1 naaş güvertede."}, {"id": "EX-15", "title": "Ek arama satırı", "body": "1 naaş et dolabında · gerçek toplam ____"}], "sealedRecords": [{"id": "X-01", "title": "Diş protezi kimlik raporu", "body": "P-662 damgası ve çene röntgenindeki restorasyonlar Emil Rusk’a uyuyor. Soğuk odadaki ikinci kişi asıl erzak görevlisiydi."}, {"id": "X-02", "title": "Liman kimlik karşılaştırması", "body": "Rusk diye kendini tanıtan sağ kişinin izleri eski liman işçisi Tad Renn’in kimlik kartına uyuyor. Kalkıştan önceki yükleme karesinde Renn’in imzasını taşıyan boş kasa var; iç kapakta aynı parmak izi."}, {"id": "X-03", "title": "Zabitin yarım raporu", "body": "Marr, Rusk’un imzasındaki değişikliği yazdı ve ikinci naaşı 17. gün görüp iç haberleşmeye bıraktı. Zabitin odasındaki kopuk iş eldiveni Renn’in dolabındaki parçaya fiziksel olarak uydu."}], "questions": [{"label": "İlk son-gün sayımında kaç sağ kişi vardı?", "options": [["option-1", "15"], ["option-2", "16"], ["verified", "14"]], "answer": "verified"}, {"label": "Soğuk odadaki kişi kimdi?", "options": [["verified", "Emil Rusk"], ["option-1", "Owen Marr"], ["option-2", "Tad Renn"]], "answer": "verified"}, {"label": "Rusk adıyla sayıma katılan kimdi?", "options": [["option-2", "Wes Alder"], ["verified", "Tad Renn"], ["option-1", "Gus North"]], "answer": "verified"}, {"label": "Naaşı hangi kişisel delil tanımladı?", "options": [["option-1", "Mutfak önlüğü"], ["option-2", "Kaptanın çalışma listesi"], ["verified", "P-662 diş protezi ve revir röntgeni"]], "answer": "verified"}, {"label": "Renn’in izini telsiz odasına ne bağladı?", "options": [["verified", "Dolabındaki parçaya uyan kopuk eldiven"], ["option-1", "Kalkış mühürü"], ["option-2", "Sayım düdüğü"]], "answer": "verified"}], "solution": "Kalkış listesinde 15 kişi vardı. Renn gemiye fazladan bindi ve dördüncü günden sonra Emil Rusk’un adını aldı. Rusk’un naaşı et dolabındaydı. Marr bunu kayda geçirince öldürüldü; telsiz odası eldiveni Renn’i oraya bağlar. 14 sağ kişi ile iki naaş toplamı 16’dır.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1522 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-25-1522", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-25-1522)"}}</script>
+<script id="payload" type="application/json">{"caseCode": "SI-25-1522", "title": "Açık Deniz: 15. Mürettebat", "unlockType": "pin", "unlockCode": "1522", "vaultSlots": [], "gatePrompt": "Kalkış listesindeki erzak görevlisinin sıra sayısı, sonra et dolabı rafı.", "openRecords": [{"id": "SI15-01", "title": "Kalkış mürettebatı ve ilk liman yoklaması", "issuer": "MV North Finch · D-01 / E-03 · kaptan I. Vale", "body": "Kalkış sicili ile 18. gün ilk yoklaması aynı sıra numarasıyla gösterilmiştir. Yoklamada çağrılan isimler kimlik incelemesi öncesidir.", "notes": "İlk yoklama güvertedeki 14 yaşayan kişiyle telsiz odasındaki naaşı kapsar. Soğuk oda arama ekinde ayrı satır açıldı.", "columns": ["SIRA", "KALKIŞTA KAYITLI", "İLK LİMAN YOKLAMASI"], "rows": [["01", "Iona Vale", "Hazır"], ["02", "Gus North", "Hazır"], ["03", "Pia Crane", "Hazır"], ["04", "Wes Alder", "Hazır"], ["05", "Owen Marr", "Telsiz odası naaşı"], ["06", "Etta Bell", "Hazır"], ["07", "Rory Chen", "Hazır"], ["08", "Eli Page", "Hazır"], ["09", "Samuel Dunn", "Hazır"], ["10", "Ava Ross", "Hazır"], ["11", "Jae Lin", "Hazır"], ["12", "Nora Cruz", "Hazır"], ["13", "Colm Grant", "Hazır"], ["14", "Lee Hall", "Hazır"], ["15", "Emil Rusk", "Bir sağ kişi Rusk adıyla cevap verdi."]], "photos": [], "bank": null}, {"id": "SI15-02", "title": "Kiler vardiya imzaları ve 22 numaralı raf cetveli", "issuer": "Gemi erzak asılları · E-04 · vardiya nüshası", "body": "Aşçıbaşı, ilk üç gün ile 4. günden itibaren gelen imzaları ayrı dosyaladı.", "notes": "El yazısı imza değişimi bir kimlik işaretidir. Kimlik karşılaştırması ayrı adli ekten gelir.", "columns": ["GÜN", "KAYNAK", "KAYIT / GÖZLEM"], "rows": [["1–3", "E. Rusk", "Her gün orijinal vardiya kartında aynı el yazısı özellikleri."], ["4 / 17:20", "Raf / Rack 22", "Erzak inen son kişi Rusk olarak kaydedildi. Raf cetvelini G. North kapattı."], ["4 / 20:05", "E. Rusk", "Vardiya imzasında başlangıç çizgisi ve harf aralığı değişiyor."], ["5–17", "E. Rusk", "Sonraki imzalar 4. gün akşam satırıyla aynı grup."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Çıkış mürettebat listesi", "body": "15 kişi. Telsiz: Owen Marr. Mutfak erzak görevlisi: Emil Rusk, sıra 15. Kaptan ve liman mührü var."}, {"id": "D-02", "title": "Konteyner sicili", "body": "Halcyon Emanet Hizmetleri #HF-1522. Yedek paletlerin arasına yerleştirilen yalıtımlı kasa, kalkıştan önce yalnızca gemi evrakında yer almış."}, {"id": "E-03", "title": "18. gün sayım cetveli", "body": "Güvertede 14 sağ ve Owen Marr’ın naaşı. Soğuk odadaki ikinci naaş aramadan sonra ayrı ek satıra yazıldı."}, {"id": "E-04", "title": "Erzak ve vardiya kayıtları", "body": "Emil Rusk imzası gün 1–3’te düzenli. 4. günden sonra Rusk satırında harf aralığı ve kıvrım değişiyor. Gün 4’te erzak rafı 22’ye giriş yapan son işçi Rusk."}, {"id": "E-05", "title": "Revir diş çizelgesi", "body": "Emil Rusk’un sağ alt protezi P-662. Aynı seri numarası, önceden alınan röntgenin arka sayfasında ve diş tedavi kartında var."}, {"id": "E-06", "title": "Liman eki dizini", "body": "İlk bölüm ad listesindeki erzak görevlisinin sıra sayısı. İkinci bölüm et dolabındaki erzak rafı. İki alan da iki hane."}, {"id": "EX-15", "title": "Kalkış defteri", "body": "Kayıtlı 15 · Erzak görevlisi, sıra 15."}, {"id": "EX-15", "title": "İlk liman sayımı", "body": "14 sağ · 1 naaş güvertede."}, {"id": "EX-15", "title": "Ek arama satırı", "body": "1 naaş et dolabında · gerçek toplam ____"}], "sealedRecords": [{"id": "SI15-03", "title": "Diş protezi ve liman kimliği karşılaştırması", "issuer": "Denizcilik adli kimlik birimi · X-01 / X-02", "body": "Soğuk odadaki naaş ve yoklamada cevap veren sağ kişi için ayrı dosya açıldı.", "notes": "Kayıtlı 15 kişiye ek bir kişinin kalkıştan önce gemiye girmiş olması, kimlik ve sayım sonuçlarını birlikte açıklar.", "columns": ["BELGE", "KAYNAK", "KAYIT / GÖZLEM"], "rows": [["X-01", "P-662", "Sağ alt protezin seri damgası ve daha önceki röntgendeki restorasyonlar Emil Rusk ile uyumlu."], ["X-02", "PORT-RN", "Canlı kişinin parmak izi Tad Renn’in eski liman kimliğindeki örneğe uydu."], ["#HF-1522", "CRATE-R", "Kalkıştan önce boş beyan edilen yalıtımlı sandık Renn tarafından imzalandı. İç kapakta temas izi var."]], "photos": [], "bank": null}, {"id": "SI15-04", "title": "Telsiz raporu ve iki ayrı olay yeri teslimi", "issuer": "Liman soruşturması · X-03 · gün 17–18", "body": "İmzalı vardiya nüshasının arka sayfası ve ayrı torbalanan eldiven parçaları.", "notes": "Telsiz odası ile soğuk oda teslimleri ayrı ekiplerce imzalandı.", "columns": ["SAAT / SIRA", "BELGE", "KAYIT / GÖZLEM"], "rows": [["17. gün", "MARR-17", "Marr: ‘Raf 22’nin gerisindeki ikinci kişiyi gördüm. Rusk satırı 4. gün değişiyor.’"], ["18. gün", "R-18G", "Telsiz odası eşiğinde yırtık eldiven ucu, ayrı torbaya alındı."], ["Liman araması", "RN-GL", "Renn’e ayrılan dolaptaki eldiven parçası, R-18G ile kesik yönden fiziksel uyum gösterdi."], ["Ek sayım", "REEFER-2", "Güverte toplamına ek naaş; et dolabı, termometre −22 °C / −8 °F."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Diş protezi kimlik raporu", "body": "P-662 damgası ve çene röntgenindeki restorasyonlar Emil Rusk’a uyuyor. Soğuk odadaki ikinci kişi asıl erzak görevlisiydi."}, {"id": "X-02", "title": "Liman kimlik karşılaştırması", "body": "Rusk diye kendini tanıtan sağ kişinin izleri eski liman işçisi Tad Renn’in kimlik kartına uyuyor. Kalkıştan önceki yükleme karesinde Renn’in imzasını taşıyan boş kasa var; iç kapakta aynı parmak izi."}, {"id": "X-03", "title": "Zabitin yarım raporu", "body": "Marr, Rusk’un imzasındaki değişikliği ve 17. gün gördüğü ikinci naaşı yarım raporuna kaydetti. Zabitin odasındaki kopuk iş eldiveni Renn’in dolabındaki parçaya fiziksel olarak uydu."}], "questions": [{"label": "İlk son-gün sayımında kaç sağ kişi vardı?", "options": [["option-1", "15"], ["option-2", "16"], ["verified", "14"]], "answer": "verified"}, {"label": "Soğuk odadaki kişi kimdi?", "options": [["verified", "Emil Rusk"], ["option-1", "Owen Marr"], ["option-2", "Tad Renn"]], "answer": "verified"}, {"label": "Rusk adıyla sayıma katılan kimdi?", "options": [["option-2", "Wes Alder"], ["verified", "Tad Renn"], ["option-1", "Gus North"]], "answer": "verified"}, {"label": "Naaşı hangi kişisel delil tanımladı?", "options": [["option-1", "Mutfak önlüğü"], ["option-2", "Kaptanın çalışma listesi"], ["verified", "P-662 diş protezi ve revir röntgeni"]], "answer": "verified"}, {"label": "Renn’in izini telsiz odasına ne bağladı?", "options": [["verified", "Dolabındaki parçaya uyan kopuk eldiven"], ["option-1", "Kalkış mühürü"], ["option-2", "Sayım düdüğü"]], "answer": "verified"}], "solution": "Kalkış listesinde 15 kişi vardı. Renn gemiye fazladan bindi ve dördüncü günden sonra Emil Rusk’un adını aldı. Rusk’un naaşı et dolabındaydı. Marr bunu kayda geçirince öldürüldü; telsiz odası eldiveni Renn’i oraya bağlar. 14 sağ kişi ile iki naaş toplamı 16’dır.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-1522 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #SI-25-1522", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#SI-25-1522)"}}</script>
 <script>
 "use strict";
 const P = JSON.parse(document.getElementById("payload").textContent);
@@ -137,6 +149,52 @@ function buildRecordDetails(items) {
     const p = document.createElement("p");
     p.textContent = r.body;
     d.append(s, p);
+    if (r.columns) {
+      const meta = document.createElement("p");
+      meta.className = "source-meta";
+      meta.textContent = r.issuer;
+      const notes = document.createElement("p");
+      notes.textContent = r.notes;
+      const wrap = document.createElement("div");
+      wrap.className = "source-wrap";
+      const table = document.createElement("table");
+      table.className = "source-table";
+      const thead = document.createElement("thead");
+      const tbody = document.createElement("tbody");
+      const headings = document.createElement("tr");
+      for (const label of r.columns) {
+        const th = document.createElement("th");
+        th.scope = "col";
+        th.textContent = label;
+        headings.append(th);
+      }
+      thead.append(headings);
+      for (const values of r.rows) {
+        const line = document.createElement("tr");
+        for (const value of values) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          line.append(cell);
+        }
+        tbody.append(line);
+      }
+      table.append(thead, tbody);
+      wrap.append(table);
+      const photos = document.createElement("div");
+      photos.className = "source-photos";
+      for (const [name, caption] of r.photos) {
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        const figcaption = document.createElement("figcaption");
+        img.src = "exhibits/" + name;
+        img.alt = caption;
+        img.loading = "lazy";
+        figcaption.textContent = caption;
+        fig.append(img, figcaption);
+        photos.append(fig);
+      }
+      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+    }
     return d;
   });
 }
@@ -156,7 +214,7 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
     num.textContent = label;
     const inp = document.createElement("input");
     inp.type = "text";
-    inp.required = true;
+    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
     inp.autocomplete = "off";
     inp.autocapitalize = "none";
     inp.spellcheck = false;
@@ -182,26 +240,70 @@ if (P.unlockType === "seed12" || P.unlockType === "vault") {
 }
 
 let isUnlocked = false;
+const openBanks = new Set();
+
+function finishUnlock() {
+  isUnlocked = true;
+  $("gateStatus").className = "status ok";
+  $("gateStatus").textContent = P.ui.unlockOk;
+  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
+  $("unlockBtn").disabled = true;
+  $("sealedSection").hidden = false;
+  $("indictSection").hidden = false;
+  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
+  renderQuestions();
+  $("phase3Title").focus();
+}
+
+function validateVault() {
+  const inputs = Array.from(widget.querySelectorAll("input"));
+  const expected = P.unlockCode.toUpperCase().split(" ");
+  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
+  if (provided.at(-1) !== expected.at(-1)) {
+    $("gateStatus").className = "status err";
+    $("gateStatus").textContent = P.ui.vaultOuterError;
+    return;
+  }
+  const banks = ["A", "B", "C"];
+  for (const [i, bank] of banks.entries()) {
+    const start = i * 6;
+    const entries = provided.slice(start, start + 6);
+    if (entries.every((value, offset) => value === expected[start + offset])) {
+      openBanks.add(bank);
+      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
+    }
+  }
+  if (openBanks.size === banks.length) {
+    finishUnlock();
+    return;
+  }
+  if (openBanks.size > 0) {
+    inputs.at(-1).readOnly = true;
+    $("sealedSection").hidden = false;
+    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
+    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
+  }
+  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
+  $("gateStatus").textContent = openBanks.size
+    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
+    : P.ui.vaultBankError;
+}
+
 $("unlockForm").addEventListener("submit", e => {
   e.preventDefault();
   if (isUnlocked) return;
+  if (P.unlockType === "vault") {
+    validateVault();
+    return;
+  }
   let candidate = "";
-  if (P.unlockType === "seed12" || P.unlockType === "vault") {
+  if (P.unlockType === "seed12") {
     candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
   } else {
     candidate = $("codeInput").value.trim().toUpperCase();
   }
   if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    isUnlocked = true;
-    $("gateStatus").className = "status ok";
-    $("gateStatus").textContent = P.ui.unlockOk;
-    widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-    $("unlockBtn").disabled = true;
-    $("sealedSection").hidden = false;
-    $("indictSection").hidden = false;
-    $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-    renderQuestions();
-    $("phase3Title").focus();
+    finishUnlock();
   } else {
     $("gateStatus").className = "status err";
     $("gateStatus").textContent = P.ui.unlockErr;
