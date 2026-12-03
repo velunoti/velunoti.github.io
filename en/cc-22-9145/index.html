@@ -1,358 +1,99 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>FBI Sentinel · Dossier #CC-22-9145 — December 24: Snowbound Lodge</title>
-<style>
-:root{--bg:#0b131d;--panel:#132030;--panel2:#192a3e;--ink:#f2eee6;--sub:#a6b6c5;--border:#364b61;--accent:#dfB46b;--highlight:#7dd3fc;--emerald:#10b981;--crimson:#ef4444}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>December 24: Snowbound Lodge · CC-22-9145</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#16263b 0%,#080e16 100%);color:var(--ink);font:1rem/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:3rem}
-header,main{max-width:56rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.4rem)}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid rgba(223,180,107,.45);background:rgba(6,10,16,.72)}
-.brand{display:flex;align-items:center;gap:.75rem}
-.seal{display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;width:2.65rem;height:2.65rem;flex-shrink:0;color:var(--accent);background:#101c2c;font:800 .8rem Georgia,serif}
-.brand strong{display:block;color:var(--accent);letter-spacing:.09em;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.brand small{display:block;color:var(--sub);font-size:.76rem}
-.badge-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--accent);border:1px solid rgba(223,180,107,.4);padding:.32rem .65rem;border-radius:999px;background:rgba(223,180,107,.09)}
-.case-banner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:#142438;padding:.58rem .85rem;border-radius:.38rem;margin:.4rem 0 1rem;letter-spacing:.06em}
-h1{font:clamp(1.75rem,5vw,2.65rem)/1.12 Georgia,serif;margin:.2rem 0 1.2rem;color:#fff}
-h2{font:700 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.6rem;margin:0 0 .85rem;letter-spacing:.03em}
-h3{font:700 1.18rem/1.3 Georgia,serif;margin:0 0 .6rem}
-p{margin:0 0 .75rem}
-section.panel{background:var(--panel);border:1px solid var(--border);border-radius:.55rem;padding:clamp(.95rem,3vw,1.45rem);margin-bottom:1.25rem;box-shadow:0 18px 42px rgba(0,0,0,.38)}
-details{border-top:1px solid rgba(255,255,255,.1);padding:.72rem 0}
-details:first-of-type{border-top:0;padding-top:.15rem}
-summary{cursor:pointer;font-weight:700;color:#fff}
-details p{color:var(--sub);margin:.58rem 0 0;font-size:.95rem;line-height:1.58;white-space:pre-line}
-.key{display:inline-block;min-width:4.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--highlight);font-size:.84rem}
-button,select,input{font:inherit}
-input,select{background:#09111a;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.38rem;padding:.58rem .7rem;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-select{width:100%;margin-top:.38rem}
-button.primary{background:var(--accent);color:#0b1017;border:0;border-radius:.42rem;padding:.68rem 1.25rem;font-weight:800;cursor:pointer;letter-spacing:.03em}
-button.primary:disabled{opacity:.55;cursor:default}
-.code-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.55rem}
-.pin-input{width:8.5rem;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.2rem;letter-spacing:.25em}
-.seed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.75rem 0 1rem}
-.seed-slot{display:flex;align-items:center;gap:.4rem;background:#09111a;border:1px solid var(--border);padding:.35rem .55rem;border-radius:.38rem}
-.seed-slot span{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--accent);min-width:1.4rem}
-.seed-slot input{border:0;background:transparent;padding:.2rem;width:100%;font-family:ui-monospace,monospace;font-size:.9rem;text-transform:lowercase}
-.vault-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
-.vault-grid .seed-slot{display:grid;gap:.25rem}
-.vault-grid input{text-transform:uppercase}
-.stack{display:grid;gap:.95rem}
-.q-lbl{display:block;font-weight:700;font-size:.95rem;color:#f8fafc}
-.status{min-height:1.5em;font-weight:700;margin:.7rem 0 0}
-.status.ok{color:#34d399}
-.status.err{color:#fca5a5}
-.solution-card{margin-top:1.1rem;background:linear-gradient(160deg,#0d281f 0%,#081712 100%);border:2px solid var(--emerald);border-radius:.65rem;padding:1.25rem}
-.halcyon-note{margin-top:1rem;padding:.95rem 1.05rem;border:1px dashed rgba(223,180,107,.75);border-radius:.48rem;background:rgba(223,180,107,.09);color:#fef3c7;font-size:.92rem;line-height:1.56}
-.cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
-.subtle{color:var(--sub);font-size:.92rem}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
+</style></head><body><main><header><p>CC-22-9145</p><h1>December 24: Snowbound Lodge</h1></header><h2>Evidence archive</h2><details><summary><b>E-03A</b> Electric utility bill</summary><figure data-photo="0"><a target="_blank" rel="noopener"><img alt="E-03A · Electric utility bill" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>CC03-01</b> Utility Bill Enclosure and Breaker Inspection</summary><figure data-photo="1"><a target="_blank" rel="noopener"><img alt="CC03-01 · Utility Bill Enclosure and Breaker Inspection" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>CC03-02</b> Clock Photo Sequence and Repair Ticket</summary><figure data-photo="2"><a target="_blank" rel="noopener"><img alt="CC03-02 · Clock Photo Sequence and Repair Ticket" loading="lazy" width="1350" height="898"></a></figure></details><details><summary><b>CC03-03</b> Chimney Recovery and Notary Stamp Rubbing</summary><figure data-photo="3"><a target="_blank" rel="noopener"><img alt="CC03-03 · Chimney Recovery and Notary Stamp Rubbing" loading="lazy" width="1350" height="899"></a></figure></details><h2>Restricted exhibits</h2><form id="gate"><label for="credential">Notary seal number · final four digits</label><input id="credential" name="credential" autocomplete="off" maxlength="300" required><button>Open archive</button></form><section id="closed" hidden><details><summary><b>CC03-04</b> Physical Comparison and Deed-Packet Return</summary><figure data-photo="4"><a target="_blank" rel="noopener"><img alt="CC03-04 · Physical Comparison and Deed-Packet Return" loading="lazy" width="1350" height="899"></a></figure></details></section><output id="gate-status" aria-live="polite"></output><script id="photo-recipes" type="application/json">[["hand",1534,1022,[["t",154,126,"Electric utility bill","Arial Bold.ttf",45,[49,43,35],false],["l",154,1380,185],["t",154,203,"CRANE RIDGE ELECTRIC COOPERATIVE","Arial.ttf",37,[49,43,35],false],["t",154,259,"Service address: Voss Lodge","Arial.ttf",37,[49,43,35],false],["t",154,315,"Statement date: DEC 31, 2022","Arial.ttf",37,[49,43,35],false],["t",154,371,"Feeder / service: 3 / CR-19","Arial.ttf",37,[49,43,35],false],["t",154,427,"Meter reading: 008472 kWh","Arial.ttf",37,[49,43,35],false],["t",154,483,"Current usage: 417 kWh","Arial.ttf",37,[49,43,35],false],["t",154,539,"Amount due: $61.28","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"Utility Bill Enclosure and Breaker Inspection","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Crane Ridge Electric · feeder 3 · retained carbon","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"22:30–23:15 · E-03 · Feeder 3 · no utility outage recorded · service","Arial.ttf",37,[49,43,35],false],["t",154,276,"continuous across ridge.","Arial.ttf",37,[49,43,35],false],["t",154,332,"22:40 · I-03 · Mechanical hall clock; lights inside the lodge went out.","Arial.ttf",37,[49,43,35],false],["t",154,388,"22:56 · I-04 · Mechanical hall clock; lights inside the lodge came back.","Arial.ttf",37,[49,43,35],false],["t",154,444,"Scene intake · E-04 · Main handle 19; navy fiber and wax recovered from","Arial.ttf",37,[49,43,35],false],["t",154,488,"its contact surface.","Arial.ttf",37,[49,43,35],false]]],["ledger",1536,1022,[["t",166,110,"Clock Photo Sequence and Repair Ticket","Arial Bold.ttf",45,[35,47,69],false],["t",166,162,"Scene frame sequence E-05 · shop ticket 22-190","Courier New.ttf",23,[35,47,69],false],["l",166,1390,198],["t",166,216,"I-03 · 22:40 · 22:40 · Synchronous clock stopped when","Courier New.ttf",37,[35,47,69],false],["t",166,260,"indoor power was lost.","Courier New.ttf",37,[35,47,69],false],["t",166,316,"I-04 · 22:56 · 22:40 · Power returned; desk clock","Courier New.ttf",37,[35,47,69],false],["t",166,360,"resumed.","Courier New.ttf",37,[35,47,69],false],["t",166,416,"E-05A/B · 23:06 · 22:50 · Paired images preserve the","Courier New.ttf",37,[35,47,69],false],["t",166,460,"same comparison instant.","Courier New.ttf",37,[35,47,69],false]]],["hand",1534,1022,[["t",154,126,"Chimney Recovery and Notary Stamp Rubbing","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Crane Ridge Sheriff · D-01 / E-06 · Dec 2, 2026","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"D-01A · Sooted, partly burned leather pouch. Mason who moved the","Arial.ttf",37,[49,43,35],false],["t",154,276,"stone: R. Hill.","Arial.ttf",37,[49,43,35],false],["t",154,332,"D-01B · Brass stamp · legible section ••-7804. Suffix indexes the deed","Arial.ttf",37,[49,43,35],false],["t",154,376,"packet.","Arial.ttf",37,[49,43,35],false],["t",154,432,"D-01C · Notary issue card · Dec 24, 2022 · signed out to Harlan Voss.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"Physical Comparison and Deed-Packet Return","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"State Evidence Laboratory · X-01 / X-02 / X-03","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"19-L · X-01 · Navy cashmere fiber consistent in color and class with","Arial.ttf",37,[49,43,35],false],["t",154,276,"Keane’s snagged cuff.","Arial.ttf",37,[49,43,35],false],["t",154,332,"19-M · X-01 · Green wax consistent with the desk candle. Class-level","Arial.ttf",37,[49,43,35],false],["t",154,376,"comparison.","Arial.ttf",37,[49,43,35],false],["t",154,432,"7804 · X-02 · Three retirement disbursements · Harlan’s signed objection","Arial.ttf",37,[49,43,35],false],["t",154,476,"· Dec 25 delivery.","Arial.ttf",37,[49,43,35],false],["t",154,532,"G-03 · X-03 · Inside broken hinge · Harlan blood profile and Keane","Arial.ttf",37,[49,43,35],false],["t",154,576,"contact profile. First responder noted Keane’s fresh finger cut.","Arial.ttf",37,[49,43,35],false],["t",154,868,"Intermediary — Halcyon · #HF-7804","Courier New.ttf",21,[76,68,52],true]]]]</script></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const data = {"key":"934b7e8be96ba59ed8250b01c91661132df2ac0aee2f126674219e3f78e9481c","bad":"The credential could not be verified.","good":"Exhibits available.","words":false};
+const gate = document.querySelector('#gate');
+const status = document.querySelector('#gate-status');
 
-.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
-.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
-.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
-.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
-.source-table th { color:#fae3bd; background:#243346; }
-.source-table tr:nth-child(even) td { background:#1b2a3b; }
-.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
-.source-photos figure { margin:0; }
-.source-photos img { display:block; width:100%; height:auto; }
-.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
-
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <div class="seal" aria-hidden="true">FBI</div>
-    <div>
-      <strong id="hdrAgency"></strong>
-      <small id="hdrSub"></small>
-    </div>
-  </div>
-  <div class="badge-id" id="hdrCase"></div>
-</header>
-<main>
-  <div class="case-banner" id="bannerText"></div>
-  <h1 id="caseTitle"></h1>
-
-  <section class="panel">
-    <h2 id="phase1Title"></h2>
-    <div id="openRecords"></div>
-  </section>
-
-  <section class="panel" id="gateSection">
-    <h2 id="phase2Title"></h2>
-    <p class="subtle" id="gatePrompt"></p>
-    <form id="unlockForm">
-      <div id="unlockWidget"></div>
-      <div class="code-row"><button type="submit" class="primary" id="unlockBtn"></button></div>
-    </form>
-    <p class="status" id="gateStatus" role="status"></p>
-  </section>
-
-  <section class="panel" id="sealedSection" hidden>
-    <h2 id="phase3Title" tabindex="-1"></h2>
-    <div id="sealedRecords"></div>
-  </section>
-
-  <section class="panel" id="indictSection" hidden>
-    <h2 id="phase4Title"></h2>
-    <p class="subtle" id="indictSub"></p>
-    <form id="indictForm" class="stack">
-      <div id="questionsWrap" class="stack"></div>
-      <div><button type="submit" class="primary" id="submitBtn"></button></div>
-    </form>
-    <p class="status" id="indictStatus" role="status"></p>
-    <div id="victoryBox" class="solution-card" hidden>
-      <h3 id="solHeading" style="color:#34d399"></h3>
-      <p id="solBody" style="color:#e2e8f0;white-space:pre-line"></p>
-      <div class="halcyon-note" id="halcyonBox"></div>
-      <a class="cta" id="ctaLink" target="_blank" rel="noopener" hidden></a>
-    </div>
-  </section>
-</main>
-<script id="payload" type="application/json">{"caseCode": "CC-22-9145", "title": "December 24: Snowbound Lodge", "unlockType": "pin", "unlockCode": "7804", "vaultSlots": [], "gatePrompt": "The final four legible digits of the notary seal in E-06 index the sealed deed packet.", "openRecords": [{"id": "CC03-01", "title": "Utility Bill Enclosure and Breaker Inspection", "issuer": "Crane Ridge Electric · feeder 3 · retained carbon", "body": "Dec 24, 2022. The bill enclosure was retained across the ridge; the breaker card is from the scene team.", "notes": "Utility feeder and indoor panel are separate points of control. The paper plan in E-04 marks breaker 19 as the main disconnect.", "columns": ["TIME", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["22:30–23:15", "E-03", "Feeder 3 · no utility outage recorded · service continuous across ridge."], ["22:40", "I-03", "Mechanical hall clock; lights inside the lodge went out."], ["22:56", "I-04", "Mechanical hall clock; lights inside the lodge came back."], ["Scene intake", "E-04", "Main handle 19; navy fiber and wax recovered from its contact surface."]], "photos": [], "bank": null}, {"id": "CC03-02", "title": "Clock Photo Sequence and Repair Ticket", "issuer": "Scene frame sequence E-05 · shop ticket 22-190", "body": "Each row is sourced to a witness observation or a paired image taken in the same sweep.", "notes": "Shop ticket 22-190: the desk clock has no power reserve or self-setting mechanism. The hall clock runs on a separate mainspring.", "columns": ["SOURCE", "HALL / MECHANICAL", "DESK / PLUG-IN", "OBSERVATION / ENTRY"], "rows": [["I-03", "22:40", "22:40", "Synchronous clock stopped when indoor power was lost."], ["I-04", "22:56", "22:40", "Power returned; desk clock resumed."], ["E-05A/B", "23:06", "22:50", "Paired images preserve the same comparison instant."]], "photos": [], "bank": null}, {"id": "CC03-03", "title": "Chimney Recovery and Notary Stamp Rubbing", "issuer": "Crane Ridge Sheriff · D-01 / E-06 · Dec 2, 2026", "body": "Items recovered behind the damper stone were received in the mason’s presence.", "notes": "Pouch and stamp were packaged separately. The rubbing records the legible digits and leaves the worn prefix unresolved.", "columns": ["ITEM", "OBSERVATION / ENTRY"], "rows": [["D-01A", "Sooted, partly burned leather pouch. Mason who moved the stone: R. Hill."], ["D-01B", "Brass stamp · legible section ••-7804. Suffix indexes the deed packet."], ["D-01C", "Notary issue card · Dec 24, 2022 · signed out to Harlan Voss."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Chimney recovery receipt", "body": "December 2, 2026: Leather notary pouch and brass seal removed from behind the damper stone. The attached rubbing preserves the stamp as found."}, {"id": "D-02", "title": "Retirement escrow schedule", "body": "Halcyon Fiduciary & Escrow #HF-7804. Harlan had deposited the original instructions for three fund disbursements with the notary."}, {"id": "E-03", "title": "Utility bill enclosure · Crane Ridge", "body": "December 24, 2022 · feeder 3. The field operator’s outage sheet attached to the bill shows continuous utility service from 10:30 to 11:15 PM. The opposite ridge’s meter on the same feeder remained energized."}, {"id": "E-04", "title": "Photograph 11 · breaker", "body": "Basement panel, main breaker marked 19. A fine navy fiber and a wax drop lie on the handle against otherwise undisturbed dust. The service diagram identifies it as the lodge’s main disconnect."}, {"id": "E-05", "title": "Two-clock comparison", "body": "Plug-in synchronous desk clock: 10:50 PM. The mechanical hall clock in the contemporaneous photo sequence reads 11:06 PM. The repair slip confirms the desk clock stops when power is interrupted."}, {"id": "E-06", "title": "Brass seal rubbing", "body": "Legible stamp on the brass notary seal: ••-7804. The deed-packet index uses the final four digits."}, {"id": "E-07", "title": "1 · Clock comparison", "body": "Hall clock: 10:40 / 10:56 / 11:06 PM\nDesk clock: 10:40 / 10:40 / 10:50 PM\nPhotographs were numbered in the same room sweep."}, {"id": "E-07", "title": "2 · Serial rubbing", "body": "••-7804"}], "sealedRecords": [{"id": "CC03-04", "title": "Physical Comparison and Deed-Packet Return", "issuer": "State Evidence Laboratory · X-01 / X-02 / X-03", "body": "Samples and comparisons are listed in laboratory intake order.", "notes": "The fiber and wax are class evidence. The hinge comparison, clock offset, and deed packet provide separate support.", "columns": ["ITEM", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["19-L", "X-01", "Navy cashmere fiber consistent in color and class with Keane’s snagged cuff."], ["19-M", "X-01", "Green wax consistent with the desk candle. Class-level comparison."], ["7804", "X-02", "Three retirement disbursements · Harlan’s signed objection · Dec 25 delivery."], ["G-03", "X-03", "Inside broken hinge · Harlan blood profile and Keane contact profile. First responder noted Keane’s fresh finger cut."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Fiber and wax comparison", "body": "The fiber from breaker 19 is consistent with the newly snagged cuff of Keane’s navy cashmere cardigan in color and fiber profile. The wax is consistent with the green-dyed candle on his desk."}, {"id": "X-02", "title": "Notary packet 7804", "body": "Harlan’s signed objection documents three retirement disbursements diverted to an account Keane controlled. The envelope was marked for delivery Christmas morning."}, {"id": "X-03", "title": "Broken eyeglass hinge", "body": "Blood inside the broken hinge matches Harlan, and the fresh contact sample from the same protected recess matches Keane. The first deputy recorded a fresh cut on Keane’s finger."}], "questions": [{"label": "Where did the outage begin?", "options": [["option-1", "At the distribution feeder"], ["option-2", "Across the ridge"], ["verified", "At lodge breaker 19"]], "answer": "verified"}, {"label": "What was the actual time when the study clock read 10:50 PM?", "options": [["verified", "23:06"], ["option-1", "22:34"], ["option-2", "22:50"]], "answer": "verified"}, {"label": "Whose contact sample was found inside the broken hinge?", "options": [["option-2", "Evan Price"], ["verified", "Graham Keane"], ["option-1", "Caleb Mott"]], "answer": "verified"}, {"label": "Where were the wax and navy fiber recovered?", "options": [["option-1", "On the hall clock"], ["option-2", "On the damper stone"], ["verified", "On the handle of breaker 19"]], "answer": "verified"}, {"label": "Which document threatened to expose Keane?", "options": [["verified", "The objection to three retirement disbursements"], ["option-1", "The utility bill"], ["option-2", "The coal receipt"]], "answer": "verified"}], "solution": "Graham Keane cut lodge power at breaker 19 for sixteen minutes. The cashmere and wax tie him to the panel. His claimed 10:50 was actually 11:06. The broken hinge puts him in the struggle, and the deed packet establishes the diverted retirement funds. The damper repair put the missing originals back into evidence.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-7804 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-22-9145", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-22-9145)"}}</script>
-<script>
-"use strict";
-const P = JSON.parse(document.getElementById("payload").textContent);
-const $ = id => document.getElementById(id);
-
-$("hdrAgency").textContent = P.ui.hdrAgency;
-$("hdrSub").textContent = P.ui.hdrSub;
-$("hdrCase").textContent = P.caseCode;
-$("bannerText").textContent = P.ui.banner;
-$("caseTitle").textContent = P.title;
-$("phase1Title").textContent = P.ui.phase1;
-$("phase2Title").textContent = P.ui.phase2;
-$("gatePrompt").textContent = P.gatePrompt;
-$("unlockBtn").textContent = P.ui.unlockBtn;
-$("phase3Title").textContent = P.ui.phase3;
-$("phase4Title").textContent = P.ui.phase4;
-$("indictSub").textContent = P.ui.indictSub;
-$("submitBtn").textContent = P.ui.submitBtn;
-$("solHeading").textContent = P.ui.solHeading;
-
-function buildRecordDetails(items) {
-  return items.map(r => {
-    const d = document.createElement("details");
-    const s = document.createElement("summary");
-    const k = document.createElement("span");
-    k.className = "key";
-    k.textContent = r.id;
-    s.append(k, r.title);
-    const p = document.createElement("p");
-    p.textContent = r.body;
-    d.append(s, p);
-    if (r.columns) {
-      const meta = document.createElement("p");
-      meta.className = "source-meta";
-      meta.textContent = r.issuer;
-      const notes = document.createElement("p");
-      notes.textContent = r.notes;
-      const wrap = document.createElement("div");
-      wrap.className = "source-wrap";
-      const table = document.createElement("table");
-      table.className = "source-table";
-      const thead = document.createElement("thead");
-      const tbody = document.createElement("tbody");
-      const headings = document.createElement("tr");
-      for (const label of r.columns) {
-        const th = document.createElement("th");
-        th.scope = "col";
-        th.textContent = label;
-        headings.append(th);
-      }
-      thead.append(headings);
-      for (const values of r.rows) {
-        const line = document.createElement("tr");
-        for (const value of values) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          line.append(cell);
-        }
-        tbody.append(line);
-      }
-      table.append(thead, tbody);
-      wrap.append(table);
-      const photos = document.createElement("div");
-      photos.className = "source-photos";
-      for (const [name, caption] of r.photos) {
-        const fig = document.createElement("figure");
-        const img = document.createElement("img");
-        const figcaption = document.createElement("figcaption");
-        img.src = "exhibits/" + name;
-        img.alt = caption;
-        img.loading = "lazy";
-        figcaption.textContent = caption;
-        fig.append(img, figcaption);
-        photos.append(fig);
-      }
-      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
-    }
-    return d;
-  });
-}
-
-$("openRecords").replaceChildren(...buildRecordDetails(P.openRecords));
-
-// Build unlock widget by type ('pin', 'seed12', 'fax6')
-const widget = $("unlockWidget");
-if (P.unlockType === "seed12" || P.unlockType === "vault") {
-  const grid = document.createElement("div");
-  grid.className = P.unlockType === "vault" ? "seed-grid vault-grid" : "seed-grid";
-  const labels = P.unlockType === "vault" ? P.vaultSlots : Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, "0"));
-  labels.forEach((label, i) => {
-    const slot = document.createElement("label");
-    slot.className = "seed-slot";
-    const num = document.createElement("span");
-    num.textContent = label;
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "none";
-    inp.spellcheck = false;
-    inp.dataset.idx = String(i);
-    inp.placeholder = P.unlockType === "vault" ? "HF-0000" : P.ui.wordPlaceholder;
-    if (P.unlockType === "vault" && i === labels.length - 1) inp.placeholder = "MASTER-0000";
-    slot.append(num, inp);
-    grid.appendChild(slot);
-  });
-  widget.appendChild(grid);
-} else {
-  const inp = document.createElement("input");
-  inp.id = "codeInput";
-  inp.className = "pin-input";
-  inp.type = "text";
-  inp.required = true;
-  inp.autocomplete = "off";
-  inp.setAttribute("aria-label", P.gatePrompt);
-  if (/^[0-9]+$/.test(P.unlockCode)) inp.inputMode = "numeric";
-  inp.maxLength = P.unlockCode.length;
-  inp.placeholder = "•".repeat(P.unlockCode.length);
-  widget.appendChild(inp);
-}
-
-let isUnlocked = false;
-const openBanks = new Set();
-
-function finishUnlock() {
-  isUnlocked = true;
-  $("gateStatus").className = "status ok";
-  $("gateStatus").textContent = P.ui.unlockOk;
-  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-  $("unlockBtn").disabled = true;
-  $("sealedSection").hidden = false;
-  $("indictSection").hidden = false;
-  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-  renderQuestions();
-  $("phase3Title").focus();
-}
-
-function validateVault() {
-  const inputs = Array.from(widget.querySelectorAll("input"));
-  const expected = P.unlockCode.toUpperCase().split(" ");
-  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
-  if (provided.at(-1) !== expected.at(-1)) {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.vaultOuterError;
-    return;
-  }
-  const banks = ["A", "B", "C"];
-  for (const [i, bank] of banks.entries()) {
-    const start = i * 6;
-    const entries = provided.slice(start, start + 6);
-    if (entries.every((value, offset) => value === expected[start + offset])) {
-      openBanks.add(bank);
-      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
-    }
-  }
-  if (openBanks.size === banks.length) {
-    finishUnlock();
-    return;
-  }
-  if (openBanks.size > 0) {
-    inputs.at(-1).readOnly = true;
-    $("sealedSection").hidden = false;
-    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
-    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
-  }
-  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
-  $("gateStatus").textContent = openBanks.size
-    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
-    : P.ui.vaultBankError;
-}
-
-$("unlockForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (isUnlocked) return;
-  if (P.unlockType === "vault") {
-    validateVault();
-    return;
-  }
-  let candidate = "";
-  if (P.unlockType === "seed12") {
-    candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
-  } else {
-    candidate = $("codeInput").value.trim().toUpperCase();
-  }
-  if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    finishUnlock();
-  } else {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.unlockErr;
-  }
+gate.addEventListener('submit', async event => {
+  event.preventDefault();
+  const entered = gate.elements.credential.value;
+  const valid = await digest(data.words ? key(entered) : code(entered)) === data.key;
+  if (valid) document.querySelector('#closed').hidden = false;
+  status.textContent = valid ? data.good : data.bad;
 });
 
-function renderQuestions() {
-  const wrap = $("questionsWrap");
-  wrap.innerHTML = "";
-  P.questions.forEach((q, idx) => {
-    const lbl = document.createElement("label");
-    lbl.className = "q-lbl";
-    lbl.textContent = (idx + 1) + ". " + q.label;
-    const sel = document.createElement("select");
-    sel.required = true;
-    sel.dataset.qidx = String(idx);
-    sel.add(new Option(P.ui.selectPrompt, ""));
-    q.options.forEach(([val, txt]) => sel.add(new Option(txt, val)));
-    sel.addEventListener("change", () => {
-      $("indictStatus").textContent = "";
-      $("victoryBox").hidden = true;
-    });
-    lbl.appendChild(sel);
-    wrap.appendChild(lbl);
-  });
-}
-
-$("indictForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!isUnlocked) return;
-  const selects = Array.from($("questionsWrap").querySelectorAll("select"));
-  const allRight = selects.every((s, i) => s.value === P.questions[i].answer);
-  if (allRight) {
-    $("indictStatus").className = "status ok";
-    $("indictStatus").textContent = P.ui.indictOk;
-    $("solBody").textContent = P.solution;
-    $("halcyonBox").textContent = P.halcyonNote;
-    if (P.ctaText && P.ctaUrl) {
-      $("ctaLink").textContent = P.ctaText;
-      $("ctaLink").href = P.ctaUrl;
-      $("ctaLink").hidden = false;
-    }
-    $("victoryBox").hidden = false;
-  } else {
-    $("indictStatus").className = "status err";
-    $("indictStatus").textContent = P.ui.indictErr;
-    $("victoryBox").hidden = true;
+const views = JSON.parse(document.querySelector('#photo-recipes').textContent);
+const paper = new Map();
+const families = {
+  'Arial Bold.ttf': 'bold {size}px Arial, sans-serif',
+  'Arial.ttf': '{size}px Arial, sans-serif',
+  'Courier New.ttf': '{size}px "Courier New", monospace',
+  'Bradley Hand Bold.ttf': '{size}px "Bradley Hand", "Segoe Print", cursive'
+};
+function background(kind) {
+  if (!paper.has(kind)) {
+    paper.set(kind, new Promise((resolve, reject) => {
+      const texture = new Image();
+      texture.onload = () => resolve(texture);
+      texture.onerror = reject;
+      texture.src = '../../exhibit-media/' + kind + '.webp';
+    }));
   }
-});
-</script>
-</body>
-</html>
+  return paper.get(kind);
+}
+async function picture(node) {
+  if (node.dataset.rendered) return;
+  node.dataset.rendered = 'yes';
+  try {
+    const [kind, width, height, marks] = views[Number(node.dataset.photo)];
+    const preview = document.createElement('canvas');
+    preview.width = width;
+    preview.height = height;
+    const ctx = preview.getContext('2d');
+    ctx.drawImage(await background(kind), 0, 0, width, height);
+    for (const [type, x, y, line, typeface, size, color, bottom] of marks) {
+      if (type === 'l') {
+        ctx.beginPath(); ctx.moveTo(x, line); ctx.lineTo(y, line);
+        ctx.strokeStyle = '#70604c'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.textBaseline = bottom ? 'bottom' : 'top';
+        ctx.font = families[typeface].replace('{size}', size);
+        ctx.fillStyle = 'rgb(' + color.join(',') + ')';
+        ctx.fillText(line, x, y);
+      }
+    }
+    preview.toBlob(blob => {
+      const src = URL.createObjectURL(blob);
+      node.querySelector('a').href = src;
+      node.querySelector('img').src = src;
+    }, 'image/webp', 0.9);
+  } catch {
+    delete node.dataset.rendered;
+  }
+}
+document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
+  if (item.open) item.querySelectorAll('[data-photo]').forEach(picture);
+}));
+</script></body></html>

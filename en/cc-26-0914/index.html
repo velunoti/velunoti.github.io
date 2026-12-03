@@ -1,358 +1,99 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>FBI Sentinel · Dossier #CC-26-0914 — The 09:14 Fax: The Architect</title>
-<style>
-:root{--bg:#0b131d;--panel:#132030;--panel2:#192a3e;--ink:#f2eee6;--sub:#a6b6c5;--border:#364b61;--accent:#dfB46b;--highlight:#7dd3fc;--emerald:#10b981;--crimson:#ef4444}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The 09:14 Fax: The Architect · CC-26-0914</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#16263b 0%,#080e16 100%);color:var(--ink);font:1rem/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:3rem}
-header,main{max-width:56rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.4rem)}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid rgba(223,180,107,.45);background:rgba(6,10,16,.72)}
-.brand{display:flex;align-items:center;gap:.75rem}
-.seal{display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;width:2.65rem;height:2.65rem;flex-shrink:0;color:var(--accent);background:#101c2c;font:800 .8rem Georgia,serif}
-.brand strong{display:block;color:var(--accent);letter-spacing:.09em;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.brand small{display:block;color:var(--sub);font-size:.76rem}
-.badge-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--accent);border:1px solid rgba(223,180,107,.4);padding:.32rem .65rem;border-radius:999px;background:rgba(223,180,107,.09)}
-.case-banner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:#142438;padding:.58rem .85rem;border-radius:.38rem;margin:.4rem 0 1rem;letter-spacing:.06em}
-h1{font:clamp(1.75rem,5vw,2.65rem)/1.12 Georgia,serif;margin:.2rem 0 1.2rem;color:#fff}
-h2{font:700 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.6rem;margin:0 0 .85rem;letter-spacing:.03em}
-h3{font:700 1.18rem/1.3 Georgia,serif;margin:0 0 .6rem}
-p{margin:0 0 .75rem}
-section.panel{background:var(--panel);border:1px solid var(--border);border-radius:.55rem;padding:clamp(.95rem,3vw,1.45rem);margin-bottom:1.25rem;box-shadow:0 18px 42px rgba(0,0,0,.38)}
-details{border-top:1px solid rgba(255,255,255,.1);padding:.72rem 0}
-details:first-of-type{border-top:0;padding-top:.15rem}
-summary{cursor:pointer;font-weight:700;color:#fff}
-details p{color:var(--sub);margin:.58rem 0 0;font-size:.95rem;line-height:1.58;white-space:pre-line}
-.key{display:inline-block;min-width:4.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--highlight);font-size:.84rem}
-button,select,input{font:inherit}
-input,select{background:#09111a;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.38rem;padding:.58rem .7rem;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-select{width:100%;margin-top:.38rem}
-button.primary{background:var(--accent);color:#0b1017;border:0;border-radius:.42rem;padding:.68rem 1.25rem;font-weight:800;cursor:pointer;letter-spacing:.03em}
-button.primary:disabled{opacity:.55;cursor:default}
-.code-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.55rem}
-.pin-input{width:8.5rem;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.2rem;letter-spacing:.25em}
-.seed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.75rem 0 1rem}
-.seed-slot{display:flex;align-items:center;gap:.4rem;background:#09111a;border:1px solid var(--border);padding:.35rem .55rem;border-radius:.38rem}
-.seed-slot span{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--accent);min-width:1.4rem}
-.seed-slot input{border:0;background:transparent;padding:.2rem;width:100%;font-family:ui-monospace,monospace;font-size:.9rem;text-transform:lowercase}
-.vault-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
-.vault-grid .seed-slot{display:grid;gap:.25rem}
-.vault-grid input{text-transform:uppercase}
-.stack{display:grid;gap:.95rem}
-.q-lbl{display:block;font-weight:700;font-size:.95rem;color:#f8fafc}
-.status{min-height:1.5em;font-weight:700;margin:.7rem 0 0}
-.status.ok{color:#34d399}
-.status.err{color:#fca5a5}
-.solution-card{margin-top:1.1rem;background:linear-gradient(160deg,#0d281f 0%,#081712 100%);border:2px solid var(--emerald);border-radius:.65rem;padding:1.25rem}
-.halcyon-note{margin-top:1rem;padding:.95rem 1.05rem;border:1px dashed rgba(223,180,107,.75);border-radius:.48rem;background:rgba(223,180,107,.09);color:#fef3c7;font-size:.92rem;line-height:1.56}
-.cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
-.subtle{color:var(--sub);font-size:.92rem}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
+</style></head><body><main><header><p>CC-26-0914</p><h1>The 09:14 Fax: The Architect</h1></header><h2>Evidence archive</h2><details><summary><b>FAX-1</b> THERMAL FAX STRIPS · 1</summary><figure><a href="../../exhibit-media/353d0b42514150b1c1ce.webp" target="_blank" rel="noopener"><img src="../../exhibit-media/353d0b42514150b1c1ce.webp" alt="FAX-1 · THERMAL FAX STRIPS · 1" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>FAX-2</b> THERMAL FAX STRIPS · 2</summary><figure><a href="../../exhibit-media/eb4a8501c932fba85041.webp" target="_blank" rel="noopener"><img src="../../exhibit-media/eb4a8501c932fba85041.webp" alt="FAX-2 · THERMAL FAX STRIPS · 2" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>CC18-01</b> Posthumous Fax Service Order</summary><figure data-photo="0"><a target="_blank" rel="noopener"><img alt="CC18-01 · Posthumous Fax Service Order" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>CC18-02</b> Six Thermal Fax Originals · Intake Register</summary><figure data-photo="1"><a target="_blank" rel="noopener"><img alt="CC18-02 · Six Thermal Fax Originals · Intake Register" loading="lazy" width="1350" height="898"></a></figure></details><h2>Restricted exhibits</h2><form id="gate"><label for="credential">Route order · last digit of each fax number</label><input id="credential" name="credential" autocomplete="off" maxlength="300" required><button>Open archive</button></form><section id="closed" hidden><details><summary><b>CC18-03</b> Lead Seal Fragment and Issue Counterpart</summary><figure data-photo="2"><a target="_blank" rel="noopener"><img alt="CC18-03 · Lead Seal Fragment and Issue Counterpart" loading="lazy" width="1350" height="644"></a></figure></details><details><summary><b>CC18-04</b> Production record and assembly copy</summary><figure data-photo="3"><a target="_blank" rel="noopener"><img alt="CC18-04 · Production record and assembly copy" loading="lazy" width="1350" height="899"></a></figure></details></section><output id="gate-status" aria-live="polite"></output><script id="photo-recipes" type="application/json">[["hand",1534,1022,[["t",154,126,"Posthumous Fax Service Order","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Escrow Office · E-04 · Halden Estate File","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"Principal · Viktor Halden","Arial.ttf",37,[49,43,35],false],["t",154,288,"Order date · Oct 2026 · six prepaid transmissions.","Arial.ttf",37,[49,43,35],false],["t",154,344,"Trigger · Miriam Halden delivered proof of death and authority · Nov 21.","Arial.ttf",37,[49,43,35],false],["t",154,400,"Service schedule · Six mornings at 9:14 AM beginning the next day,","Arial.ttf",37,[49,43,35],false],["t",154,444,"weekends included.","Arial.ttf",37,[49,43,35],false],["t",154,500,"Payment / envelope custody · Avery Kent · separate receipt for six sealed","Arial.ttf",37,[49,43,35],false],["t",154,544,"envelopes.","Arial.ttf",37,[49,43,35],false],["t",154,868,"Intermediary — Halcyon · #HF-0914","Courier New.ttf",21,[76,68,52],true]]],["ledger",1536,1022,[["t",166,110,"Six Thermal Fax Originals · Intake Register","Arial Bold.ttf",45,[35,47,69],false],["t",166,162,"Marta Shaw / Avery Kent · D-01 · Nov 22–27, 2026","Courier New.ttf",23,[35,47,69],false],["l",166,1390,198],["t",166,216,"2026-11-22 · 09:14 · 47 · T-22","Courier New.ttf",37,[35,47,69],false],["t",166,272,"2026-11-23 · 09:14 · 52 · T-23","Courier New.ttf",37,[35,47,69],false],["t",166,328,"2026-11-24 · 09:14 · 26 · T-24","Courier New.ttf",37,[35,47,69],false],["t",166,384,"2026-11-25 · 09:14 · 94 · T-25","Courier New.ttf",37,[35,47,69],false],["t",166,440,"2026-11-26 · 09:14 · 83 · T-26","Courier New.ttf",37,[35,47,69],false],["t",166,496,"2026-11-27 · 09:14 · 11 · T-27","Courier New.ttf",37,[35,47,69],false]]],["ticket",1468,700,[["t",146,84,"Lead Seal Fragment and Issue Counterpart","Arial Bold.ttf",45,[49,43,35],false],["t",146,136,"Architectural Site Handoff · X-01 · Nov 21","Arial.ttf",23,[49,43,35],false],["l",146,1116,172],["t",146,190,"21:32 · V-7 · Lead seal V-7 with red silk · issued to Malik","Arial.ttf",37,[49,43,35],false],["t",146,234,"Vane · original signature.","Arial.ttf",37,[49,43,35],false],["t",146,290,"21:40–55 · E-02 · V and 7 legible on scene fragment. Red","Arial.ttf",37,[49,43,35],false],["t",146,334,"silk in the same evidence envelope.","Arial.ttf",37,[49,43,35],false],["t",146,390,"Return · V-7R · Returned half fits the scene piece across","Arial.ttf",37,[49,43,35],false],["t",146,434,"three irregular break points.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"Production record and assembly copy","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Halden Drawing Production · X-02 / X-03","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"Original drawing counterpart · Interior transfer corridor and altered","Arial.ttf",37,[49,43,35],false],["t",154,276,"payments level omitted from the municipal sheet.","Arial.ttf",37,[49,43,35],false],["t",154,332,"Change requester · Malik Vane · signed change order filed beside","Arial.ttf",37,[49,43,35],false],["t",154,376,"payment-linked substituted sheets.","Arial.ttf",37,[49,43,35],false],["t",154,432,"Joined route · 26 → 11 → 47 → 83 → 52 → 94.","Arial.ttf",37,[49,43,35],false],["t",154,488,"Entrance plate · Pillar Sector 09 · Blind Panel 14.","Arial.ttf",37,[49,43,35],false],["t",154,544,"Outer vault credential · MASTER-0914","Arial.ttf",37,[49,43,35],false]]]]</script></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const data = {"key":"940325900102c91c5c56c3e1a6df2da60f4c496f6f235ea9601edadb9825b9f5","bad":"The credential could not be verified.","good":"Exhibits available.","words":false};
+const gate = document.querySelector('#gate');
+const status = document.querySelector('#gate-status');
 
-.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
-.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
-.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
-.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
-.source-table th { color:#fae3bd; background:#243346; }
-.source-table tr:nth-child(even) td { background:#1b2a3b; }
-.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
-.source-photos figure { margin:0; }
-.source-photos img { display:block; width:100%; height:auto; }
-.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
-
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <div class="seal" aria-hidden="true">FBI</div>
-    <div>
-      <strong id="hdrAgency"></strong>
-      <small id="hdrSub"></small>
-    </div>
-  </div>
-  <div class="badge-id" id="hdrCase"></div>
-</header>
-<main>
-  <div class="case-banner" id="bannerText"></div>
-  <h1 id="caseTitle"></h1>
-
-  <section class="panel">
-    <h2 id="phase1Title"></h2>
-    <div id="openRecords"></div>
-  </section>
-
-  <section class="panel" id="gateSection">
-    <h2 id="phase2Title"></h2>
-    <p class="subtle" id="gatePrompt"></p>
-    <form id="unlockForm">
-      <div id="unlockWidget"></div>
-      <div class="code-row"><button type="submit" class="primary" id="unlockBtn"></button></div>
-    </form>
-    <p class="status" id="gateStatus" role="status"></p>
-  </section>
-
-  <section class="panel" id="sealedSection" hidden>
-    <h2 id="phase3Title" tabindex="-1"></h2>
-    <div id="sealedRecords"></div>
-  </section>
-
-  <section class="panel" id="indictSection" hidden>
-    <h2 id="phase4Title"></h2>
-    <p class="subtle" id="indictSub"></p>
-    <form id="indictForm" class="stack">
-      <div id="questionsWrap" class="stack"></div>
-      <div><button type="submit" class="primary" id="submitBtn"></button></div>
-    </form>
-    <p class="status" id="indictStatus" role="status"></p>
-    <div id="victoryBox" class="solution-card" hidden>
-      <h3 id="solHeading" style="color:#34d399"></h3>
-      <p id="solBody" style="color:#e2e8f0;white-space:pre-line"></p>
-      <div class="halcyon-note" id="halcyonBox"></div>
-      <a class="cta" id="ctaLink" target="_blank" rel="noopener" hidden></a>
-    </div>
-  </section>
-</main>
-<script id="payload" type="application/json">{"caseCode": "CC-26-0914", "title": "The 09:14 Fax: The Architect", "unlockType": "fax6", "unlockCode": "617324", "vaultSlots": [], "gatePrompt": "Join the strips from the ramp by matching the route heights. In that order, the final digit of each fax number forms the six-digit annex key.", "openRecords": [{"id": "CC18-01", "title": "Posthumous Fax Service Order", "issuer": "Escrow Office · E-04 · Halden Estate File", "body": "Office retained six signed envelopes on prepayment. Release was authorized by delivery of the representative’s paperwork.", "notes": "This order establishes the timed service. Plan order is reconstructed from matching route elevations.", "columns": ["FIELD", "SIGNED ORIGINAL"], "rows": [["Principal", "Viktor Halden"], ["Order date", "Oct 2026 · six prepaid transmissions."], ["Trigger", "Miriam Halden delivered proof of death and authority · Nov 21."], ["Service schedule", "Six mornings at 9:14 AM beginning the next day, weekends included."], ["Payment / envelope custody", "Avery Kent · separate receipt for six sealed envelopes."]], "photos": [], "bank": null}, {"id": "CC18-02", "title": "Six Thermal Fax Originals · Intake Register", "issuer": "Marta Shaw / Avery Kent · D-01 · Nov 22–27, 2026", "body": "Arrival order is below. FAX-1 and FAX-2 present originals in filing order.", "notes": "Assembly line · Ramp → ____ → ____ → ____ → ____ → ____. Record matched edge heights and final digits separately.", "columns": ["DATE", "TIME", "FAX NO.", "INTAKE SEAL"], "rows": [["2026-11-22", "09:14", "47", "T-22"], ["2026-11-23", "09:14", "52", "T-23"], ["2026-11-24", "09:14", "26", "T-24"], ["2026-11-25", "09:14", "94", "T-25"], ["2026-11-26", "09:14", "83", "T-26"], ["2026-11-27", "09:14", "11", "T-27"]], "photos": [], "bank": null}, {"id": "D-01", "title": "Six-fax intake receipt", "body": "November 22–27, 2026 · all six arrivals at 9:14 AM. Signed Marta Shaw for receipt and A. Kent for custody."}, {"id": "D-02", "title": "Architectural escrow register", "body": "Halcyon Fiduciary & Escrow #HF-0914. Halden included the project release authority in his estate papers."}, {"id": "E-03", "title": "Fax plate · edge index", "body": "Start at the ramp. Strip edge heights: 83, 39→16; 26, 19→31; 94, 25→12; 11, 31→07; 52, 16→25; 47, 07→39. Trace each strip left to right."}, {"id": "E-04", "title": "Fax service order", "body": "Halden prepaid for six prepared faxes to go out at 9:14 each morning, beginning the day after his estate representative delivered proof of death. The signed order includes weekends."}, {"id": "E-05", "title": "Interior door schedule", "body": "Read the entrance axis in two parts: pillar sector followed by blind panel. Six properly joined strips index the sealed drawing sheet."}, {"id": "E-06", "title": "Fragment of numbered seal", "body": "Two characters survive on the scene fragment: V and 7. A length of red silk lies beside it. Original shift tags are retained in escrow."}], "sealedRecords": [{"id": "CC18-03", "title": "Lead Seal Fragment and Issue Counterpart", "issuer": "Architectural Site Handoff · X-01 · Nov 21", "body": "Scene fragment compared independently against the issue counterfoil and returned half.", "notes": "Serial, signature, and physical fit are separately recorded.", "columns": ["TIME", "RECORD", "ENTRY / OBSERVATION"], "rows": [["21:32", "V-7", "Lead seal V-7 with red silk · issued to Malik Vane · original signature."], ["21:40–55", "E-02", "V and 7 legible on scene fragment. Red silk in the same evidence envelope."], ["Return", "V-7R", "Returned half fits the scene piece across three irregular break points."]], "photos": [], "bank": null}, {"id": "CC18-04", "title": "Architect’s Drawing Production Card and Joined Plate", "issuer": "Halden Drawing Production · X-02 / X-03 · #HF-0914", "body": "Production fields for the original plans. Lower fax counterpart reconstructed by matching route elevations.", "notes": "The joined plate establishes the outer vault credential. Drawer receipts use their individual escrow references in the bonus dossier.", "columns": ["FIELD", "AS RECORDED"], "rows": [["Original drawing counterpart", "Interior transfer corridor and altered payments level omitted from the municipal sheet."], ["Change requester", "Malik Vane · signed change order filed beside payment-linked substituted sheets."], ["Joined route", "26 → 11 → 47 → 83 → 52 → 94."], ["Entrance plate", "Pillar Sector 09 · Blind Panel 14."], ["Outer vault credential", "MASTER-0914"]], "photos": [], "bank": null}, {"id": "X-01", "title": "Site issue card", "body": "Lead seal V-7 on red silk was signed out to Malik Vane at 9:32 PM on November 21. The returned half physically fits the scene fragment."}, {"id": "X-02", "title": "Halden’s return memorandum", "body": "Halden planned to surrender the original drawings that concealed the payments. His handwritten memorandum compares Vane’s signed request with the doctored floor plans. A notice was due the following morning."}, {"id": "X-03", "title": "Joined plate · vault corridor", "body": "West parking → service stair → Pillar Sector 09 → Blind Panel 14 → transfer corridor → Master Archive Vault. The outer credential on the bench plate is MASTER-0914. The inner drawers use their separate escrow references."}], "questions": [{"label": "Which strip follows the parking ramp?", "options": [["option-1", "83"], ["option-2", "52"], ["verified", "11"]], "answer": "verified"}, {"label": "What is the entrance pillar sector?", "options": [["verified", "09"], ["option-1", "14"], ["option-2", "26"]], "answer": "verified"}, {"label": "What is the blind panel number?", "options": [["option-2", "52"], ["verified", "14"], ["option-1", "09"]], "answer": "verified"}, {"label": "Who signed out the matching half of the scene seal?", "options": [["option-1", "Avery Kent"], ["option-2", "Dorian Pike"], ["verified", "Malik Vane"]], "answer": "verified"}, {"label": "What was Halden preparing to turn over?", "options": [["verified", "The original drawings that concealed the payments"], ["option-1", "The six fax receipts"], ["option-2", "Estate authorization"]], "answer": "verified"}], "solution": "Halden’s route runs through strips 26, 11, 47, 83, 52, and 94. The 9:14 delivery time confirms Pillar Sector 09 and Blind Panel 14. The matching fracture in seal V-7 places Malik Vane in the struggle. Halden was about to turn over Vane’s signed orders for doctored drawings. The joined plan gives the outer archive credential: MASTER-0914.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-0914 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #CC-26-0914", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#CC-26-0914)"}}</script>
-<script>
-"use strict";
-const P = JSON.parse(document.getElementById("payload").textContent);
-const $ = id => document.getElementById(id);
-
-$("hdrAgency").textContent = P.ui.hdrAgency;
-$("hdrSub").textContent = P.ui.hdrSub;
-$("hdrCase").textContent = P.caseCode;
-$("bannerText").textContent = P.ui.banner;
-$("caseTitle").textContent = P.title;
-$("phase1Title").textContent = P.ui.phase1;
-$("phase2Title").textContent = P.ui.phase2;
-$("gatePrompt").textContent = P.gatePrompt;
-$("unlockBtn").textContent = P.ui.unlockBtn;
-$("phase3Title").textContent = P.ui.phase3;
-$("phase4Title").textContent = P.ui.phase4;
-$("indictSub").textContent = P.ui.indictSub;
-$("submitBtn").textContent = P.ui.submitBtn;
-$("solHeading").textContent = P.ui.solHeading;
-
-function buildRecordDetails(items) {
-  return items.map(r => {
-    const d = document.createElement("details");
-    const s = document.createElement("summary");
-    const k = document.createElement("span");
-    k.className = "key";
-    k.textContent = r.id;
-    s.append(k, r.title);
-    const p = document.createElement("p");
-    p.textContent = r.body;
-    d.append(s, p);
-    if (r.columns) {
-      const meta = document.createElement("p");
-      meta.className = "source-meta";
-      meta.textContent = r.issuer;
-      const notes = document.createElement("p");
-      notes.textContent = r.notes;
-      const wrap = document.createElement("div");
-      wrap.className = "source-wrap";
-      const table = document.createElement("table");
-      table.className = "source-table";
-      const thead = document.createElement("thead");
-      const tbody = document.createElement("tbody");
-      const headings = document.createElement("tr");
-      for (const label of r.columns) {
-        const th = document.createElement("th");
-        th.scope = "col";
-        th.textContent = label;
-        headings.append(th);
-      }
-      thead.append(headings);
-      for (const values of r.rows) {
-        const line = document.createElement("tr");
-        for (const value of values) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          line.append(cell);
-        }
-        tbody.append(line);
-      }
-      table.append(thead, tbody);
-      wrap.append(table);
-      const photos = document.createElement("div");
-      photos.className = "source-photos";
-      for (const [name, caption] of r.photos) {
-        const fig = document.createElement("figure");
-        const img = document.createElement("img");
-        const figcaption = document.createElement("figcaption");
-        img.src = "exhibits/" + name;
-        img.alt = caption;
-        img.loading = "lazy";
-        figcaption.textContent = caption;
-        fig.append(img, figcaption);
-        photos.append(fig);
-      }
-      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
-    }
-    return d;
-  });
-}
-
-$("openRecords").replaceChildren(...buildRecordDetails(P.openRecords));
-
-// Build unlock widget by type ('pin', 'seed12', 'fax6')
-const widget = $("unlockWidget");
-if (P.unlockType === "seed12" || P.unlockType === "vault") {
-  const grid = document.createElement("div");
-  grid.className = P.unlockType === "vault" ? "seed-grid vault-grid" : "seed-grid";
-  const labels = P.unlockType === "vault" ? P.vaultSlots : Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, "0"));
-  labels.forEach((label, i) => {
-    const slot = document.createElement("label");
-    slot.className = "seed-slot";
-    const num = document.createElement("span");
-    num.textContent = label;
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "none";
-    inp.spellcheck = false;
-    inp.dataset.idx = String(i);
-    inp.placeholder = P.unlockType === "vault" ? "HF-0000" : P.ui.wordPlaceholder;
-    if (P.unlockType === "vault" && i === labels.length - 1) inp.placeholder = "MASTER-0000";
-    slot.append(num, inp);
-    grid.appendChild(slot);
-  });
-  widget.appendChild(grid);
-} else {
-  const inp = document.createElement("input");
-  inp.id = "codeInput";
-  inp.className = "pin-input";
-  inp.type = "text";
-  inp.required = true;
-  inp.autocomplete = "off";
-  inp.setAttribute("aria-label", P.gatePrompt);
-  if (/^[0-9]+$/.test(P.unlockCode)) inp.inputMode = "numeric";
-  inp.maxLength = P.unlockCode.length;
-  inp.placeholder = "•".repeat(P.unlockCode.length);
-  widget.appendChild(inp);
-}
-
-let isUnlocked = false;
-const openBanks = new Set();
-
-function finishUnlock() {
-  isUnlocked = true;
-  $("gateStatus").className = "status ok";
-  $("gateStatus").textContent = P.ui.unlockOk;
-  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-  $("unlockBtn").disabled = true;
-  $("sealedSection").hidden = false;
-  $("indictSection").hidden = false;
-  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-  renderQuestions();
-  $("phase3Title").focus();
-}
-
-function validateVault() {
-  const inputs = Array.from(widget.querySelectorAll("input"));
-  const expected = P.unlockCode.toUpperCase().split(" ");
-  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
-  if (provided.at(-1) !== expected.at(-1)) {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.vaultOuterError;
-    return;
-  }
-  const banks = ["A", "B", "C"];
-  for (const [i, bank] of banks.entries()) {
-    const start = i * 6;
-    const entries = provided.slice(start, start + 6);
-    if (entries.every((value, offset) => value === expected[start + offset])) {
-      openBanks.add(bank);
-      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
-    }
-  }
-  if (openBanks.size === banks.length) {
-    finishUnlock();
-    return;
-  }
-  if (openBanks.size > 0) {
-    inputs.at(-1).readOnly = true;
-    $("sealedSection").hidden = false;
-    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
-    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
-  }
-  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
-  $("gateStatus").textContent = openBanks.size
-    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
-    : P.ui.vaultBankError;
-}
-
-$("unlockForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (isUnlocked) return;
-  if (P.unlockType === "vault") {
-    validateVault();
-    return;
-  }
-  let candidate = "";
-  if (P.unlockType === "seed12") {
-    candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
-  } else {
-    candidate = $("codeInput").value.trim().toUpperCase();
-  }
-  if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    finishUnlock();
-  } else {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.unlockErr;
-  }
+gate.addEventListener('submit', async event => {
+  event.preventDefault();
+  const entered = gate.elements.credential.value;
+  const valid = await digest(data.words ? key(entered) : code(entered)) === data.key;
+  if (valid) document.querySelector('#closed').hidden = false;
+  status.textContent = valid ? data.good : data.bad;
 });
 
-function renderQuestions() {
-  const wrap = $("questionsWrap");
-  wrap.innerHTML = "";
-  P.questions.forEach((q, idx) => {
-    const lbl = document.createElement("label");
-    lbl.className = "q-lbl";
-    lbl.textContent = (idx + 1) + ". " + q.label;
-    const sel = document.createElement("select");
-    sel.required = true;
-    sel.dataset.qidx = String(idx);
-    sel.add(new Option(P.ui.selectPrompt, ""));
-    q.options.forEach(([val, txt]) => sel.add(new Option(txt, val)));
-    sel.addEventListener("change", () => {
-      $("indictStatus").textContent = "";
-      $("victoryBox").hidden = true;
-    });
-    lbl.appendChild(sel);
-    wrap.appendChild(lbl);
-  });
-}
-
-$("indictForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!isUnlocked) return;
-  const selects = Array.from($("questionsWrap").querySelectorAll("select"));
-  const allRight = selects.every((s, i) => s.value === P.questions[i].answer);
-  if (allRight) {
-    $("indictStatus").className = "status ok";
-    $("indictStatus").textContent = P.ui.indictOk;
-    $("solBody").textContent = P.solution;
-    $("halcyonBox").textContent = P.halcyonNote;
-    if (P.ctaText && P.ctaUrl) {
-      $("ctaLink").textContent = P.ctaText;
-      $("ctaLink").href = P.ctaUrl;
-      $("ctaLink").hidden = false;
-    }
-    $("victoryBox").hidden = false;
-  } else {
-    $("indictStatus").className = "status err";
-    $("indictStatus").textContent = P.ui.indictErr;
-    $("victoryBox").hidden = true;
+const views = JSON.parse(document.querySelector('#photo-recipes').textContent);
+const paper = new Map();
+const families = {
+  'Arial Bold.ttf': 'bold {size}px Arial, sans-serif',
+  'Arial.ttf': '{size}px Arial, sans-serif',
+  'Courier New.ttf': '{size}px "Courier New", monospace',
+  'Bradley Hand Bold.ttf': '{size}px "Bradley Hand", "Segoe Print", cursive'
+};
+function background(kind) {
+  if (!paper.has(kind)) {
+    paper.set(kind, new Promise((resolve, reject) => {
+      const texture = new Image();
+      texture.onload = () => resolve(texture);
+      texture.onerror = reject;
+      texture.src = '../../exhibit-media/' + kind + '.webp';
+    }));
   }
-});
-</script>
-</body>
-</html>
+  return paper.get(kind);
+}
+async function picture(node) {
+  if (node.dataset.rendered) return;
+  node.dataset.rendered = 'yes';
+  try {
+    const [kind, width, height, marks] = views[Number(node.dataset.photo)];
+    const preview = document.createElement('canvas');
+    preview.width = width;
+    preview.height = height;
+    const ctx = preview.getContext('2d');
+    ctx.drawImage(await background(kind), 0, 0, width, height);
+    for (const [type, x, y, line, typeface, size, color, bottom] of marks) {
+      if (type === 'l') {
+        ctx.beginPath(); ctx.moveTo(x, line); ctx.lineTo(y, line);
+        ctx.strokeStyle = '#70604c'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.textBaseline = bottom ? 'bottom' : 'top';
+        ctx.font = families[typeface].replace('{size}', size);
+        ctx.fillStyle = 'rgb(' + color.join(',') + ')';
+        ctx.fillText(line, x, y);
+      }
+    }
+    preview.toBlob(blob => {
+      const src = URL.createObjectURL(blob);
+      node.querySelector('a').href = src;
+      node.querySelector('img').src = src;
+    }, 'image/webp', 0.9);
+  } catch {
+    delete node.dataset.rendered;
+  }
+}
+document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
+  if (item.open) item.querySelectorAll('[data-photo]').forEach(picture);
+}));
+</script></body></html>

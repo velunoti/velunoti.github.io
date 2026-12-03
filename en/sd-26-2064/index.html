@@ -1,358 +1,99 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>FBI Sentinel · Dossier #SD-26-2064 — The Feb 14 Express: Berth 6</title>
-<style>
-:root{--bg:#0b131d;--panel:#132030;--panel2:#192a3e;--ink:#f2eee6;--sub:#a6b6c5;--border:#364b61;--accent:#dfB46b;--highlight:#7dd3fc;--emerald:#10b981;--crimson:#ef4444}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Feb 14 Express: Berth 6 · SD-26-2064</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#16263b 0%,#080e16 100%);color:var(--ink);font:1rem/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:3rem}
-header,main{max-width:56rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.4rem)}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid rgba(223,180,107,.45);background:rgba(6,10,16,.72)}
-.brand{display:flex;align-items:center;gap:.75rem}
-.seal{display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;width:2.65rem;height:2.65rem;flex-shrink:0;color:var(--accent);background:#101c2c;font:800 .8rem Georgia,serif}
-.brand strong{display:block;color:var(--accent);letter-spacing:.09em;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.brand small{display:block;color:var(--sub);font-size:.76rem}
-.badge-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--accent);border:1px solid rgba(223,180,107,.4);padding:.32rem .65rem;border-radius:999px;background:rgba(223,180,107,.09)}
-.case-banner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:#142438;padding:.58rem .85rem;border-radius:.38rem;margin:.4rem 0 1rem;letter-spacing:.06em}
-h1{font:clamp(1.75rem,5vw,2.65rem)/1.12 Georgia,serif;margin:.2rem 0 1.2rem;color:#fff}
-h2{font:700 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.6rem;margin:0 0 .85rem;letter-spacing:.03em}
-h3{font:700 1.18rem/1.3 Georgia,serif;margin:0 0 .6rem}
-p{margin:0 0 .75rem}
-section.panel{background:var(--panel);border:1px solid var(--border);border-radius:.55rem;padding:clamp(.95rem,3vw,1.45rem);margin-bottom:1.25rem;box-shadow:0 18px 42px rgba(0,0,0,.38)}
-details{border-top:1px solid rgba(255,255,255,.1);padding:.72rem 0}
-details:first-of-type{border-top:0;padding-top:.15rem}
-summary{cursor:pointer;font-weight:700;color:#fff}
-details p{color:var(--sub);margin:.58rem 0 0;font-size:.95rem;line-height:1.58;white-space:pre-line}
-.key{display:inline-block;min-width:4.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--highlight);font-size:.84rem}
-button,select,input{font:inherit}
-input,select{background:#09111a;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.38rem;padding:.58rem .7rem;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-select{width:100%;margin-top:.38rem}
-button.primary{background:var(--accent);color:#0b1017;border:0;border-radius:.42rem;padding:.68rem 1.25rem;font-weight:800;cursor:pointer;letter-spacing:.03em}
-button.primary:disabled{opacity:.55;cursor:default}
-.code-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.55rem}
-.pin-input{width:8.5rem;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.2rem;letter-spacing:.25em}
-.seed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.75rem 0 1rem}
-.seed-slot{display:flex;align-items:center;gap:.4rem;background:#09111a;border:1px solid var(--border);padding:.35rem .55rem;border-radius:.38rem}
-.seed-slot span{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--accent);min-width:1.4rem}
-.seed-slot input{border:0;background:transparent;padding:.2rem;width:100%;font-family:ui-monospace,monospace;font-size:.9rem;text-transform:lowercase}
-.vault-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
-.vault-grid .seed-slot{display:grid;gap:.25rem}
-.vault-grid input{text-transform:uppercase}
-.stack{display:grid;gap:.95rem}
-.q-lbl{display:block;font-weight:700;font-size:.95rem;color:#f8fafc}
-.status{min-height:1.5em;font-weight:700;margin:.7rem 0 0}
-.status.ok{color:#34d399}
-.status.err{color:#fca5a5}
-.solution-card{margin-top:1.1rem;background:linear-gradient(160deg,#0d281f 0%,#081712 100%);border:2px solid var(--emerald);border-radius:.65rem;padding:1.25rem}
-.halcyon-note{margin-top:1rem;padding:.95rem 1.05rem;border:1px dashed rgba(223,180,107,.75);border-radius:.48rem;background:rgba(223,180,107,.09);color:#fef3c7;font-size:.92rem;line-height:1.56}
-.cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
-.subtle{color:var(--sub);font-size:.92rem}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
+</style></head><body><main><header><p>SD-26-2064</p><h1>The Feb 14 Express: Berth 6</h1></header><h2>Evidence archive</h2><details><summary><b>SD05-01</b> Dining Car POS Slip and Terminal Setting</summary><figure data-photo="0"><a target="_blank" rel="noopener"><img alt="SD05-01 · Dining Car POS Slip and Terminal Setting" loading="lazy" width="640" height="1020"></a></figure></details><details><summary><b>SD05-02</b> Conductor’s Punch Tally</summary><figure data-photo="1"><a target="_blank" rel="noopener"><img alt="SD05-02 · Conductor’s Punch Tally" loading="lazy" width="1350" height="898"></a></figure></details><h2>Restricted exhibits</h2><form id="gate"><label for="credential">Berth · minute on POS timestamp</label><input id="credential" name="credential" autocomplete="off" maxlength="300" required><button>Open archive</button></form><section id="closed" hidden><details><summary><b>SD05-03</b> Signed Service Handoff and Latch Inspection</summary><figure data-photo="2"><a target="_blank" rel="noopener"><img alt="SD05-03 · Signed Service Handoff and Latch Inspection" loading="lazy" width="1350" height="644"></a></figure><figure data-photo="3"><a target="_blank" rel="noopener"><img alt="SD05-03 · Signed Service Handoff and Latch Inspection / 2" loading="lazy" width="1350" height="899"></a></figure></details><details><summary><b>SD05-04</b> Mediation Production Packet</summary><figure data-photo="4"><a target="_blank" rel="noopener"><img alt="SD05-04 · Mediation Production Packet" loading="lazy" width="1350" height="899"></a></figure></details></section><output id="gate-status" aria-live="polite"></output><script id="photo-recipes" type="application/json">[["thermal",640,1020,[["t",110,210,"Dining Car POS Slip and","Arial Bold.ttf",34,[49,43,35],false],["t",110,251,"Terminal Setting","Arial Bold.ttf",34,[49,43,35],false],["t",110,292,"Night Crest · terminal DC-03 ·","Courier New.ttf",23,[49,43,35],false],["t",110,321,"Feb 14, 2026","Courier New.ttf",23,[49,43,35],false],["l",110,550,357],["t",110,375,"Terminal · DC-03 · EST","Courier New.ttf",32,[49,43,35],false],["t",110,423,"Printed timestamp ·","Courier New.ttf",32,[49,43,35],false],["t",110,461,"02/14/2026 · 22:14 EST","Courier New.ttf",32,[49,43,35],false],["t",110,509,"Order · Hot drink ·","Courier New.ttf",32,[49,43,35],false],["t",110,547,"berth 06 · tray 06.","Courier New.ttf",32,[49,43,35],false],["t",110,595,"Signed handoff original","Courier New.ttf",32,[49,43,35],false],["t",110,633,"· Original under seal","Courier New.ttf",32,[49,43,35],false],["t",110,671,"with X-01. Upper carbon","Courier New.ttf",32,[49,43,35],false],["t",110,709,"omits receiver field.","Courier New.ttf",32,[49,43,35],false],["t",110,757,"Run tag · State and","Courier New.ttf",32,[49,43,35],false],["t",110,795,"time-zone line crossed","Courier New.ttf",32,[49,43,35],false],["t",110,833,"at 9:02 PM CST.","Courier New.ttf",32,[49,43,35],false]]],["ledger",1536,1022,[["t",166,110,"Conductor’s Punch Tally","Arial Bold.ttf",45,[35,47,69],false],["t",166,162,"Conductor Perry Holt · car rounds · Feb 14, 2026","Courier New.ttf",23,[35,47,69],false],["l",166,1390,198],["t",166,216,"21:08 · Ira Durham · Car A passage · ticket 312.","Courier New.ttf",37,[35,47,69],false],["t",166,272,"21:12 · Lena Merrick · Lounge, seat 8 · ticket 118.","Courier New.ttf",37,[35,47,69],false],["t",166,328,"21:15 · Silas Pike · Corridor outside berth 6 · ticket","Courier New.ttf",37,[35,47,69],false],["t",166,372,"440.","Courier New.ttf",37,[35,47,69],false],["t",166,428,"21:16 · Leo Merrick · Seen up and responsive at the","Courier New.ttf",37,[35,47,69],false],["t",166,472,"berth threshold. Guest card initialed.","Courier New.ttf",37,[35,47,69],false]]],["ticket",1468,700,[["t",146,84,"Signed Service Handoff and Latch Inspection","Arial Bold.ttf",45,[49,43,35],false],["t",146,136,"Night Crest Joint Review · X-01 / E-01","Arial.ttf",23,[49,43,35],false],["l",146,1116,172],["t",146,190,"21:14 CST · X-01 · Tray 06 · S. Pike signature · handed","Arial.ttf",37,[49,43,35],false],["t",146,234,"off by steward T. Grant.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"Signed Service Handoff and Latch Inspection","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Night Crest Joint Review · X-01 / E-01","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"21:16 CST · SD05-02 · Merrick seen at the threshold; door closes from","Arial.ttf",37,[49,43,35],false],["t",154,276,"inside.","Arial.ttf",37,[49,43,35],false],["t",154,332,"06:14 CST · E-01 · Conductor and attendant used emergency release;","Arial.ttf",37,[49,43,35],false],["t",154,376,"interior latch was engaged and functional.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"Mediation Production Packet","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Insurer’s Production Desk · X-02 · Feb 15, 2026","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"M-18 · First loss claim · Pike’s company · Jan 21 · same attached invoice.","Arial.ttf",37,[49,43,35],false],["t",154,288,"M-21 · Second loss claim · Pike’s company · Feb 3 · altered date, same","Arial.ttf",37,[49,43,35],false],["t",154,332,"delivery line.","Arial.ttf",37,[49,43,35],false],["t",154,388,"M-22 · Production notice · Leo Merrick · original claims and signature","Arial.ttf",37,[49,43,35],false],["t",154,432,"comparison.","Arial.ttf",37,[49,43,35],false],["t",154,868,"Intermediary — Halcyon · #HF-0214","Courier New.ttf",21,[76,68,52],true]]]]</script></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const data = {"key":"d1913a47aec9a99a549e8d075b5118abcabd8e8599d6fbbdb67785a5c31d9b03","bad":"The credential could not be verified.","good":"Exhibits available.","words":false};
+const gate = document.querySelector('#gate');
+const status = document.querySelector('#gate-status');
 
-.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
-.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
-.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
-.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
-.source-table th { color:#fae3bd; background:#243346; }
-.source-table tr:nth-child(even) td { background:#1b2a3b; }
-.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
-.source-photos figure { margin:0; }
-.source-photos img { display:block; width:100%; height:auto; }
-.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
-
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <div class="seal" aria-hidden="true">FBI</div>
-    <div>
-      <strong id="hdrAgency"></strong>
-      <small id="hdrSub"></small>
-    </div>
-  </div>
-  <div class="badge-id" id="hdrCase"></div>
-</header>
-<main>
-  <div class="case-banner" id="bannerText"></div>
-  <h1 id="caseTitle"></h1>
-
-  <section class="panel">
-    <h2 id="phase1Title"></h2>
-    <div id="openRecords"></div>
-  </section>
-
-  <section class="panel" id="gateSection">
-    <h2 id="phase2Title"></h2>
-    <p class="subtle" id="gatePrompt"></p>
-    <form id="unlockForm">
-      <div id="unlockWidget"></div>
-      <div class="code-row"><button type="submit" class="primary" id="unlockBtn"></button></div>
-    </form>
-    <p class="status" id="gateStatus" role="status"></p>
-  </section>
-
-  <section class="panel" id="sealedSection" hidden>
-    <h2 id="phase3Title" tabindex="-1"></h2>
-    <div id="sealedRecords"></div>
-  </section>
-
-  <section class="panel" id="indictSection" hidden>
-    <h2 id="phase4Title"></h2>
-    <p class="subtle" id="indictSub"></p>
-    <form id="indictForm" class="stack">
-      <div id="questionsWrap" class="stack"></div>
-      <div><button type="submit" class="primary" id="submitBtn"></button></div>
-    </form>
-    <p class="status" id="indictStatus" role="status"></p>
-    <div id="victoryBox" class="solution-card" hidden>
-      <h3 id="solHeading" style="color:#34d399"></h3>
-      <p id="solBody" style="color:#e2e8f0;white-space:pre-line"></p>
-      <div class="halcyon-note" id="halcyonBox"></div>
-      <a class="cta" id="ctaLink" target="_blank" rel="noopener" hidden></a>
-    </div>
-  </section>
-</main>
-<script id="payload" type="application/json">{"caseCode": "SD-26-2064", "title": "The Feb 14 Express: Berth 6", "unlockType": "pin", "unlockCode": "0614", "vaultSlots": [], "gatePrompt": "Use the two-digit berth number followed by the two digits of the POS minutes.", "openRecords": [{"id": "SD05-01", "title": "Dining Car POS Slip and Terminal Setting", "issuer": "Night Crest · terminal DC-03 · Feb 14, 2026", "body": "The carbon was collected from the berth with the tray papers. The run tag identifies the terminal’s fixed zone.", "notes": "The terminal remained on EST. Passenger watch times are separate statements.", "columns": ["FIELD", "ENTRY IN ORIGINAL"], "rows": [["Terminal", "DC-03 · EST"], ["Printed timestamp", "02/14/2026 · 22:14 EST"], ["Order", "Hot drink · berth 06 · tray 06."], ["Signed handoff original", "Original under seal with X-01. Upper carbon omits receiver field."], ["Run tag", "State and time-zone line crossed at 9:02 PM CST."]], "photos": [], "bank": null}, {"id": "SD05-02", "title": "Conductor’s Punch Tally", "issuer": "Conductor Perry Holt · car rounds · Feb 14, 2026", "body": "All rows after the crossing are CST. Each slip carries the conductor’s distinctive punch.", "notes": "The date stamp applies to the night’s route. The morning discovery is recorded on the next sheet.", "columns": ["TIME", "NAME", "OBSERVATION / ENTRY"], "rows": [["21:08", "Ira Durham", "Car A passage · ticket 312."], ["21:12", "Lena Merrick", "Lounge, seat 8 · ticket 118."], ["21:15", "Silas Pike", "Corridor outside berth 6 · ticket 440."], ["21:16", "Leo Merrick", "Seen up and responsive at the berth threshold. Guest card initialed."]], "photos": [], "bank": null}, {"id": "D-01", "title": "State-line run sheet", "body": "February 14: crossed the line at 9:02 PM CST. The conductor switched to Central. The dining-car terminal stayed on EST."}, {"id": "D-02", "title": "Rail policy escrow", "body": "Halcyon Fiduciary & Escrow #HF-0214. Merrick’s mediation file was due to reach the insurer in the morning."}, {"id": "E-03", "title": "Dining-car POS copy", "body": "10:14 PM EST · tray 6 · hot drink · release to runner. The check was printed at the dining-car exit."}, {"id": "E-04", "title": "Conductor’s punch tally", "body": "9:08 PM CST: Durham, car A; 9:12: Lena, lounge; 9:15: Pike, corridor outside Berth 6."}, {"id": "E-05", "title": "Terminal setup tag", "body": "February maintenance tag: house time EST; subtract one hour for CST. Tag 420."}, {"id": "E-06", "title": "Tray return card", "body": "Annex index uses the berth number as two digits and the receipt minutes as two digits. The time-zone conversion leaves the minutes intact."}, {"id": "EX-05", "title": "Eastern terminal", "body": "22:14 EST"}, {"id": "EX-05", "title": "Conductor’s tally · Central", "body": "21:08 / 21:12 / 21:15"}, {"id": "EX-05", "title": "Reconciliation line", "body": "POS equivalent CST: ____   Signed out to: ____"}], "sealedRecords": [{"id": "SD05-03", "title": "Signed Service Handoff and Latch Inspection", "issuer": "Night Crest Joint Review · X-01 / E-01", "body": "The steward’s retained duplicate and the conductor’s scene note were indexed to the same tray.", "notes": "The tray handoff and morning condition of the latch belong to different times.", "columns": ["TIME", "SOURCE", "OBSERVATION / ENTRY"], "rows": [["21:14 CST", "X-01", "Tray 06 · S. Pike signature · handed off by steward T. Grant."], ["21:16 CST", "SD05-02", "Merrick seen at the threshold; door closes from inside."], ["06:14 CST", "E-01", "Conductor and attendant used emergency release; interior latch was engaged and functional."], ["Sample", "X-03", "Cup and tray card comparison shows corresponding transfer trace."]], "photos": [], "bank": null}, {"id": "SD05-04", "title": "Mediation Production Packet", "issuer": "Insurer’s Production Desk · X-02 · Feb 15, 2026", "body": "Three items from counsel’s sealed packet, scheduled for the 9:00 AM conference.", "notes": "Counsel’s counterpart preserves the delivery date and mediator’s signature.", "columns": ["ITEM", "ORIGINAL RECORD", "OBSERVATION / ENTRY"], "rows": [["M-18", "First loss claim", "Pike’s company · Jan 21 · same attached invoice."], ["M-21", "Second loss claim", "Pike’s company · Feb 3 · altered date, same delivery line."], ["M-22", "Production notice", "Leo Merrick · original claims and signature comparison · #HF-0214."]], "photos": [], "bank": null}, {"id": "X-01", "title": "Steward’s duplicate chit", "body": "S. Pike signed out tray 6 at 9:14 PM CST for Leo Merrick. Pike’s signature and the conductor’s punch mark appear on the same tray slip."}, {"id": "X-02", "title": "Mediator’s envelope", "body": "Merrick had collected originals of two fraudulent claims filed for Pike’s company. The insurance exhibits were due to be disclosed at 9:00 AM."}, {"id": "X-03", "title": "Tray and cup contact report", "body": "Merrick’s cup and Pike’s carbon handoff card carried matching trace material. The steward identified Pike when shown his distinctive watch."}], "questions": [{"label": "What is 10:14 PM Eastern in Central time?", "options": [["option-1", "22:14"], ["option-2", "23:14"], ["verified", "21:14"]], "answer": "verified"}, {"label": "Where did the conductor mark Pike?", "options": [["verified", "Corridor outside Berth 6"], ["option-1", "Lounge"], ["option-2", "Car A"]], "answer": "verified"}, {"label": "Who signed out the tray?", "options": [["option-2", "Ira Durham"], ["verified", "Silas Pike"], ["option-1", "Lena Merrick"]], "answer": "verified"}, {"label": "Which document carries his signature?", "options": [["option-1", "Policy heading"], ["option-2", "Berth plan"], ["verified", "The steward’s duplicate chit"]], "answer": "verified"}, {"label": "What was due to be released in the morning?", "options": [["verified", "The original fraudulent insurance claims"], ["option-1", "Passenger tickets"], ["option-2", "Maintenance schedule"]], "answer": "verified"}], "solution": "The 10:14 PM Eastern slip is 9:14 Central. The steward’s duplicate shows Pike took the tray, and the conductor punched his ticket outside Berth 6 one minute later. Merrick latched the door after receiving the tray. Pike wanted to prevent the morning disclosure of his fraudulent claims.", "halcyonNote": "Commander, I’ve filed the Halcyon Fiduciary & Escrow #HF-0214 entry with the liaison record. Thank you for your judgment.", "ctaText": "✦ Explore More Standalone Detective Dossiers & Bundles on Etsy →", "ctaUrl": "https://velunotistore.etsy.com", "ui": {"hdrAgency": "U.S. DEPT. OF JUSTICE · FBI SENTINEL", "hdrSub": "Joint Case Integrity Unit (JCIU) · North Harbor Division", "wordPlaceholder": "word", "unlockBtn": "AUTHENTICATE & UNSEAL RECORDS →", "unlockErr": "VERIFICATION FAILED: The entered access key does not match sealed registry parameters.", "unlockOk": "ACCESS GRANTED: Supplemental evidentiary annex unsealed.", "vaultOuterError": "Outer credential does not match the Architect’s joined plate.", "vaultBankError": "Outer lock verified. At least one complete six-drawer bank is needed to release its records.", "vaultProgress": "Released banks: {banks}. Complete the remaining banks for the determination form.", "phase4": "PROSECUTOR FIVE-POINT DETERMINATION", "indictSub": "All five evidentiary findings must align with verified physical and documentary exhibits simultaneously.", "submitBtn": "⚖️ SUBMIT OFFICIAL DETERMINATION", "selectPrompt": "— Select Verified Finding —", "indictErr": "SUBMISSION RETURNED: One or more selections conflict with the evidentiary record. Cross-check timestamps, physical exhibits, and witness statements.", "indictOk": "✅ DETERMINATION VERIFIED & RECORDED — THANK YOU, COMMANDER.", "banner": "JOINT CASE INTEGRITY UNIT · DOSSIER #SD-26-2064", "phase1": "OPEN EXHIBIT INDEX", "phase2": "SEALED ANNEX ACCESS", "phase3": "VERIFIED SUPPLEMENTAL EXHIBITS", "solHeading": "OFFICIAL JCIU CASE RECONSTRUCTION (#SD-26-2064)"}}</script>
-<script>
-"use strict";
-const P = JSON.parse(document.getElementById("payload").textContent);
-const $ = id => document.getElementById(id);
-
-$("hdrAgency").textContent = P.ui.hdrAgency;
-$("hdrSub").textContent = P.ui.hdrSub;
-$("hdrCase").textContent = P.caseCode;
-$("bannerText").textContent = P.ui.banner;
-$("caseTitle").textContent = P.title;
-$("phase1Title").textContent = P.ui.phase1;
-$("phase2Title").textContent = P.ui.phase2;
-$("gatePrompt").textContent = P.gatePrompt;
-$("unlockBtn").textContent = P.ui.unlockBtn;
-$("phase3Title").textContent = P.ui.phase3;
-$("phase4Title").textContent = P.ui.phase4;
-$("indictSub").textContent = P.ui.indictSub;
-$("submitBtn").textContent = P.ui.submitBtn;
-$("solHeading").textContent = P.ui.solHeading;
-
-function buildRecordDetails(items) {
-  return items.map(r => {
-    const d = document.createElement("details");
-    const s = document.createElement("summary");
-    const k = document.createElement("span");
-    k.className = "key";
-    k.textContent = r.id;
-    s.append(k, r.title);
-    const p = document.createElement("p");
-    p.textContent = r.body;
-    d.append(s, p);
-    if (r.columns) {
-      const meta = document.createElement("p");
-      meta.className = "source-meta";
-      meta.textContent = r.issuer;
-      const notes = document.createElement("p");
-      notes.textContent = r.notes;
-      const wrap = document.createElement("div");
-      wrap.className = "source-wrap";
-      const table = document.createElement("table");
-      table.className = "source-table";
-      const thead = document.createElement("thead");
-      const tbody = document.createElement("tbody");
-      const headings = document.createElement("tr");
-      for (const label of r.columns) {
-        const th = document.createElement("th");
-        th.scope = "col";
-        th.textContent = label;
-        headings.append(th);
-      }
-      thead.append(headings);
-      for (const values of r.rows) {
-        const line = document.createElement("tr");
-        for (const value of values) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          line.append(cell);
-        }
-        tbody.append(line);
-      }
-      table.append(thead, tbody);
-      wrap.append(table);
-      const photos = document.createElement("div");
-      photos.className = "source-photos";
-      for (const [name, caption] of r.photos) {
-        const fig = document.createElement("figure");
-        const img = document.createElement("img");
-        const figcaption = document.createElement("figcaption");
-        img.src = "exhibits/" + name;
-        img.alt = caption;
-        img.loading = "lazy";
-        figcaption.textContent = caption;
-        fig.append(img, figcaption);
-        photos.append(fig);
-      }
-      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
-    }
-    return d;
-  });
-}
-
-$("openRecords").replaceChildren(...buildRecordDetails(P.openRecords));
-
-// Build unlock widget by type ('pin', 'seed12', 'fax6')
-const widget = $("unlockWidget");
-if (P.unlockType === "seed12" || P.unlockType === "vault") {
-  const grid = document.createElement("div");
-  grid.className = P.unlockType === "vault" ? "seed-grid vault-grid" : "seed-grid";
-  const labels = P.unlockType === "vault" ? P.vaultSlots : Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, "0"));
-  labels.forEach((label, i) => {
-    const slot = document.createElement("label");
-    slot.className = "seed-slot";
-    const num = document.createElement("span");
-    num.textContent = label;
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "none";
-    inp.spellcheck = false;
-    inp.dataset.idx = String(i);
-    inp.placeholder = P.unlockType === "vault" ? "HF-0000" : P.ui.wordPlaceholder;
-    if (P.unlockType === "vault" && i === labels.length - 1) inp.placeholder = "MASTER-0000";
-    slot.append(num, inp);
-    grid.appendChild(slot);
-  });
-  widget.appendChild(grid);
-} else {
-  const inp = document.createElement("input");
-  inp.id = "codeInput";
-  inp.className = "pin-input";
-  inp.type = "text";
-  inp.required = true;
-  inp.autocomplete = "off";
-  inp.setAttribute("aria-label", P.gatePrompt);
-  if (/^[0-9]+$/.test(P.unlockCode)) inp.inputMode = "numeric";
-  inp.maxLength = P.unlockCode.length;
-  inp.placeholder = "•".repeat(P.unlockCode.length);
-  widget.appendChild(inp);
-}
-
-let isUnlocked = false;
-const openBanks = new Set();
-
-function finishUnlock() {
-  isUnlocked = true;
-  $("gateStatus").className = "status ok";
-  $("gateStatus").textContent = P.ui.unlockOk;
-  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-  $("unlockBtn").disabled = true;
-  $("sealedSection").hidden = false;
-  $("indictSection").hidden = false;
-  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-  renderQuestions();
-  $("phase3Title").focus();
-}
-
-function validateVault() {
-  const inputs = Array.from(widget.querySelectorAll("input"));
-  const expected = P.unlockCode.toUpperCase().split(" ");
-  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
-  if (provided.at(-1) !== expected.at(-1)) {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.vaultOuterError;
-    return;
-  }
-  const banks = ["A", "B", "C"];
-  for (const [i, bank] of banks.entries()) {
-    const start = i * 6;
-    const entries = provided.slice(start, start + 6);
-    if (entries.every((value, offset) => value === expected[start + offset])) {
-      openBanks.add(bank);
-      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
-    }
-  }
-  if (openBanks.size === banks.length) {
-    finishUnlock();
-    return;
-  }
-  if (openBanks.size > 0) {
-    inputs.at(-1).readOnly = true;
-    $("sealedSection").hidden = false;
-    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
-    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
-  }
-  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
-  $("gateStatus").textContent = openBanks.size
-    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
-    : P.ui.vaultBankError;
-}
-
-$("unlockForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (isUnlocked) return;
-  if (P.unlockType === "vault") {
-    validateVault();
-    return;
-  }
-  let candidate = "";
-  if (P.unlockType === "seed12") {
-    candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
-  } else {
-    candidate = $("codeInput").value.trim().toUpperCase();
-  }
-  if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    finishUnlock();
-  } else {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.unlockErr;
-  }
+gate.addEventListener('submit', async event => {
+  event.preventDefault();
+  const entered = gate.elements.credential.value;
+  const valid = await digest(data.words ? key(entered) : code(entered)) === data.key;
+  if (valid) document.querySelector('#closed').hidden = false;
+  status.textContent = valid ? data.good : data.bad;
 });
 
-function renderQuestions() {
-  const wrap = $("questionsWrap");
-  wrap.innerHTML = "";
-  P.questions.forEach((q, idx) => {
-    const lbl = document.createElement("label");
-    lbl.className = "q-lbl";
-    lbl.textContent = (idx + 1) + ". " + q.label;
-    const sel = document.createElement("select");
-    sel.required = true;
-    sel.dataset.qidx = String(idx);
-    sel.add(new Option(P.ui.selectPrompt, ""));
-    q.options.forEach(([val, txt]) => sel.add(new Option(txt, val)));
-    sel.addEventListener("change", () => {
-      $("indictStatus").textContent = "";
-      $("victoryBox").hidden = true;
-    });
-    lbl.appendChild(sel);
-    wrap.appendChild(lbl);
-  });
-}
-
-$("indictForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!isUnlocked) return;
-  const selects = Array.from($("questionsWrap").querySelectorAll("select"));
-  const allRight = selects.every((s, i) => s.value === P.questions[i].answer);
-  if (allRight) {
-    $("indictStatus").className = "status ok";
-    $("indictStatus").textContent = P.ui.indictOk;
-    $("solBody").textContent = P.solution;
-    $("halcyonBox").textContent = P.halcyonNote;
-    if (P.ctaText && P.ctaUrl) {
-      $("ctaLink").textContent = P.ctaText;
-      $("ctaLink").href = P.ctaUrl;
-      $("ctaLink").hidden = false;
-    }
-    $("victoryBox").hidden = false;
-  } else {
-    $("indictStatus").className = "status err";
-    $("indictStatus").textContent = P.ui.indictErr;
-    $("victoryBox").hidden = true;
+const views = JSON.parse(document.querySelector('#photo-recipes').textContent);
+const paper = new Map();
+const families = {
+  'Arial Bold.ttf': 'bold {size}px Arial, sans-serif',
+  'Arial.ttf': '{size}px Arial, sans-serif',
+  'Courier New.ttf': '{size}px "Courier New", monospace',
+  'Bradley Hand Bold.ttf': '{size}px "Bradley Hand", "Segoe Print", cursive'
+};
+function background(kind) {
+  if (!paper.has(kind)) {
+    paper.set(kind, new Promise((resolve, reject) => {
+      const texture = new Image();
+      texture.onload = () => resolve(texture);
+      texture.onerror = reject;
+      texture.src = '../../exhibit-media/' + kind + '.webp';
+    }));
   }
-});
-</script>
-</body>
-</html>
+  return paper.get(kind);
+}
+async function picture(node) {
+  if (node.dataset.rendered) return;
+  node.dataset.rendered = 'yes';
+  try {
+    const [kind, width, height, marks] = views[Number(node.dataset.photo)];
+    const preview = document.createElement('canvas');
+    preview.width = width;
+    preview.height = height;
+    const ctx = preview.getContext('2d');
+    ctx.drawImage(await background(kind), 0, 0, width, height);
+    for (const [type, x, y, line, typeface, size, color, bottom] of marks) {
+      if (type === 'l') {
+        ctx.beginPath(); ctx.moveTo(x, line); ctx.lineTo(y, line);
+        ctx.strokeStyle = '#70604c'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.textBaseline = bottom ? 'bottom' : 'top';
+        ctx.font = families[typeface].replace('{size}', size);
+        ctx.fillStyle = 'rgb(' + color.join(',') + ')';
+        ctx.fillText(line, x, y);
+      }
+    }
+    preview.toBlob(blob => {
+      const src = URL.createObjectURL(blob);
+      node.querySelector('a').href = src;
+      node.querySelector('img').src = src;
+    }, 'image/webp', 0.9);
+  } catch {
+    delete node.dataset.rendered;
+  }
+}
+document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
+  if (item.open) item.querySelectorAll('[data-photo]').forEach(picture);
+}));
+</script></body></html>

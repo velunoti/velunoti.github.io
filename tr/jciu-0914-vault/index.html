@@ -1,358 +1,109 @@
 <!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>FBI Sentinel · Dosya #JCIU-0914-VAULT — Sektör 09 / Panel 14: Halcyon’un Çöküşü</title>
-<style>
-:root{--bg:#0b131d;--panel:#132030;--panel2:#192a3e;--ink:#f2eee6;--sub:#a6b6c5;--border:#364b61;--accent:#dfB46b;--highlight:#7dd3fc;--emerald:#10b981;--crimson:#ef4444}
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sektör 09 / Panel 14: Halcyon’un Çöküşü · JCIU-0914-VAULT</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 50% 0%,#16263b 0%,#080e16 100%);color:var(--ink);font:1rem/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding-bottom:3rem}
-header,main{max-width:56rem;margin:auto;padding:1.25rem clamp(1rem,4vw,2.4rem)}
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:2px solid rgba(223,180,107,.45);background:rgba(6,10,16,.72)}
-.brand{display:flex;align-items:center;gap:.75rem}
-.seal{display:grid;place-items:center;border:2px solid var(--accent);border-radius:50%;width:2.65rem;height:2.65rem;flex-shrink:0;color:var(--accent);background:#101c2c;font:800 .8rem Georgia,serif}
-.brand strong{display:block;color:var(--accent);letter-spacing:.09em;font-size:.82rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.brand small{display:block;color:var(--sub);font-size:.76rem}
-.badge-id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.76rem;color:var(--accent);border:1px solid rgba(223,180,107,.4);padding:.32rem .65rem;border-radius:999px;background:rgba(223,180,107,.09)}
-.case-banner{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;color:var(--accent);border:1px solid var(--border);background:#142438;padding:.58rem .85rem;border-radius:.38rem;margin:.4rem 0 1rem;letter-spacing:.06em}
-h1{font:clamp(1.75rem,5vw,2.65rem)/1.12 Georgia,serif;margin:.2rem 0 1.2rem;color:#fff}
-h2{font:700 1.08rem/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border-bottom:1px solid var(--border);padding-bottom:.6rem;margin:0 0 .85rem;letter-spacing:.03em}
-h3{font:700 1.18rem/1.3 Georgia,serif;margin:0 0 .6rem}
-p{margin:0 0 .75rem}
-section.panel{background:var(--panel);border:1px solid var(--border);border-radius:.55rem;padding:clamp(.95rem,3vw,1.45rem);margin-bottom:1.25rem;box-shadow:0 18px 42px rgba(0,0,0,.38)}
-details{border-top:1px solid rgba(255,255,255,.1);padding:.72rem 0}
-details:first-of-type{border-top:0;padding-top:.15rem}
-summary{cursor:pointer;font-weight:700;color:#fff}
-details p{color:var(--sub);margin:.58rem 0 0;font-size:.95rem;line-height:1.58;white-space:pre-line}
-.key{display:inline-block;min-width:4.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--highlight);font-size:.84rem}
-button,select,input{font:inherit}
-input,select{background:#09111a;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:.38rem;padding:.58rem .7rem;outline:none}
-input:focus,select:focus{border-color:var(--accent)}
-select{width:100%;margin-top:.38rem}
-button.primary{background:var(--accent);color:#0b1017;border:0;border-radius:.42rem;padding:.68rem 1.25rem;font-weight:800;cursor:pointer;letter-spacing:.03em}
-button.primary:disabled{opacity:.55;cursor:default}
-.code-row{display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.55rem}
-.pin-input{width:8.5rem;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.2rem;letter-spacing:.25em}
-.seed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.55rem;margin:.75rem 0 1rem}
-.seed-slot{display:flex;align-items:center;gap:.4rem;background:#09111a;border:1px solid var(--border);padding:.35rem .55rem;border-radius:.38rem}
-.seed-slot span{font-family:ui-monospace,monospace;font-size:.75rem;color:var(--accent);min-width:1.4rem}
-.seed-slot input{border:0;background:transparent;padding:.2rem;width:100%;font-family:ui-monospace,monospace;font-size:.9rem;text-transform:lowercase}
-.vault-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
-.vault-grid .seed-slot{display:grid;gap:.25rem}
-.vault-grid input{text-transform:uppercase}
-.stack{display:grid;gap:.95rem}
-.q-lbl{display:block;font-weight:700;font-size:.95rem;color:#f8fafc}
-.status{min-height:1.5em;font-weight:700;margin:.7rem 0 0}
-.status.ok{color:#34d399}
-.status.err{color:#fca5a5}
-.solution-card{margin-top:1.1rem;background:linear-gradient(160deg,#0d281f 0%,#081712 100%);border:2px solid var(--emerald);border-radius:.65rem;padding:1.25rem}
-.halcyon-note{margin-top:1rem;padding:.95rem 1.05rem;border:1px dashed rgba(223,180,107,.75);border-radius:.48rem;background:rgba(223,180,107,.09);color:#fef3c7;font-size:.92rem;line-height:1.56}
-.cta{display:inline-block;margin-top:1rem;padding:.72rem 1.2rem;background:var(--accent);color:#0b1017;font-weight:800;text-decoration:none;border-radius:.42rem;font-size:.92rem}
-.subtle{color:var(--sub);font-size:.92rem}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
+</style></head><body><main><header><p>JCIU-0914-VAULT</p><h1>Sektör 09 / Panel 14: Halcyon’un Çöküşü</h1></header><h2>Delil arşivi</h2><details><summary><b>VA19-01</b> Arama kapsamı ve kasa teslim formu</summary><figure data-photo="0"><a target="_blank" rel="noopener"><img alt="VA19-01 · Arama kapsamı ve kasa teslim formu" loading="lazy" width="1350" height="899"></a></figure></details><h2>Kapalı ekler</h2><form id="gate"><fieldset><legend>A</legend><div class="fields"><div><label for="slot-0">A01 · SD-26-4180</label><input id="slot-0" maxlength="12" autocomplete="off"></div><div><label for="slot-1">A02 · PC-14-0892</label><input id="slot-1" maxlength="12" autocomplete="off"></div><div><label for="slot-2">A03 · CC-22-9145</label><input id="slot-2" maxlength="12" autocomplete="off"></div><div><label for="slot-3">A04 · SD-25-8912</label><input id="slot-3" maxlength="12" autocomplete="off"></div><div><label for="slot-4">A05 · SD-26-2064</label><input id="slot-4" maxlength="12" autocomplete="off"></div><div><label for="slot-5">A06 · SI-26-3470</label><input id="slot-5" maxlength="12" autocomplete="off"></div></div></fieldset><fieldset><legend>B</legend><div class="fields"><div><label for="slot-6">B01 · PC-24-5310</label><input id="slot-6" maxlength="12" autocomplete="off"></div><div><label for="slot-7">B02 · CC-22-0704</label><input id="slot-7" maxlength="12" autocomplete="off"></div><div><label for="slot-8">B03 · SI-26-7315</label><input id="slot-8" maxlength="12" autocomplete="off"></div><div><label for="slot-9">B04 · SI-26-5840</label><input id="slot-9" maxlength="12" autocomplete="off"></div><div><label for="slot-10">B05 · CC-19-3705</label><input id="slot-10" maxlength="12" autocomplete="off"></div><div><label for="slot-11">B06 · SD-26-7720</label><input id="slot-11" maxlength="12" autocomplete="off"></div></div></fieldset><fieldset><legend>C</legend><div class="fields"><div><label for="slot-12">C01 · SI-26-4042</label><input id="slot-12" maxlength="12" autocomplete="off"></div><div><label for="slot-13">C02 · SD-26-6080</label><input id="slot-13" maxlength="12" autocomplete="off"></div><div><label for="slot-14">C03 · SI-25-1522</label><input id="slot-14" maxlength="12" autocomplete="off"></div><div><label for="slot-15">C04 · PC-25-2211</label><input id="slot-15" maxlength="12" autocomplete="off"></div><div><label for="slot-16">C05 · SI-26-9012</label><input id="slot-16" maxlength="12" autocomplete="off"></div><div><label for="slot-17">C06 · CC-26-0914</label><input id="slot-17" maxlength="12" autocomplete="off"></div></div></fieldset><label for="outer">Dış kasa</label><input id="outer" maxlength="35" autocomplete="off" required><button>Arşivi aç</button></form><section id="bank-A" hidden><h3>A</h3><details><summary><b>VA19-A</b> A grubu · ödeme belgeleri</summary><figure data-photo="1"><a target="_blank" rel="noopener"><img alt="VA19-A · A grubu · ödeme belgeleri" loading="lazy" width="1350" height="899"></a></figure></details></section><section id="bank-B" hidden><h3>B</h3><details><summary><b>VA19-B</b> B grubu · iki tanıklı J-3 aslı ve dosya karşılıkları</summary><figure data-photo="2"><a target="_blank" rel="noopener"><img alt="VA19-B · B grubu · iki tanıklı J-3 aslı ve dosya karşılıkları" loading="lazy" width="1350" height="899"></a></figure></details></section><section id="bank-C" hidden><h3>C</h3><details><summary><b>VA19-C</b> C grubu · pafta ikamesi ve pay alındısı</summary><figure data-photo="3"><a target="_blank" rel="noopener"><img alt="VA19-C · C grubu · pafta ikamesi ve pay alındısı" loading="lazy" width="1350" height="899"></a></figure></details></section><output id="gate-status" aria-live="polite"></output><script id="photo-recipes" type="application/json">[["hand",1534,1022,[["t",154,126,"Arama kapsamı ve kasa teslim formu","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Federal sulh hâkimi / arama ekibi · D-01 · Aralık 2026","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"Yer işaretleri · Taşıyıcı Sektör 09 / Kör Panel 14. Arama ekibi fotoğrafı ve","Arial.ttf",37,[49,43,35],false],["t",154,276,"çizim karşılığı dosyada.","Arial.ttf",37,[49,43,35],false],["t",154,332,"Dış levha · Erişim kaydı, Başmimar dosyasındaki mühürlü birleşik paftada.","Arial.ttf",37,[49,43,35],false],["t",154,388,"İç kayıtlar · A01–A06, B01–B06, C01–C06. Her slotta kaynak vaka","Arial.ttf",37,[49,43,35],false],["t",154,432,"numarası var.","Arial.ttf",37,[49,43,35],false],["t",154,488,"Muhafaza · Ada Flores · ayrı mühür sıra kaydı · iki imzalı çekmece teslimi.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"A grubu · ödeme belgeleri","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Kasa bankası A · orijinal banka alındıları A-401/403","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"A-401 · F-01 / B17 · Halcyon ara hesap · Vakıf transferi ve B17 alındıları","Arial.ttf",37,[49,43,35],false],["t",154,276,"aynı bekleme hesabında toplandı.","Arial.ttf",37,[49,43,35],false],["t",154,332,"A-402 · Halcyon ara hesap · North Harbor koruma fonu · İmzalı talimat","Arial.ttf",37,[49,43,35],false],["t",154,376,"üzerinde PF-66 ödeme referansı.","Arial.ttf",37,[49,43,35],false],["t",154,432,"A-403 · PF-66 · C. Vale avukat emaneti · Son lehtar formu: Corinne Vale.","Arial.ttf",37,[49,43,35],false],["t",154,476,"Banka asıl teslim nüshası ve imza saklı.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"B grubu · iki tanıklı J-3 aslı ve dosya karşılıkları","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Kasa bankası B · J-3 / devir aslı / iki tanık","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"J-3/1 · SD-26-6080 · CV-418 / A · Gümrük kasa eki. İmza C. Vale; tanık J.","Arial.ttf",37,[49,43,35],false],["t",154,276,"Pike.","Arial.ttf",37,[49,43,35],false],["t",154,332,"J-3/2 · SD-26-7720 · CV-418 / B · VIP vezne karbonu. İmza C. Vale; tanık","Arial.ttf",37,[49,43,35],false],["t",154,376,"A. Flores.","Arial.ttf",37,[49,43,35],false],["t",154,432,"B-ACK · CV-418 · Doğrulanmış gerçek dosya yok · Teslim çekmecesi","Arial.ttf",37,[49,43,35],false],["t",154,476,"nüshaları iki çıkarılan delilin kayıt değişikliğini aynı kaşeyle gösteriyor.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"C grubu · pafta ikamesi ve pay alındısı","Arial Bold.ttf",45,[49,43,35],false],["t",154,178,"Kasa bankası C · Halden arşiv kaydı / C-212","Arial.ttf",23,[49,43,35],false],["l",154,1380,214],["t",154,232,"C-210 · Asıl pafta · Viktor Halden · iç koridor işaretli; dosya CC-26-0914.","Arial.ttf",37,[49,43,35],false],["t",154,288,"C-211 · İkame pafta · Koridor alanı boş bırakılmış; özgünle aynı dosya","Arial.ttf",37,[49,43,35],false],["t",154,332,"etiketi kullanılmış.","Arial.ttf",37,[49,43,35],false],["t",154,388,"C-212 · Değişiklik fişi · Corinne Vale imzası C-210 ile C-211’i teslim","Arial.ttf",37,[49,43,35],false],["t",154,432,"sırasına bağlıyor.","Arial.ttf",37,[49,43,35],false],["t",154,488,"C-213 · Pay alındısı · Talimat karşılığı pay · C. Vale · PF-66 · A-403","Arial.ttf",37,[49,43,35],false],["t",154,532,"karşılığındaki lehtar verisiyle eşleşiyor.","Arial.ttf",37,[49,43,35],false]]]]</script></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const data = {"banks":[["50202bdf2944d9bb8c63b2656cb0d337f2c13d4d7e69e8ba862fa491b2d82d0d","c08ee2a296e9cc80f185cf84596b17f6dc4e29df05c403f2b0fb077876289cb8","934b7e8be96ba59ed8250b01c91661132df2ac0aee2f126674219e3f78e9481c","84b2a5d834daee2fff7eb5e31f44ba68eb860d86d2cf8e37606a26fa775cf23b","025ac3ddef52e0aaa62896954c6fe57948a7c144cb203610499a912b832fd473","81e1be313ea16e5255b8dcfc5b22b9c39424e2b1d0948b5f52f342e6f446d7be"],["8134f1627e2c580f588265d4bb8db0e21e1461b1d95c2ca6f0cc23dec0715be8","53d6668b995a4117d05d7799f6563672f4659d05f9f9fd45f961164de256b5d0","735483905673bd9e3b9fe417248633156a3e9d5083ea65647272f9c9e37a994f","4103f0a4e707b1c7bebbc42809ab0ace8dd3f56d844d7903bfe9f95a2ccc6972","3e34b5dc434bcf3186f089d362691cfac1b17231601f2f402dc79015be878d83","e27b048cee8c0f96c2689feb58e246c44eeb7c8002cecad77b4e6c379e1e832b"],["3df9083769048a26f9dc22b01e05b712e7f738b670708de1d7bbde56a4875aef","75708f8c8b2929289c50a4f726f89b94f6671f3e82ab9832e78f4e9b6de4ba78","ff231d4dee9c91e9ead0253639c25479b934a352b052aa23ad05f6b79efa137b","ac1964eb089654e01f7bfb4871e0cd31ea4d2aa6e6e48774b6b9917b1341dbf6","8cce10345c5e1de90d277b9869465f5972b828afbbbfd7ef08b1d835eedee993","9fa4628fdc8ab3695975e06f53074c98571548e2ad8f2ed6f5208859f30e62da"]],"outer":"4c0e120b19103c057e00adb886963f4d7be91d7e415bdf99f40baeaee5a69cbf","bad":"Erişim bilgisi doğrulanamadı.","good":"Ekler açıldı.","partial":"Açılan gruplar"};
+const gate = document.querySelector('#gate');
+const status = document.querySelector('#gate-status');
 
-.source-meta { color:#e7ba75; font:.83rem/1.5 ui-monospace,monospace; margin:.55rem 0; }
-.source-wrap { max-width:100%; overflow:auto; margin:.8rem 0; }
-.source-table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:29rem; line-height:1.42; }
-.source-table th,.source-table td { text-align:left; padding:.5rem .65rem; border:1px solid #536273; vertical-align:top; white-space:pre-line; }
-.source-table th { color:#fae3bd; background:#243346; }
-.source-table tr:nth-child(even) td { background:#1b2a3b; }
-.source-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
-.source-photos figure { margin:0; }
-.source-photos img { display:block; width:100%; height:auto; }
-.source-photos figcaption { margin:.35rem 0; color:#aabbcb; font-size:.85rem; }
-
-</style>
-</head>
-<body>
-<header>
-  <div class="brand">
-    <div class="seal" aria-hidden="true">FBI</div>
-    <div>
-      <strong id="hdrAgency"></strong>
-      <small id="hdrSub"></small>
-    </div>
-  </div>
-  <div class="badge-id" id="hdrCase"></div>
-</header>
-<main>
-  <div class="case-banner" id="bannerText"></div>
-  <h1 id="caseTitle"></h1>
-
-  <section class="panel">
-    <h2 id="phase1Title"></h2>
-    <div id="openRecords"></div>
-  </section>
-
-  <section class="panel" id="gateSection">
-    <h2 id="phase2Title"></h2>
-    <p class="subtle" id="gatePrompt"></p>
-    <form id="unlockForm">
-      <div id="unlockWidget"></div>
-      <div class="code-row"><button type="submit" class="primary" id="unlockBtn"></button></div>
-    </form>
-    <p class="status" id="gateStatus" role="status"></p>
-  </section>
-
-  <section class="panel" id="sealedSection" hidden>
-    <h2 id="phase3Title" tabindex="-1"></h2>
-    <div id="sealedRecords"></div>
-  </section>
-
-  <section class="panel" id="indictSection" hidden>
-    <h2 id="phase4Title"></h2>
-    <p class="subtle" id="indictSub"></p>
-    <form id="indictForm" class="stack">
-      <div id="questionsWrap" class="stack"></div>
-      <div><button type="submit" class="primary" id="submitBtn"></button></div>
-    </form>
-    <p class="status" id="indictStatus" role="status"></p>
-    <div id="victoryBox" class="solution-card" hidden>
-      <h3 id="solHeading" style="color:#34d399"></h3>
-      <p id="solBody" style="color:#e2e8f0;white-space:pre-line"></p>
-      <div class="halcyon-note" id="halcyonBox"></div>
-      
-    </div>
-  </section>
-</main>
-<script id="payload" type="application/json">{"caseCode": "JCIU-0914-VAULT", "title": "Sektör 09 / Panel 14: Halcyon’un Çöküşü", "unlockType": "vault", "unlockCode": "HF-4108 HF-1706 HF-7804 HF-0012 HF-0214 HF-3470 HF-5310 HF-0709 HF-0415 HF-1410 HF-1031 HF-7720 HF-4042 HF-6080 HF-1522 HF-2211 HF-9012 HF-0914 MASTER-0914", "vaultSlots": ["A01 · SD-26-4180", "A02 · PC-14-0892", "A03 · CC-22-9145", "A04 · SD-25-8912", "A05 · SD-26-2064", "A06 · SI-26-3470", "B01 · PC-24-5310", "B02 · CC-22-0704", "B03 · SI-26-7315", "B04 · SI-26-5840", "B05 · CC-19-3705", "B06 · SD-26-7720", "C01 · SI-26-4042", "C02 · SD-26-6080", "C03 · SI-25-1522", "C04 · PC-25-2211", "C05 · SI-26-9012", "C06 · CC-26-0914", "DIŞ KASA"], "gatePrompt": "Son kutu Başmimar dosyasındaki dış erişim kodunu alır. Dış kodla birlikte A, B veya C'nin altı çekmece sicili girildiğinde o grubun belgeleri açılır. Karar için üç grubun tamamı gerekli.", "openRecords": [{"id": "VA19-01", "title": "Arama kapsamı ve kasa teslim formu", "issuer": "Federal sulh hâkimi / arama ekibi · D-01 · Aralık 2026", "body": "Arama, CC-26-0914 çizimindeki iç koridor ve adı geçen kasa ile sınırlıdır. Her çekmece, kendi vaka dosyasına karşılık gelir.", "notes": "Her çekmecenin dört haneli emanet numarası ilgili dosyadan alınır; baştaki sıfırlar belge numarasının parçasıdır.", "columns": ["ALAN", "ARŞİVDEKİ"], "rows": [["Yer işaretleri", "Taşıyıcı Sektör 09 / Kör Panel 14. Arama ekibi fotoğrafı ve çizim karşılığı dosyada."], ["Dış levha", "Erişim kaydı, Başmimar dosyasındaki mühürlü birleşik paftada."], ["İç kayıtlar", "A01–A06, B01–B06, C01–C06. Her slotta kaynak vaka numarası var."], ["Muhafaza", "Ada Flores · ayrı mühür sıra kaydı · iki imzalı çekmece teslimi."]], "photos": [], "bank": null}, {"id": "D-01", "title": "Arama emri ve yerleşim eki", "body": "Yetki arşiv koridoru ve içinde belirtilen emanet kasasıyla sınırlı. Konum dayanağı CC-26-0914’teki birleşmiş paftadır."}, {"id": "D-02", "title": "Dış tezgâh sicili", "body": "Dış levha Halden’ın mimari emaneti #HF-0914’e kayıtlı. Levhanın ayrı erişim kodu, önceki faks dosyasının mühürlü paftasındadır."}, {"id": "E-03", "title": "Çekmece şeması", "body": "A01–A06, B01–B06, C01–C06. Her çekmece, karşısındaki vaka dosyasının Halcyon numarasıyla açılır. Baştaki sıfırlar korunur."}, {"id": "E-04", "title": "İçişleri yazısı", "body": "Geçici delil aktarma formunda J-3 imza kalıbı var. Kalıp tek başına imza sahibinin adını göstermiyor; teslim nüshaları mühürlü çekmecelerde."}, {"id": "E-05", "title": "Koruyucu muhafaza", "body": "Mali emanet nüshaları açılınca ayrı ayrı zabta geçirilir. İki tanığın ıslak imzası fiziksel devir tutanaklarında bulunur."}, {"id": "E-06", "title": "Başdedektif çalışma sırası", "body": "Her çekmecenin kâğıt dizini üç ek sayfadadır. Dış kasa alanı doğrulandıktan sonra A, B veya C grubu, kendi altı sicili tamamlandığında açılır."}, {"id": "REG-A", "title": "A01 · SD-26-4180", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-A", "title": "A02 · PC-14-0892", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-A", "title": "A03 · CC-22-9145", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-A", "title": "A04 · SD-25-8912", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-A", "title": "A05 · SD-26-2064", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-A", "title": "A06 · SI-26-3470", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B01 · PC-24-5310", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B02 · CC-22-0704", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B03 · SI-26-7315", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B04 · SI-26-5840", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B05 · CC-19-3705", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-B", "title": "B06 · SD-26-7720", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C01 · SI-26-4042", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C02 · SD-26-6080", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C03 · SI-25-1522", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C04 · PC-25-2211", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C05 · SI-26-9012", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}, {"id": "REG-C", "title": "C06 · CC-26-0914", "body": "Halcyon evrak sicili  #HF-____    Dosya alıntısı  ____________________"}], "sealedRecords": [{"id": "VA19-A", "title": "A grubu · üç duraklı para izi", "issuer": "Kasa bankası A · orijinal banka alındıları A-401/403", "body": "Banka karşılıklarının transfer alanları ve son lehtar talimatı.", "notes": "Ara hesap adı ve son ödeme referansı zincirin iki bağlama alanıdır.", "columns": ["BELGE", "ÇIKIŞ", "VARIŞ", "KAYIT / GÖZLEM"], "rows": [["A-401", "F-01 / B17", "Halcyon ara hesap", "Vakıf transferi ve B17 alındıları aynı bekleme hesabında toplandı."], ["A-402", "Halcyon ara hesap", "North Harbor koruma fonu", "İmzalı talimat üzerinde PF-66 ödeme referansı."], ["A-403", "PF-66", "C. Vale avukat emaneti", "Son lehtar formu: Corinne Vale. Banka asıl teslim nüshası ve imza saklı."]], "photos": [], "bank": "A"}, {"id": "VA19-B", "title": "B grubu · iki tanıklı J-3 aslı ve dosya karşılıkları", "issuer": "Kasa bankası B · J-3 / devir aslı / iki tanık", "body": "J-3 şablonunda asıl imza, devralan belgesinde asıl ekin hangi hedefe gittiği kayıtlı.", "notes": "Boş J-3 örneği açık dosyada. Kimlik karşılaştırması burada saklanan iki ıslak imza ve tanıklarla yapılır.", "columns": ["BELGE", "ASIL DOSYA", "GİDEN ETİKET", "KAYIT / GÖZLEM"], "rows": [["J-3/1", "SD-26-6080", "CV-418 / A", "Gümrük kasa eki. İmza C. Vale; tanık J. Pike."], ["J-3/2", "SD-26-7720", "CV-418 / B", "VIP vezne karbonu. İmza C. Vale; tanık A. Flores."], ["B-ACK", "CV-418", "Doğrulanmış gerçek dosya yok", "Teslim çekmecesi nüshaları iki çıkarılan delilin kayıt değişikliğini aynı kaşeyle gösteriyor."]], "photos": [], "bank": "B"}, {"id": "VA19-C", "title": "C grubu · pafta ikamesi ve pay alındısı", "issuer": "Kasa bankası C · Halden arşiv kaydı / C-212", "body": "Pafta imzaları, değişiklik no. ve hesaba alınan pay aynı muhafaza zincirinde ayrı nesnelerdir.", "notes": "C-213’teki PF-66 ve A-403’teki PF-66 aynı ödeme referansıdır. B grubundaki tanıklar, fiziki yönlendirmeyi bağımsız olarak bağlar.", "columns": ["BELGE", "ALAN", "KAYIT / GÖZLEM"], "rows": [["C-210", "Asıl pafta", "Viktor Halden · iç koridor işaretli; dosya CC-26-0914."], ["C-211", "İkame pafta", "Koridor alanı boş bırakılmış; özgünle aynı dosya etiketi kullanılmış."], ["C-212", "Değişiklik fişi", "Corinne Vale imzası C-210 ile C-211’i teslim sırasına bağlıyor."], ["C-213", "Pay alındısı", "Talimat karşılığı pay · C. Vale · PF-66 · A-403 karşılığındaki lehtar verisiyle eşleşiyor."]], "photos": [], "bank": "C"}, {"id": "X-01", "title": "A grubu · ödeme izi", "body": "F-01 ve B17’deki ödemeler, Halcyon ara hesabından North Harbor koruma fonuna gider. Son alındının lehtarı Başsavcı Yardımcısı Corinne Vale’in şahsi avukat emanetidir."}, {"id": "X-02", "title": "B grubu · imzalı engelleme emri", "body": "J-3 kalıbının kağıt nüshasında Corinne Vale’in ıslak imzası iki tanıkça doğrulandı. Emir, gümrük sandığı ve VIP kasa belgelerinin sahte dosya numarasıyla yönlendirilmesini istiyor."}, {"id": "X-03", "title": "C grubu · asıl ve değiştirilmiş nüsha", "body": "Corinne Vale’in imzalı değişiklik fişi Başmimar Halden’ın emanet çizimlerini değiştirilmiş nüshalarla eşleştirir. Eşlik eden ödeme alındısı, Vale’in dosya aktarımı karşılığında pay aldığını doğrular."}], "questions": [{"label": "Arşiv girişine hangi iki işaret götürdü?", "options": [["option-1", "Sektör 14 / Panel 09"], ["option-2", "Depo B17 / Masa 4"], ["verified", "Sektör 09 / Panel 14"]], "answer": "verified"}, {"label": "Ödeme alındısı hangi emaneti gösteriyor?", "options": [["verified", "Corinne Vale’in avukat emaneti"], ["option-1", "Avery Kent’in vasiyet hesabı"], ["option-2", "Mimarın işletme hesabı"]], "answer": "verified"}, {"label": "Düzmece dosya aktarımına hangi imzalı form izin verdi?", "options": [["option-2", "A01"], ["verified", "J-3"], ["option-1", "D-01"]], "answer": "verified"}, {"label": "Başmimarın çizim nüshaları hangi grupta eşleşti?", "options": [["option-1", "B"], ["option-2", "A"], ["verified", "C"]], "answer": "verified"}, {"label": "Resmi bağlantıları yöneten köstebek kimdi?", "options": [["verified", "Corinne Vale"], ["option-1", "Nora Ames"], ["option-2", "Jonas Pike"]], "answer": "verified"}], "solution": "Sektör 09, Panel 14 arkasındaki kasa, 18 emanet sicilini üç çekmece grubuyla birleştirir. A grubunun ödeme alındısı, B grubunun iki tanıklı J-3 aslı ve C grubunun değişiklik fişi Corinne Vale’i aynı zincire bağlar. Vale, Halcyon ödemelerinden pay karşılığında delilleri sahte dosya numaralarına aktardı. Belgeler artık bağımsız savcıya sunulabilir.", "halcyonNote": "Sayın Başdedektifim, Halcyon Emanet Hizmetleri #HF-0914 sicil kaydını irtibat dosyasına ekledim. Takdirleriniz için teşekkür ederim.", "ctaText": "", "ctaUrl": "", "ui": {"hdrAgency": "ABD ADALET BAKANLIĞI · FBI SENTINEL", "hdrSub": "Ortak Vaka Bütünlüğü Masası (JCIU) · Kuzey Limanı Birimi", "wordPlaceholder": "kelime", "unlockBtn": "DOĞRULA VE MÜHÜRLÜ EKİ AÇ →", "unlockErr": "DOĞRULAMA BAŞARISIZ: Girilen anahtar mühürlü arşiv kayıtlarıyla eşleşmedi.", "unlockOk": "ERİŞİM ONAYLANDI: Mühürlü ek delil dosyası açıldı.", "vaultOuterError": "Dış kasa kodunu Başmimar’ın birleşmiş paftasıyla karşılaştırın.", "vaultBankError": "Dış kasa doğrulandı. Her belge grubu için altı çekmecenin sicili birlikte gerekli.", "vaultProgress": "Açılan kasa grupları: {banks}. Karar formu kalan gruplar doğrulandıktan sonra açılır.", "phase4": "BAŞSAVCILIK BEŞ MADDELİK KARAR TUTANAĞI", "indictSub": "Kararın onaylanması için beş kanıt sorusunun tamamı doğrulanmış maddi belgelerle aynı anda örtüşmelidir.", "submitBtn": "⚖️ RESMİ KARARI KAYDET VE DOĞRULA", "selectPrompt": "— Doğrulanmış Bulguyu Seçin —", "indictErr": "KAYIT DÖNDÜ: Seçimlerinizden en az biri dosyadaki somut kanıtlarla çelişiyor. Saatleri, fiziksel bulguları ve ifadeleri yeniden karşılaştırın.", "indictOk": "✅ KARAR DOĞRULANDI VE KAYDA GEÇTİ — ŞÜKRANLARIMIZLA BAŞDEDEKTİF.", "banner": "ORTAK VAKA BÜTÜNLÜĞÜ MASASI · DOSYA #JCIU-0914-VAULT", "phase1": "AÇIK DELİL DİZİNİ", "phase2": "MÜHÜRLÜ EK ERİŞİMİ", "phase3": "DOĞRULANAN EK DELİLLER", "solHeading": "JCIU RESMİ VAKA ÇÖZÜMÜ (#JCIU-0914-VAULT)"}}</script>
-<script>
-"use strict";
-const P = JSON.parse(document.getElementById("payload").textContent);
-const $ = id => document.getElementById(id);
-
-$("hdrAgency").textContent = P.ui.hdrAgency;
-$("hdrSub").textContent = P.ui.hdrSub;
-$("hdrCase").textContent = P.caseCode;
-$("bannerText").textContent = P.ui.banner;
-$("caseTitle").textContent = P.title;
-$("phase1Title").textContent = P.ui.phase1;
-$("phase2Title").textContent = P.ui.phase2;
-$("gatePrompt").textContent = P.gatePrompt;
-$("unlockBtn").textContent = P.ui.unlockBtn;
-$("phase3Title").textContent = P.ui.phase3;
-$("phase4Title").textContent = P.ui.phase4;
-$("indictSub").textContent = P.ui.indictSub;
-$("submitBtn").textContent = P.ui.submitBtn;
-$("solHeading").textContent = P.ui.solHeading;
-
-function buildRecordDetails(items) {
-  return items.map(r => {
-    const d = document.createElement("details");
-    const s = document.createElement("summary");
-    const k = document.createElement("span");
-    k.className = "key";
-    k.textContent = r.id;
-    s.append(k, r.title);
-    const p = document.createElement("p");
-    p.textContent = r.body;
-    d.append(s, p);
-    if (r.columns) {
-      const meta = document.createElement("p");
-      meta.className = "source-meta";
-      meta.textContent = r.issuer;
-      const notes = document.createElement("p");
-      notes.textContent = r.notes;
-      const wrap = document.createElement("div");
-      wrap.className = "source-wrap";
-      const table = document.createElement("table");
-      table.className = "source-table";
-      const thead = document.createElement("thead");
-      const tbody = document.createElement("tbody");
-      const headings = document.createElement("tr");
-      for (const label of r.columns) {
-        const th = document.createElement("th");
-        th.scope = "col";
-        th.textContent = label;
-        headings.append(th);
-      }
-      thead.append(headings);
-      for (const values of r.rows) {
-        const line = document.createElement("tr");
-        for (const value of values) {
-          const cell = document.createElement("td");
-          cell.textContent = value;
-          line.append(cell);
-        }
-        tbody.append(line);
-      }
-      table.append(thead, tbody);
-      wrap.append(table);
-      const photos = document.createElement("div");
-      photos.className = "source-photos";
-      for (const [name, caption] of r.photos) {
-        const fig = document.createElement("figure");
-        const img = document.createElement("img");
-        const figcaption = document.createElement("figcaption");
-        img.src = "exhibits/" + name;
-        img.alt = caption;
-        img.loading = "lazy";
-        figcaption.textContent = caption;
-        fig.append(img, figcaption);
-        photos.append(fig);
-      }
-      d.replaceChildren(s, meta, p, ...(r.photos.length ? [photos] : []), wrap, notes);
+const open = new Set();
+gate.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (await digest(code(document.querySelector('#outer').value)) !== data.outer) {
+    status.textContent = data.bad; return;
+  }
+  const slots = await Promise.all(Array.from({length:18}, (_, i) =>
+    digest(code(document.querySelector('#slot-' + i).value).replace(/^hf/, ''))));
+  data.banks.forEach((expected, group) => {
+    const letter = 'ABC'[group];
+    if (expected.every((entry, i) => entry === slots[group * 6 + i])) {
+      open.add(letter);
+      document.querySelector('#bank-' + letter).hidden = false;
     }
-    return d;
   });
-}
-
-$("openRecords").replaceChildren(...buildRecordDetails(P.openRecords));
-
-// Build unlock widget by type ('pin', 'seed12', 'fax6')
-const widget = $("unlockWidget");
-if (P.unlockType === "seed12" || P.unlockType === "vault") {
-  const grid = document.createElement("div");
-  grid.className = P.unlockType === "vault" ? "seed-grid vault-grid" : "seed-grid";
-  const labels = P.unlockType === "vault" ? P.vaultSlots : Array.from({length: 12}, (_, i) => String(i + 1).padStart(2, "0"));
-  labels.forEach((label, i) => {
-    const slot = document.createElement("label");
-    slot.className = "seed-slot";
-    const num = document.createElement("span");
-    num.textContent = label;
-    const inp = document.createElement("input");
-    inp.type = "text";
-    inp.required = P.unlockType !== "vault" || i === labels.length - 1;
-    inp.autocomplete = "off";
-    inp.autocapitalize = "none";
-    inp.spellcheck = false;
-    inp.dataset.idx = String(i);
-    inp.placeholder = P.unlockType === "vault" ? "HF-0000" : P.ui.wordPlaceholder;
-    if (P.unlockType === "vault" && i === labels.length - 1) inp.placeholder = "MASTER-0000";
-    slot.append(num, inp);
-    grid.appendChild(slot);
-  });
-  widget.appendChild(grid);
-} else {
-  const inp = document.createElement("input");
-  inp.id = "codeInput";
-  inp.className = "pin-input";
-  inp.type = "text";
-  inp.required = true;
-  inp.autocomplete = "off";
-  inp.setAttribute("aria-label", P.gatePrompt);
-  if (/^[0-9]+$/.test(P.unlockCode)) inp.inputMode = "numeric";
-  inp.maxLength = P.unlockCode.length;
-  inp.placeholder = "•".repeat(P.unlockCode.length);
-  widget.appendChild(inp);
-}
-
-let isUnlocked = false;
-const openBanks = new Set();
-
-function finishUnlock() {
-  isUnlocked = true;
-  $("gateStatus").className = "status ok";
-  $("gateStatus").textContent = P.ui.unlockOk;
-  widget.querySelectorAll("input").forEach(el => { el.readOnly = true; });
-  $("unlockBtn").disabled = true;
-  $("sealedSection").hidden = false;
-  $("indictSection").hidden = false;
-  $("sealedRecords").replaceChildren(...buildRecordDetails(P.sealedRecords));
-  renderQuestions();
-  $("phase3Title").focus();
-}
-
-function validateVault() {
-  const inputs = Array.from(widget.querySelectorAll("input"));
-  const expected = P.unlockCode.toUpperCase().split(" ");
-  const provided = inputs.map(input => input.value.trim().replace(/^#/, "").toUpperCase());
-  if (provided.at(-1) !== expected.at(-1)) {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.vaultOuterError;
-    return;
-  }
-  const banks = ["A", "B", "C"];
-  for (const [i, bank] of banks.entries()) {
-    const start = i * 6;
-    const entries = provided.slice(start, start + 6);
-    if (entries.every((value, offset) => value === expected[start + offset])) {
-      openBanks.add(bank);
-      inputs.slice(start, start + 6).forEach(input => { input.readOnly = true; });
-    }
-  }
-  if (openBanks.size === banks.length) {
-    finishUnlock();
-    return;
-  }
-  if (openBanks.size > 0) {
-    inputs.at(-1).readOnly = true;
-    $("sealedSection").hidden = false;
-    const unlocked = P.sealedRecords.filter(record => openBanks.has(record.bank));
-    $("sealedRecords").replaceChildren(...buildRecordDetails(unlocked));
-  }
-  $("gateStatus").className = openBanks.size ? "status ok" : "status err";
-  $("gateStatus").textContent = openBanks.size
-    ? P.ui.vaultProgress.replace("{banks}", banks.filter(bank => openBanks.has(bank)).join(", "))
-    : P.ui.vaultBankError;
-}
-
-$("unlockForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (isUnlocked) return;
-  if (P.unlockType === "vault") {
-    validateVault();
-    return;
-  }
-  let candidate = "";
-  if (P.unlockType === "seed12") {
-    candidate = Array.from(widget.querySelectorAll("input"), el => el.value.trim().replace(/^#/, "")).join(" ");
-  } else {
-    candidate = $("codeInput").value.trim().toUpperCase();
-  }
-  if (candidate.toUpperCase() === P.unlockCode.toUpperCase()) {
-    finishUnlock();
-  } else {
-    $("gateStatus").className = "status err";
-    $("gateStatus").textContent = P.ui.unlockErr;
-  }
+  status.textContent = open.size === 3 ? data.good : open.size ? data.partial + ' · ' + [...open].join(', ') : data.bad;
 });
 
-function renderQuestions() {
-  const wrap = $("questionsWrap");
-  wrap.innerHTML = "";
-  P.questions.forEach((q, idx) => {
-    const lbl = document.createElement("label");
-    lbl.className = "q-lbl";
-    lbl.textContent = (idx + 1) + ". " + q.label;
-    const sel = document.createElement("select");
-    sel.required = true;
-    sel.dataset.qidx = String(idx);
-    sel.add(new Option(P.ui.selectPrompt, ""));
-    q.options.forEach(([val, txt]) => sel.add(new Option(txt, val)));
-    sel.addEventListener("change", () => {
-      $("indictStatus").textContent = "";
-      $("victoryBox").hidden = true;
-    });
-    lbl.appendChild(sel);
-    wrap.appendChild(lbl);
-  });
-}
-
-$("indictForm").addEventListener("submit", e => {
-  e.preventDefault();
-  if (!isUnlocked) return;
-  const selects = Array.from($("questionsWrap").querySelectorAll("select"));
-  const allRight = selects.every((s, i) => s.value === P.questions[i].answer);
-  if (allRight) {
-    $("indictStatus").className = "status ok";
-    $("indictStatus").textContent = P.ui.indictOk;
-    $("solBody").textContent = P.solution;
-    $("halcyonBox").textContent = P.halcyonNote;
-    if (P.ctaText && P.ctaUrl) {
-      $("ctaLink").textContent = P.ctaText;
-      $("ctaLink").href = P.ctaUrl;
-      $("ctaLink").hidden = false;
-    }
-    $("victoryBox").hidden = false;
-  } else {
-    $("indictStatus").className = "status err";
-    $("indictStatus").textContent = P.ui.indictErr;
-    $("victoryBox").hidden = true;
+const views = JSON.parse(document.querySelector('#photo-recipes').textContent);
+const paper = new Map();
+const families = {
+  'Arial Bold.ttf': 'bold {size}px Arial, sans-serif',
+  'Arial.ttf': '{size}px Arial, sans-serif',
+  'Courier New.ttf': '{size}px "Courier New", monospace',
+  'Bradley Hand Bold.ttf': '{size}px "Bradley Hand", "Segoe Print", cursive'
+};
+function background(kind) {
+  if (!paper.has(kind)) {
+    paper.set(kind, new Promise((resolve, reject) => {
+      const texture = new Image();
+      texture.onload = () => resolve(texture);
+      texture.onerror = reject;
+      texture.src = '../../exhibit-media/' + kind + '.webp';
+    }));
   }
-});
-</script>
-</body>
-</html>
+  return paper.get(kind);
+}
+async function picture(node) {
+  if (node.dataset.rendered) return;
+  node.dataset.rendered = 'yes';
+  try {
+    const [kind, width, height, marks] = views[Number(node.dataset.photo)];
+    const preview = document.createElement('canvas');
+    preview.width = width;
+    preview.height = height;
+    const ctx = preview.getContext('2d');
+    ctx.drawImage(await background(kind), 0, 0, width, height);
+    for (const [type, x, y, line, typeface, size, color, bottom] of marks) {
+      if (type === 'l') {
+        ctx.beginPath(); ctx.moveTo(x, line); ctx.lineTo(y, line);
+        ctx.strokeStyle = '#70604c'; ctx.lineWidth = 2; ctx.stroke();
+      } else {
+        ctx.textBaseline = bottom ? 'bottom' : 'top';
+        ctx.font = families[typeface].replace('{size}', size);
+        ctx.fillStyle = 'rgb(' + color.join(',') + ')';
+        ctx.fillText(line, x, y);
+      }
+    }
+    preview.toBlob(blob => {
+      const src = URL.createObjectURL(blob);
+      node.querySelector('a').href = src;
+      node.querySelector('img').src = src;
+    }, 'image/webp', 0.9);
+  } catch {
+    delete node.dataset.rendered;
+  }
+}
+document.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
+  if (item.open) item.querySelectorAll('[data-photo]').forEach(picture);
+}));
+</script></body></html>

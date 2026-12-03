@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Başsavcılık · Tutuklama Talebi · SD-25-8912</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
+[hidden]{display:none!important}
+</style></head><body><main><header><p>SD-25-8912</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const warrant = {"names":["eb27c7bcf3fd89444b5db1be1d527c842e9bfe8184477cd12f2d0183da4833da"],"exhibits":["87a3f37cfd4a4d622a174f09e10c78b3f11dbe827cdf516ad57f7f11c200b3cf","d65d2c7b78784294a35fab421e2ae2cd6c741280b30870a46a62ebc380542e92","e4a276aef701ef7668b00b00db2d94d9689d8c9cd9ba3c025e17ab3122ea2fe4","13a37e89af2d5a2845c30c1e895ca8cab6042c628d5e5aae844e10c0a96a25e8","b1135037facdb98d3ba4c5af39d37408aafa0b0465a61df9ba0adc2682793e16"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SD-25-8912-W01"};
+const request = document.querySelector('#request');
+const result = document.querySelector('#result');
+request.addEventListener('submit', async event => {
+  event.preventDefault();
+  const [person, record] = await Promise.all([
+    digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
+  ]);
+  if (warrant.names.includes(person) && warrant.exhibits.includes(record)) {
+    result.textContent = warrant.received + warrant.number;
+  } else {
+    result.textContent = warrant.declined;
+  }
+});
+</script></body></html>

@@ -1,287 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DISTRICT ATTORNEY'S OFFICE — JCIU Felony Warrant Portal (Dossier #SD-26-4180)</title>
-<style>
-  :root {
-    --bg: #0a0d14;
-    --panel: #121826;
-    --ink: #eef2f8;
-    --muted: #94a3b8;
-    --gold: #d9a94c;
-    --crimson: #dc2626;
-    --emerald: #10b981;
-    --border: rgba(255,255,255,0.13);
-    --mono: "SF Mono", "Menlo", "Consolas", monospace;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: radial-gradient(circle at 50% 0%, #1a2236 0%, #06080e 100%);
-    color: var(--ink);
-    font-family: var(--sans);
-    min-height: 100vh;
-    padding-bottom: 48px;
-  }
-  .hidden { display: none !important; }
-  .da-bar {
-    background: #06090f; border-bottom: 2px solid var(--gold);
-    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
-  }
-  .da-left { display: flex; align-items: center; gap: 10px; }
-  .scales {
-    width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--gold);
-    display: flex; align-items: center; justify-content: center; font-size: 16px; background: #141c2e;
-  }
-  .da-title { font-family: var(--mono); font-size: 11px; font-weight: 900; color: var(--gold); letter-spacing: 0.7px; }
-  .da-sub { font-size: 10.5px; color: var(--muted); }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 20px 14px; }
-  .card {
-    background: var(--panel); border: 1px solid rgba(217,169,76,0.35);
-    border-radius: 18px; padding: 22px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
-  }
-  .q-lbl { display: block; font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--gold); margin: 15px 0 6px; line-height: 1.4; }
-  select {
-    width: 100%; background: #080c15; color: #fff; border: 1px solid rgba(255,255,255,0.22);
-    border-radius: 10px; padding: 11px 12px; font-size: 13.5px; outline: none;
-  }
-  select:focus { border-color: var(--gold); }
-  .btn-submit {
-    width: 100%; margin-top: 22px; background: var(--gold); color: #080b12;
-    border: none; border-radius: 12px; padding: 14px; font-size: 13.5px; font-weight: 900;
-    letter-spacing: 0.6px; cursor: pointer;
-  }
-  .reject-box {
-    margin-top: 18px; background: rgba(220,38,38,0.14); border: 1.5px solid var(--crimson);
-    border-radius: 14px; padding: 16px; color: #fecaca; font-size: 13.5px; line-height: 1.55;
-  }
-  .btn-reveal-anyway {
-    margin-top: 12px; width: 100%; background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.28); color: #f8fafc;
-    border-radius: 10px; padding: 11px; font-size: 12.5px; font-weight: 800; cursor: pointer;
-  }
-  .solution-box {
-    margin-top: 18px; background: linear-gradient(160deg, #0d261d 0%, #081510 100%);
-    border: 2px solid var(--emerald); border-radius: 16px; padding: 20px 18px;
-  }
-  .solution-box.neutral {
-    background: linear-gradient(160deg, #172033 0%, #0b101b 100%);
-    border-color: var(--gold);
-  }
-  .halcyon-box {
-    margin-top: 16px; background: rgba(217,169,76,0.10); border: 1px dashed rgba(217,169,76,0.65);
-    border-radius: 12px; padding: 14px; font-size: 12.5px; line-height: 1.55; color: #fef3c7;
-  }
-  .halcyon-code {
-    display: inline-block; font-family: var(--mono); font-weight: 900; background: #080c15;
-    color: var(--gold); border: 1px solid var(--gold); padding: 2px 8px; border-radius: 6px; letter-spacing: 0.8px;
-  }
-  .etsy-cta {
-    display: block; margin-top: 16px; text-align: center; background: var(--gold);
-    color: #080b11; text-decoration: none; font-weight: 900; font-size: 13px;
-    padding: 13px 16px; border-radius: 11px;
-  }
-</style>
-</head>
-<body>
-
-<div class="da-bar">
-  <div class="da-left">
-    <div class="scales">⚖️</div>
-    <div>
-      <div class="da-title" id="daTopTitle">OFFICE OF THE DISTRICT ATTORNEY</div>
-      <div class="da-sub" id="daTopSub">JCIU Electronic Felony Warrant Portal · Dossier #SD-26-4180</div>
-    </div>
-  </div>
-</div>
-
-<div class="wrap"><p><a style="color:#eac07c" href="exhibits.html">Source exhibits</a></p>
-  <div class="card">
-    <div style="font-family:var(--mono); font-size:11px; color:var(--gold); margin-bottom:6px;" id="formCode"></div>
-    <h1 style="font-size:21px; margin-bottom:8px;" id="hdr"></h1>
-    <p style="font-size:13px; color:var(--muted); line-height:1.5;" id="sub"></p>
-
-    <label class="q-lbl" id="q1Lbl" for="selKiller"></label>
-    <select id="selKiller"></select>
-
-    <label class="q-lbl" id="q2Lbl" for="selProof"></label>
-    <select id="selProof"></select>
-
-    <label class="q-lbl" id="badgeLbl" for="badge"></label>
-    <select id="badge"></select>
-
-    <label class="q-lbl" id="traceLbl" for="selTrace"></label>
-    <select id="selTrace"></select>
-
-    <label class="q-lbl" id="q3Lbl" for="selMotive"></label>
-    <select id="selMotive"></select>
-
-    <button class="btn-submit" id="btnSubmit"></button>
-    <div id="feedbackArea" class="hidden"></div>
-  </div>
-</div>
-
-<script>
-const lang = "en";
-
-const DA = {
-    topTitle: "OFFICE OF THE DISTRICT ATTORNEY",
-    topSub: "JCIU Electronic Felony Warrant System · Dossier #SD-26-4180",
-    formCode: "FORM JCIU-SD408 · FIVE-POINT INDICTMENT SUBMISSION",
-    hdr: "Submit Felony Arrest Warrant",
-    sub: "All five evidentiary findings must match verified records simultaneously to block administrative suicide closure and issue a felony arrest warrant.",
-    q1: "1. WHO MURDERED DR. JULIAN MERCER?",
-    q2: "2. DIGITAL TIMELINE PROOF — Which record locates Julian's phone when the 23:12 farewell text was sent?",
-    q2b: "3. ALIBI DECONSTRUCTION — Which record proves how badge #NH-44 was swiped at Metro Hospital during the murder?",
-    q2c: "4. PHYSICAL & LINGUISTIC TRACE — Which exhibit links hospital surgical staff directly to the Suite 408 laptop?",
-    q3: "5. DOCUMENTED MOTIVE — What forced the killer to silence Dr. Mercer before 8:00 AM?",
-    btn: "⚖️ SUBMIT FIVE-POINT WARRANT",
-    killers: [
-      ["", "— Select Suspect —"],
-      ["marcus", "Marcus Kline (Foundation CFO)"],
-      ["elena", "Elena Mercer (Estranged Wife)"],
-      ["david", "David Chen (Hotel Night Maintenance Chief)"],
-      ["victor", "Dr. Victor Sterling (Deputy Chief of Surgery)"],
-      ["camille", "Camille Laurent (VP Clinical Trials, Vespera Bio)"],
-      ["nora", "Dr. Nora Halstead (Chief Pediatric Resident)"]
-    ],
-    proofs: [
-      ["", "— Select Digital Record —"],
-      ["valet", "Hotel valet claim stub #0891"],
-      ["toll", "Harborview Bridge EZ-Pass toll log"],
-      ["wifi_watch", "22:38 final watch sample and examiner’s time window + iPhone 23:12 METRO_HOSP_STAFF_WIFI log"],
-      ["lock", "Suite 408 corridor deadbolt audit"]
-    ],
-    badges: [
-      ["", "— Select Alibi Record —"],
-      ["toll", "Bridge overhead camera photo"],
-      ["shift", "Pediatric ICU WhatsApp group messages (Samir Patel wearing coat/badge)"],
-      ["valet", "Valet ticket timestamp"],
-      ["memo", "Julian's 21:42 unsent voice memo"]
-    ],
-    traces: [
-      ["", "— Select Scene Trace —"],
-      ["tea", "Two porcelain chamomile tea cups on desk"],
-      ["bolt", "Unbroken exterior fire-escape tamper seal"],
-      ["chlorhexidine", "TR-19 4% chlorhexidine & nitrile residue on Return key + US spelling note"],
-      ["bar", "Harbor Room bar receipt #4410"]
-    ],
-    motives: [
-      ["", "— Select Documented Motive —"],
-      ["embezzle", "Concealing the $680,000 foundation transfer before Monday's audit"],
-      ["payout", "Collecting the $2.5M Prudential life insurance policy via staged suicide"],
-      ["revenge", "Avenging 7-year-old Lily Chen's death in Operating Room 7"],
-      ["chair", "Stopping Friday's Hospital Board vote to revoke surgical privileges"],
-      ["ipo", "Blocking Julian's FDA safety alert ahead of Vespera's $140M IPO"],
-      ["or7", "Covering up her 2024 OR-7 10x perfusion bolus (login NH-44) exposed by Nurse Martha Bell"]
-    ],
-    rejectTitle: "⚠️ WARRANT APPLICATION DENIED",
-    rejectBody: "One or more of your five selections conflict with the verified forensic, telemetry, or subpoena records. Cross-check timestamps, network metadata, and laboratory swabs.",
-    revealBtn: "Reveal Official Case Reconstruction Anyway",
-    winTitle: "✅ WARRANT SIGNED & TRANSMITTED — OUTSTANDING WORK, COMMANDER!",
-    neutralTitle: "📂 OFFICIAL JCIU CASE RECONSTRUCTION (#SD-26-4180)",
-    solutionHtml: `
-      <p style="margin-bottom:10px;"><strong>PERPETRATOR: DR. NORA HALSTEAD (Chief Pediatric Cardiac Resident)</strong></p>
-      <p style="margin-bottom:10px;"><strong>1. THE TRUE MOTIVE (2024 OR-7 COVER-UP):</strong> For two years, Dr. Julian Mercer blamed himself for 7-year-old Lily Chen's death in Operating Room 7 (4719 iPhone PIN = Floor <strong>4</strong> + OR-<strong>7</strong> + March <strong>19</strong>). On Oct 13, retired nurse Martha Bell sent Julian the saved thermal paper backup proving Nora (login NH-44) manually keyed a lethal 10x perfusion bolus while impaired on stimulants. At 21:48 Julian summoned Nora to Suite 408 for 22:15 to demand an 8:00 AM confession.</p>
-      <p style="margin-bottom:10px;"><strong>2. THE STAGED HOSPITAL ALIBI:</strong> At 21:55 on WhatsApp, Nora asked tall (5'10"), left-handed intern <strong>Samir Patel</strong> (in white sneakers) to wear her burgundy scrub coat and swipe her badge (#NH-44) at 22:18 &amp; 22:41—while petite (5'4") Nora drove her Silver Mazda CX-5 (7KPV-412) to the hotel in a rain slicker (CAM-EXT-01 + crumpled Valet Stub #0891: 22:11–22:46).</p>
-      <p style="margin-bottom:10px;"><strong>3. TRACE &amp; LINGUISTIC FINGERPRINTS:</strong> Julian let Nora in at 22:16. Wearing hospital nitrile gloves carrying <strong>4% Chlorhexidine</strong> surgical scrub, Nora laced his bourbon with Zolpidem drops and typed the 22:36 farewell note using <strong>American spelling</strong> (<em>apologize, theater, color, gray, dishonor</em>) instead of Oxford-educated Julian's British spelling.</p>
-      <p><strong>4. THE 23:12 TELEMETRY TRAP:</strong> The last optical sample from Julian’s watch was recorded at <strong>22:38:14</strong>. The medical window puts his death in Suite 408 before 23:12. Nora carried his iPhone back to Metro Hospital's B2 garage and sent herself the <strong>23:12</strong> farewell text—triggering an automatic connection to <strong>METRO_HOSP_STAFF_WIFI</strong> after the medical time window.</p>
-    `,
-    halcyonHtml: `Commander, the F-01 foundation transfer passed through Halcyon Fiduciary &amp; Escrow under <b>#HF-4108</b>. I’ve filed the reference with our liaison records.`,
-    etsyBtn: "Explore Velunoti cases on Etsy →"
-  };
-
-let audioCtx = null;
-function tone(f, d) {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-    o.frequency.value = f; g.gain.value = 0.06;
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(); o.stop(audioCtx.currentTime + d);
-  } catch (e) {}
-}
-
-function fillSelect(id, items) {
-  const el = document.getElementById(id);
-  const prev = el.value;
-  el.innerHTML = items.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-  if (prev) el.value = prev;
-}
-
-function renderSolutionCard(isVictory) {
-  const c = DA;
-  const fb = document.getElementById("feedbackArea");
-  fb.classList.remove("hidden");
-  fb.innerHTML = `
-    <div class="solution-box ${isVictory ? '' : 'neutral'}">
-      <div style="font-size:17px; font-weight:900; color:${isVictory ? '#34d399' : '#f4be4f'}; margin-bottom:12px;">
-        ${isVictory ? c.winTitle : c.neutralTitle}
-      </div>
-      <div style="font-size:13px; line-height:1.62; color:#e2e8f0;">${c.solutionHtml}</div>
-      <div class="halcyon-box">${c.halcyonHtml}</div>
-      <a class="etsy-cta" href="https://velunotistore.etsy.com" target="_blank" rel="noopener">${c.etsyBtn}</a>
-    </div>
-  `;
-}
-
-document.getElementById("btnSubmit").addEventListener("click", () => {
-  const k = document.getElementById("selKiller").value;
-  const p = document.getElementById("selProof").value;
-  const b = document.getElementById("badge").value;
-  const tr = document.getElementById("selTrace").value;
-  const m = document.getElementById("selMotive").value;
-  const c = DA;
-  const fb = document.getElementById("feedbackArea");
-  fb.classList.remove("hidden");
-
-  if (k === "nora" && p === "wifi_watch" && b === "shift" && tr === "chlorhexidine" && m === "or7") {
-    tone(523, 0.12);
-    setTimeout(() => tone(659, 0.12), 110);
-    setTimeout(() => tone(784, 0.12), 220);
-    setTimeout(() => tone(1046, 0.30), 330);
-    renderSolutionCard(true);
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>District Attorney · Warrant Request · SD-26-4180</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
+[hidden]{display:none!important}
+</style></head><body><main><header><p>SD-26-4180</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const warrant = {"names":["ece64bc6da5fbc7cbcc0174d8440d24eed85401d18e682b489585913402c704e","bfe2b8e66e80e7734adad5e5a99a559b880a939545a33e93e3a17831dfb3f110"],"exhibits":["ebab789db777b4b55e32f91e8984ccbea246654b4a04e76d437e2cff754d8fb5","d36f3ea141c076a3bd849b69fb05d28416d1d1918a0e359d93fd0369f4adb23c","e70f112334cbdab4dc9e97ce039b06483f62961ac80b5e8fb1b7787d8ff01518","06775a768b7141324426c925eb2564a8af5d231e1a4ff4529a1fc432256da213"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SD-26-4180-W01"};
+const request = document.querySelector('#request');
+const result = document.querySelector('#result');
+request.addEventListener('submit', async event => {
+  event.preventDefault();
+  const [person, record] = await Promise.all([
+    digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
+  ]);
+  if (warrant.names.includes(person) && warrant.exhibits.includes(record)) {
+    result.textContent = warrant.received + warrant.number;
   } else {
-    tone(195, 0.25);
-    fb.innerHTML = `
-      <div class="reject-box">
-        <div style="font-weight:900; margin-bottom:6px;">${c.rejectTitle}</div>
-        <div>${c.rejectBody}</div>
-        <button class="btn-reveal-anyway" id="btnForceReveal">${c.revealBtn}</button>
-      </div>
-    `;
-    document.getElementById("btnForceReveal").addEventListener("click", () => {
-      tone(440, 0.1);
-      renderSolutionCard(false);
-    });
+    result.textContent = warrant.declined;
   }
 });
-
-function renderAll() {
-  const c = DA;
-  document.documentElement.lang = lang;
-  document.getElementById("daTopTitle").textContent = c.topTitle;
-  document.getElementById("daTopSub").textContent = c.topSub;
-  document.getElementById("formCode").textContent = c.formCode;
-  document.getElementById("hdr").textContent = c.hdr;
-  document.getElementById("sub").textContent = c.sub;
-  document.getElementById("q1Lbl").textContent = c.q1;
-  document.getElementById("q2Lbl").textContent = c.q2;
-  document.getElementById("badgeLbl").textContent = c.q2b;
-  document.getElementById("traceLbl").textContent = c.q2c;
-  document.getElementById("q3Lbl").textContent = c.q3;
-  document.getElementById("btnSubmit").textContent = c.btn;
-  fillSelect("selKiller", c.killers);
-  fillSelect("selProof", c.proofs);
-  fillSelect("badge", c.badges);
-  fillSelect("selTrace", c.traces);
-  fillSelect("selMotive", c.motives);
-  document.getElementById("feedbackArea").classList.add("hidden");
-}
-
-renderAll();
-</script>
-</body>
-</html>
+</script></body></html>
