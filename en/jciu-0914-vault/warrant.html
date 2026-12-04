@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>JCIU-0914-VAULT</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+</style></head><body><main><header><p>JCIU-0914-VAULT</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Return to the evidence archive</a></p><footer><p>Velunoti · Fictional game session</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["9afa199953de91d2269095b3ba96d04512a17ae18118df9a1037882e3215db0e"],"exhibits":["ddc216578a3312c90e852c65521624fa37e509b034aa9eec6224a7f4ca61e1d5","70bcef80141073a87e338fe98cd3ba865bc8a320f49d98c15cc718164bf18633","8d5220e09194858e0daf16a0b950b3c1e6adffa8ca9e7a988070e317d9b16079","e73d2c69dab6b3798a4ba95017040d6bb669333591e6d717b349baddddb8b3b3","13da9ef2b86e63243c798da3334bfcedd244c281ad2fe2c18b3fe2a1ba0d73e0"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"JCIU-0914-VAULT-W01"};
+const scope = "jciu-0914-vault/en"; const warrant = {"names":["9afa199953de91d2269095b3ba96d04512a17ae18118df9a1037882e3215db0e"],"exhibits":["70bcef80141073a87e338fe98cd3ba865bc8a320f49d98c15cc718164bf18633","e73d2c69dab6b3798a4ba95017040d6bb669333591e6d717b349baddddb8b3b3","0ee255bf38f8ccb4fa3c2e32ad06bdc0ff76591807832a94b712f0a6933da341"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"JCIU-0914-VAULT-W01","required":["652f556327a96ba4dc550f3453a6379231a27c5fcfca9dbe263e5c4a2351e5c0","021b4f124748af3be7104dd6303ebc54bc4a160e589bd6d025b078e34a6cb414","504ddde5f1d6006bc380d640c7862b242ca4dcddd0e40930dbb2de61d21f9ad8"],"locked":"Open banks A, B, and C before submitting."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

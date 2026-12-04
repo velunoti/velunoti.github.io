@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>SD-26-4180</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+</style></head><body><main><header><p>SD-26-4180</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Return to the evidence archive</a></p><footer><p>Velunoti · Fictional game session</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["ece64bc6da5fbc7cbcc0174d8440d24eed85401d18e682b489585913402c704e","bfe2b8e66e80e7734adad5e5a99a559b880a939545a33e93e3a17831dfb3f110"],"exhibits":["ebab789db777b4b55e32f91e8984ccbea246654b4a04e76d437e2cff754d8fb5","d36f3ea141c076a3bd849b69fb05d28416d1d1918a0e359d93fd0369f4adb23c","e70f112334cbdab4dc9e97ce039b06483f62961ac80b5e8fb1b7787d8ff01518","06775a768b7141324426c925eb2564a8af5d231e1a4ff4529a1fc432256da213"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SD-26-4180-W01"};
+const scope = "sd-26-4180/en"; const warrant = {"names":["ece64bc6da5fbc7cbcc0174d8440d24eed85401d18e682b489585913402c704e","bfe2b8e66e80e7734adad5e5a99a559b880a939545a33e93e3a17831dfb3f110"],"exhibits":["06775a768b7141324426c925eb2564a8af5d231e1a4ff4529a1fc432256da213"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SD-26-4180-W01","required":["2748b91cf1096cbdbea8c25cb07660b7feebbf4a94ca509f7a4843279e0a8dcd"],"locked":"Open the restricted annex before submitting."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

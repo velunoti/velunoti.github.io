@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>SI-26-7315</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+</style></head><body><main><header><p>SI-26-7315</p><h1>District Attorney · Warrant Request</h1></header><form id="request"><label for="names">Name or names for the warrant</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Reference for one exhibit that supports your request</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Return to the evidence archive</a></p><footer><p>Velunoti · Fictional game session</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["d085b6c62f8679a92c94a001ba5d0f28b2abc022a2865a3980451aeef855e72b"],"exhibits":["94d154f952943cf5246584c9edc7d59dfe37bc008f35b63937eee0d33c15f68d","b08ef195a500a1f8056a22d1f8940df1bb69d4552bdea12dc01ab02e1d9938ab","3aec047a964d9e7a4c39132aeabe2859939f76410ebe07ef5cb86e7d69f2a3b3","3a8cfe81d50302b031cde30603c4bbfbe2af5a32fffb80a034f4a9da9d315153"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SI-26-7315-W01"};
+const scope = "si-26-7315/en"; const warrant = {"names":["d085b6c62f8679a92c94a001ba5d0f28b2abc022a2865a3980451aeef855e72b"],"exhibits":["3aec047a964d9e7a4c39132aeabe2859939f76410ebe07ef5cb86e7d69f2a3b3","ce61ea3daee13201b56c40aed82353f6ac912265ece35515101fbc01bf515a94"],"received":"In-game arrest warrant issued. Receipt no. ","declined":"The request could not be verified with those entries.","number":"SI-26-7315-W01","required":["f72304bf13b01c11b1c6ecbf411287bf9d462f336a1c0951337c78d729fb902a"],"locked":"Open the restricted annex before submitting."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>SI-26-9012</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
+</style></head><body><main><header><p>SI-26-9012</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Delil arşivine dön</a></p><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["236cbd0be49e37fa47871bc42da359e16da78133dc1dac121ecc68408c76a820"],"exhibits":["73a1d0f4b7ab75228ed514f5471507dbe611f29ab6ff790a4402207f6dd5fec8","0efd272cef5d92f275c116876eb954c5510dcb912ce608f79eff59344e9c8ad2","6f92043ba4760ccf12d1c8a462d076e02a9ecadd01f5e6adc8b9e7daa0a5e564","3abfb62b20c48c8fc67ad671ed493662708a5f7a91df5c9684cd695d0e02ab0a"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-26-9012-W01"};
+const scope = "si-26-9012/tr"; const warrant = {"names":["236cbd0be49e37fa47871bc42da359e16da78133dc1dac121ecc68408c76a820"],"exhibits":["73a1d0f4b7ab75228ed514f5471507dbe611f29ab6ff790a4402207f6dd5fec8","2f457a11d9a3c65409dc0f303d12cc70cd4b6a12a532ea76167fd686322a38f6"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-26-9012-W01","required":["e8cbe7dd3ffa0568f1c2fc914d6df6dcfc2ce6c1f7c9714039169df3a4216162"],"locked":"Talep için önce ilgili kapalı eki açın."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

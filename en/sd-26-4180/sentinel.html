@@ -126,27 +126,10 @@
   .lock-time { text-align: center; font-size: 52px; font-weight: 200; letter-spacing: -1px; }
   .lock-date { text-align: center; font-size: 13.5px; color: #cbd5e1; margin-bottom: 26px; }
   .pin-prompt { text-align: center; font-size: 13px; color: #e2e8f0; margin-bottom: 14px; min-height: 18px; }
-  .pin-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; }
-  .pin-dot {
-    width: 13px; height: 13px; border-radius: 50%;
-    border: 1.8px solid rgba(255,255,255,0.75); transition: background 0.12s;
-  }
-  .pin-dot.filled { background: #fff; }
-  .pin-dots.shake { animation: shake 0.35s linear; }
-  @keyframes shake {
-    0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)}
-  }
-  .keypad {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 14px; max-width: 256px; margin: 0 auto;
-  }
-  .k-btn {
-    aspect-ratio: 1 / 1; border-radius: 50%;
-    background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.14);
-    color: #fff; font-size: 25px; font-weight: 400; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .k-btn span { font-size: 8.5px; letter-spacing: 1.6px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .phone-entry {max-width:256px;margin:auto}
+  .phone-entry input {margin:0;text-align:center}
+  .phone-entry button {margin-top:12px}
+
   .k-btn:active { background: rgba(255,255,255,0.32); }
 
   /* UNLOCKED APPS */
@@ -260,12 +243,12 @@
         <div class="dynamic-island"></div>
         <div class="lock-time">23:40</div>
         <div class="lock-date" id="lockDate"></div>
-        <div class="pin-prompt" id="pinPrompt"></div>
-        <div class="pin-dots" id="pinDots">
-          <div class="pin-dot"></div><div class="pin-dot"></div>
-          <div class="pin-dot"></div><div class="pin-dot"></div>
-        </div>
-        <div class="keypad" id="keypad"></div>
+        <form id="phoneGate" class="phone-entry">
+          <label class="pin-prompt" for="phonePass" id="pinPrompt"></label>
+          <input id="phonePass" type="password" inputmode="numeric" autocomplete="off" required maxlength="12">
+          <button class="btn-primary" id="phoneSubmit" type="submit"></button>
+          <div class="err-msg" id="phoneError" aria-live="polite"></div>
+        </form>
       </div>
 
       <div id="phoneUnlocked" class="hidden">
@@ -356,7 +339,6 @@
 
 <script>
 const lang = "en";
-let enteredPin = "";
 let currentChatId = null;
 
 const COPY = {
@@ -371,7 +353,8 @@ const COPY = {
     modPhone: "📱 Exhibit #E-02 (iPhone)",
     modAudio: "📼 Encrypted Audio Vault",
     lockDate: "Wednesday, October 14",
-    pinPrompt: "Enter Passcode",
+    pinPrompt: "Phone passcode",
+    phoneSubmit: "Open phone",
     pinWrong: "Wrong Passcode. Try Again.",
     subVoice: "🎙️ Voice Memos",
     subHealth: "❤️ Watch & Wi-Fi",
@@ -421,17 +404,17 @@ const COPY = {
         snip: "Dr. Mercer, I kept the OR-7 paper pump tape...",
         msgs: [
           { out: false, t: "Oct 13 · 9:14 PM", txt: "Dr. Mercer, my conscience won't let me sleep anymore. Before the power reset wiped the digital memory during Lily Chen's surgery on March 19, the thermal paper backup printed out in my locker.", net: "Cell: Northside Residential #N-11" },
-          { out: false, t: "Oct 13 · 9:16 PM", txt: "Look at the override code: YOU didn't cause Lily's shock. Resident login 'NH-44' (Dr. Nora Halstead) manually keyed a 10x potassium/perfusion bolus! Her hands were shaking from amphetamines all shift!", net: "Cell: Northside Residential #N-11" },
-          { out: true, t: "Oct 13 · 9:30 PM", txt: "Dear God, Martha... Keep that printout safe. I am confronting her tomorrow night before the Gala and taking this straight to the District Attorney.", net: "Wi-Fi: Harborview_Guest_5G" }
+          { out: false, t: "Oct 13 · 9:16 PM", txt: "The operator field says NH-44. I’ll keep the signed thermal original in its sleeve.", net: "Cell: Northside Residential #N-11" },
+          { out: true, t: "Oct 13 · 9:30 PM", txt: "Thank you, Martha. I’ll request the duty roster and bring both records to the prosecutor.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "group", name: "Pediatric ICU Night Shift", color: "#1d4e89", initials: "IC", time: "10:42 PM",
-        snip: "Samir: I used your badge both times.",
+        snip: "Samir: Both trays are upstairs.",
         msgs: [
           { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 9:55 PM", txt: "@Samir Patel Hey Samir, my knee is killing me—I'm lying down in Call Room B for 45 mins, please don't knock. Can you grab my burgundy scrub coat and badge off the hook and pick up the heparin trays from supply on the third floor? Once around 10:15 and again around 10:40 PM.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
           { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 9:57 PM", txt: "On it Chief! Put your coat on over my hoodie so the pockets hold the vials, heading down in my sneakers now.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 10:42 PM", txt: "All set, Dr. Halstead! I used your badge both times. Your coat and badge are back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
+          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 10:42 PM", txt: "All set, Dr. Halstead! I put everything back on the hook. Your coat and badge are back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
         ]
       },
       {
@@ -490,45 +473,25 @@ function beep(freq, dur) {
   }
 });
 
-// Build realistic iOS keypad (ZERO hints!)
-const kp = document.getElementById("keypad");
-const letters = {2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"};
-[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(k => {
-  if (k === "") { kp.appendChild(document.createElement("div")); return; }
-  const b = document.createElement("button");
-  b.className = "k-btn";
-  b.innerHTML = k === "⌫" ? "⌫" : `${k}${letters[k] ? `<span>${letters[k]}</span>` : `<span>&nbsp;</span>`}`;
-  b.addEventListener("click", () => onKey(String(k)));
-  kp.appendChild(b);
-});
-
-function onKey(k) {
-  beep(640, 0.04);
-  if (k === "⌫") enteredPin = enteredPin.slice(0, -1);
-  else if (enteredPin.length < 4) enteredPin += k;
-
-  const dots = document.querySelectorAll(".pin-dot");
-  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
-
-  if (enteredPin.length === 4) {
-    if (enteredPin === "4719") {
-      beep(880, 0.12);
-      setTimeout(() => beep(1174, 0.2), 110);
-      document.getElementById("phoneLocked").classList.add("hidden");
-      document.getElementById("phoneUnlocked").classList.remove("hidden");
-    } else {
-      beep(200, 0.22);
-      const wrap = document.getElementById("pinDots");
-      wrap.classList.add("shake");
-      document.getElementById("pinPrompt").textContent = COPY.pinWrong;
-      setTimeout(() => {
-        wrap.classList.remove("shake");
-        enteredPin = "";
-        dots.forEach(d => d.classList.remove("filled"));
-      }, 420);
-    }
-  }
+async function verifyAccessCode(value, expected) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
+
+document.getElementById("phoneGate").addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = document.getElementById("phonePass");
+  const ok = await verifyAccessCode(input.value.trim(), "7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5");
+  if (ok) {
+    document.getElementById("phoneLocked").classList.add("hidden");
+    document.getElementById("phoneUnlocked").classList.remove("hidden");
+  } else {
+    beep(200, 0.22);
+    document.getElementById("phoneError").textContent = COPY.pinWrong;
+    input.select();
+  }
+});
 
 // Login Authentication: oliviavelunoti / ov1250!
 function attemptLogin() {
@@ -628,10 +591,10 @@ document.getElementById("btnWaBack").addEventListener("click", () => {
   document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
 });
 
-// Audio Vault Unlock (0408 — zero hints shown on screen!)
-document.getElementById("btnUnlockAudio").addEventListener("click", () => {
+// Audio archive unlock
+document.getElementById("btnUnlockAudio").addEventListener("click", async () => {
   const v = document.getElementById("audCodeInput").value.trim();
-  if (v === "0408") {
+  if (await verifyAccessCode(v, "0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18")) {
     beep(920, 0.15);
     document.getElementById("audioLockCard").classList.add("hidden");
     document.getElementById("audioUnlockedBox").classList.remove("hidden");
@@ -688,6 +651,7 @@ function renderAll() {
   document.getElementById("modBtnAudio").textContent = c.modAudio;
   document.getElementById("lockDate").textContent = c.lockDate;
   document.getElementById("pinPrompt").textContent = c.pinPrompt;
+  document.getElementById("phoneSubmit").textContent = c.phoneSubmit;
   document.getElementById("subTabVoice").textContent = c.subVoice;
   document.getElementById("subTabHealth").textContent = c.subHealth;
   document.getElementById("waHeaderSub").textContent = c.waSub;

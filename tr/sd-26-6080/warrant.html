@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>SD-26-6080</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
+</style></head><body><main><header><p>SD-26-6080</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Delil arşivine dön</a></p><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["1ffedc9b2137d2132f30c9dc98b398d6d5571d53ce0fb5c3b1d7ee929e2f8e90"],"exhibits":["408fb69e65520532a8fae743adac72f19e92c48e206a334c51716566a4eb9e6c","b1c2615c80bf931b787cf261c17099d1b7928de10a67413b33dfabf36b12114b","a21d713d2ca263e5919e954d81350823089336d8a062848ad476816bb3f4b123","532fb7159f0cf79f2c1f52e30db61795257e18d5461b943d1954ebc95278b233","ff889bf3272be390d78ca00581b71f8deaf50bb281f0a8909564717041e6e41a"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SD-26-6080-W01"};
+const scope = "sd-26-6080/tr"; const warrant = {"names":["1ffedc9b2137d2132f30c9dc98b398d6d5571d53ce0fb5c3b1d7ee929e2f8e90"],"exhibits":["a21d713d2ca263e5919e954d81350823089336d8a062848ad476816bb3f4b123","e26a1cba05f6fc5939e0565b5e08b83635c5464f43644756d74600159fbf9a39"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SD-26-6080-W01","required":["40999d51b95369ebe4b5953f11f97c50148a7ed4be28cef6193baf6f3ccbacc0"],"locked":"Talep için önce ilgili kapalı eki açın."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

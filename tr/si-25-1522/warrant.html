@@ -21,7 +21,7 @@ output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>SI-25-1522</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
+</style></head><body><main><header><p>SI-25-1522</p><h1>Başsavcılık · Tutuklama Talebi</h1></header><form id="request"><label for="names">Tutuklama talebinde adı geçecek kişi veya kişiler</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi dayandırdığınız bir delilin numarası</label><input id="exhibit" name="exhibit" required autocomplete="off" maxlength="45"><button type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Delil arşivine dön</a></p><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -32,11 +32,30 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const warrant = {"names":["f349a93f92dc9745d89fa67f707a6442f5ef94693f167ab97d6bccd0e5a00fe8"],"exhibits":["a8abd4cc1e77dad337b58d3d03805ec6e228938145d17ba22b31d16f446bc2ed","c47a0b9045c1cb8ad096fe339077cd5b22ba8d70bd08c0fb2a37cab951924f49","4469bdf6cdd16d7c1393ab19942e2ec11414d807f881340160ba63268c4a59fd","375b113bb366cb98a1d60cdf19de88d68c2b625aea728cb387679788f0627c8a","530e5032b130018197bc8e4b1b6d68c646de1df6178d08644967d48a226b7b0a"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-25-1522-W01"};
+const scope = "si-25-1522/tr"; const warrant = {"names":["f349a93f92dc9745d89fa67f707a6442f5ef94693f167ab97d6bccd0e5a00fe8"],"exhibits":["c47a0b9045c1cb8ad096fe339077cd5b22ba8d70bd08c0fb2a37cab951924f49","4469bdf6cdd16d7c1393ab19942e2ec11414d807f881340160ba63268c4a59fd","c106d42755345ef8bde25f16125fe2af2d5bb707c8122c72351cf374ada2b3e3"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-25-1522-W01","required":["4d580e85d39f0d58c35d02f3ccfef2b6ef154dbbfce9c2f6846cf7c654e49c06"],"locked":"Talep için önce ilgili kapalı eki açın."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  try {
+    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
+    return Array.isArray(stored) ? stored : [];
+  } catch { return []; }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 request.addEventListener('submit', async event => {
   event.preventDefault();
+  const saved = readProgress();
+  const transferred = location.hash.slice(1).split('.');
+  const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+    await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+  if (!confirmed.every(Boolean)) {
+    result.textContent = warrant.locked;
+    return;
+  }
   const [person, record] = await Promise.all([
     digest(names(request.elements.names.value)), digest(code(request.elements.exhibit.value))
   ]);

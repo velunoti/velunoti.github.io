@@ -126,27 +126,10 @@
   .lock-time { text-align: center; font-size: 52px; font-weight: 200; letter-spacing: -1px; }
   .lock-date { text-align: center; font-size: 13.5px; color: #cbd5e1; margin-bottom: 26px; }
   .pin-prompt { text-align: center; font-size: 13px; color: #e2e8f0; margin-bottom: 14px; min-height: 18px; }
-  .pin-dots { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; }
-  .pin-dot {
-    width: 13px; height: 13px; border-radius: 50%;
-    border: 1.8px solid rgba(255,255,255,0.75); transition: background 0.12s;
-  }
-  .pin-dot.filled { background: #fff; }
-  .pin-dots.shake { animation: shake 0.35s linear; }
-  @keyframes shake {
-    0%,100%{transform:translateX(0)} 25%{transform:translateX(-10px)} 75%{transform:translateX(10px)}
-  }
-  .keypad {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: 14px; max-width: 256px; margin: 0 auto;
-  }
-  .k-btn {
-    aspect-ratio: 1 / 1; border-radius: 50%;
-    background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.14);
-    color: #fff; font-size: 25px; font-weight: 400; cursor: pointer;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-  }
-  .k-btn span { font-size: 8.5px; letter-spacing: 1.6px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+  .phone-entry {max-width:256px;margin:auto}
+  .phone-entry input {margin:0;text-align:center}
+  .phone-entry button {margin-top:12px}
+
   .k-btn:active { background: rgba(255,255,255,0.32); }
 
   /* UNLOCKED APPS */
@@ -260,12 +243,12 @@
         <div class="dynamic-island"></div>
         <div class="lock-time">23:40</div>
         <div class="lock-date" id="lockDate"></div>
-        <div class="pin-prompt" id="pinPrompt"></div>
-        <div class="pin-dots" id="pinDots">
-          <div class="pin-dot"></div><div class="pin-dot"></div>
-          <div class="pin-dot"></div><div class="pin-dot"></div>
-        </div>
-        <div class="keypad" id="keypad"></div>
+        <form id="phoneGate" class="phone-entry">
+          <label class="pin-prompt" for="phonePass" id="pinPrompt"></label>
+          <input id="phonePass" type="password" inputmode="numeric" autocomplete="off" required maxlength="12">
+          <button class="btn-primary" id="phoneSubmit" type="submit"></button>
+          <div class="err-msg" id="phoneError" aria-live="polite"></div>
+        </form>
       </div>
 
       <div id="phoneUnlocked" class="hidden">
@@ -356,7 +339,6 @@
 
 <script>
 const lang = "tr";
-let enteredPin = "";
 let currentChatId = null;
 
 const COPY = {
@@ -371,7 +353,8 @@ const COPY = {
     modPhone: "📱 Kanıt #E-02 (iPhone)",
     modAudio: "📼 Şifreli Ses Kasası",
     lockDate: "14 Ekim Çarşamba",
-    pinPrompt: "Parolayı Girin",
+    pinPrompt: "Telefon parolası",
+    phoneSubmit: "Telefonu aç",
     pinWrong: "Hatalı Parola. Tekrar Deneyin.",
     subVoice: "🎙️ Sesli Not",
     subHealth: "❤️ Saat & Wi-Fi",
@@ -409,11 +392,11 @@ const COPY = {
         id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
         snip: "Affet beni Nora. Bu utancı taşıyamam...",
         msgs: [
-          { out: true, t: "14 Eki · 17:20", txt: "Nora, 15 Ekim akşamındaki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. [İngilizce aslı Oxford imlasıyla: 'honour' ve 'colour']", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
+          { out: true, t: "14 Eki · 17:20", txt: "Nora, 15 Ekim akşamındaki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. (honour to announce; surgical colour charts)", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
           { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, kariyerimi size borçluyum. Bu gece Metro Çocuk Yoğun Bakım'da nöbetteyim, sabah görüşürüz!", net: "Baz: Metro Hastanesi Sektör #M-02" },
           { out: true, t: "14 Eki · 19:24", txt: "Nora, Martha’dan bir belge geldi. Bu akşam mutlaka konuşmamız gerekiyor.", net: "Wi-Fi: Harborview_Guest_5G" },
           { out: true, t: "14 Eki · 21:48", txt: "Nora. Çağrı cihazını yarım saatliğine devret. Onu çeyrek geçe Süit 408’e gel. OR-7 kağıt pompa dökümü elimde. Bu gece beni polisi aramak zorunda bırakma.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
-          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. [İngilizce metin Amerikan imlasıyla: 'apologize', 'theater', 'color', 'gray', 'dishonor'!]", net: "Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)" }
+          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. (I apologize; operating theater; the color of my world has been gray.)", net: "Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)" }
         ]
       },
       {
@@ -421,17 +404,17 @@ const COPY = {
         snip: "Dr. Mercer, OR-7 kağıt pompa çıktısını sakladım...",
         msgs: [
           { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, vicdanım artık elvermiyor. 19 Mart 2024'te Lily Chen ameliyatında dijital hafıza sıfırlanmadan önce termal kağıt yedeği dolabımda basılmıştı.", net: "Baz: Kuzey Yakası #N-11" },
-          { out: false, t: "13 Eki · 21:16", txt: "Şu koda bakın: Çocuğu şoka sokan siz değilsiniz! Sisteme 'NH-44' koduyla giren Dr. Nora Halstead dozu 10 katına çıkarmış! O gece amfetamin almıştı, elleri titriyordu!", net: "Baz: Kuzey Yakası #N-11" },
-          { out: true, t: "13 Eki · 21:30", txt: "Aman Tanrım Martha... O çıktıyı sakla. Yarın gece galadan önce yüzleşip sabah Başsavcılığa teslim edeceğim.", net: "Wi-Fi: Harborview_Guest_5G" }
+          { out: false, t: "13 Eki · 21:16", txt: "Operatör hanesinde NH-44 yazıyor. İmzalı termal aslı kılıfında saklayacağım.", net: "Baz: Kuzey Yakası #N-11" },
+          { out: true, t: "13 Eki · 21:30", txt: "Teşekkür ederim Martha. Vardiya listesini isteyip iki belgeyi sabah savcılığa vereceğim.", net: "Wi-Fi: Harborview_Guest_5G" }
         ]
       },
       {
         id: "group", name: "Çocuk Yoğun Bakım Gece Nöbeti", color: "#1d4e89", initials: "YB", time: "22:42",
-        snip: "Samir: Kartınızı iki seferde de okuttum hocam.",
+        snip: "Samir: İki tepsi de üst katta.",
         msgs: [
           { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir dizim çok ağrıyor, Nöbet Odası B'de 45 dk uzanacağım, sakın kapıyı çalmayın. Askıdaki bordo önlüğümü ve yaka kartımı alıp üçüncü kattaki ilaç deposundan iki kez heparin alır mısın? İlki onu çeyrek geçe, ikincisi de on bire yirmi kala gibi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
           { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Hemen hocam! Tüpleri taşımak için önlüğünüzü giydim, spor ayakkabılarımla iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "İkisini de aldım hocam. Kartınızı iki seferde de okuttum. Önlüğünüzü ve kartınızı askıya bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
+          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "İkisini de aldım hocam. Askıdaki her şeyi yerine bıraktım. Önlüğünüzü ve kartınızı askıya bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
         ]
       },
       {
@@ -490,45 +473,25 @@ function beep(freq, dur) {
   }
 });
 
-// Build realistic iOS keypad (ZERO hints!)
-const kp = document.getElementById("keypad");
-const letters = {2:"ABC",3:"DEF",4:"GHI",5:"JKL",6:"MNO",7:"PQRS",8:"TUV",9:"WXYZ"};
-[1,2,3,4,5,6,7,8,9,"",0,"⌫"].forEach(k => {
-  if (k === "") { kp.appendChild(document.createElement("div")); return; }
-  const b = document.createElement("button");
-  b.className = "k-btn";
-  b.innerHTML = k === "⌫" ? "⌫" : `${k}${letters[k] ? `<span>${letters[k]}</span>` : `<span>&nbsp;</span>`}`;
-  b.addEventListener("click", () => onKey(String(k)));
-  kp.appendChild(b);
-});
-
-function onKey(k) {
-  beep(640, 0.04);
-  if (k === "⌫") enteredPin = enteredPin.slice(0, -1);
-  else if (enteredPin.length < 4) enteredPin += k;
-
-  const dots = document.querySelectorAll(".pin-dot");
-  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
-
-  if (enteredPin.length === 4) {
-    if (enteredPin === "4719") {
-      beep(880, 0.12);
-      setTimeout(() => beep(1174, 0.2), 110);
-      document.getElementById("phoneLocked").classList.add("hidden");
-      document.getElementById("phoneUnlocked").classList.remove("hidden");
-    } else {
-      beep(200, 0.22);
-      const wrap = document.getElementById("pinDots");
-      wrap.classList.add("shake");
-      document.getElementById("pinPrompt").textContent = COPY.pinWrong;
-      setTimeout(() => {
-        wrap.classList.remove("shake");
-        enteredPin = "";
-        dots.forEach(d => d.classList.remove("filled"));
-      }, 420);
-    }
-  }
+async function verifyAccessCode(value, expected) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
+
+document.getElementById("phoneGate").addEventListener("submit", async event => {
+  event.preventDefault();
+  const input = document.getElementById("phonePass");
+  const ok = await verifyAccessCode(input.value.trim(), "7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5");
+  if (ok) {
+    document.getElementById("phoneLocked").classList.add("hidden");
+    document.getElementById("phoneUnlocked").classList.remove("hidden");
+  } else {
+    beep(200, 0.22);
+    document.getElementById("phoneError").textContent = COPY.pinWrong;
+    input.select();
+  }
+});
 
 // Login Authentication: oliviavelunoti / ov1250!
 function attemptLogin() {
@@ -628,10 +591,10 @@ document.getElementById("btnWaBack").addEventListener("click", () => {
   document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
 });
 
-// Audio Vault Unlock (0408 — zero hints shown on screen!)
-document.getElementById("btnUnlockAudio").addEventListener("click", () => {
+// Audio archive unlock
+document.getElementById("btnUnlockAudio").addEventListener("click", async () => {
   const v = document.getElementById("audCodeInput").value.trim();
-  if (v === "0408") {
+  if (await verifyAccessCode(v, "0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18")) {
     beep(920, 0.15);
     document.getElementById("audioLockCard").classList.add("hidden");
     document.getElementById("audioUnlockedBox").classList.remove("hidden");
@@ -688,6 +651,7 @@ function renderAll() {
   document.getElementById("modBtnAudio").textContent = c.modAudio;
   document.getElementById("lockDate").textContent = c.lockDate;
   document.getElementById("pinPrompt").textContent = c.pinPrompt;
+  document.getElementById("phoneSubmit").textContent = c.phoneSubmit;
   document.getElementById("subTabVoice").textContent = c.subVoice;
   document.getElementById("subTabHealth").textContent = c.subHealth;
   document.getElementById("waHeaderSub").textContent = c.waSub;
