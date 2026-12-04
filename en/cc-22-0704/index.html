@@ -32,7 +32,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const data = {"annexes":[{"salt":"velunoti-annex/cc-22-0704/en/0","iv":"5994f30d0684767eea80d3cf","files":["annex-0-0.js","annex-0-1.js","annex-0-2.js"],"check":"e41fbda961c9b0a19e1232a464bdf5a03c5b5568b12147ee234d4a473c425beb"}],"words":false,"bad":"The credential could not be verified.","good":"Exhibits available.","partial":"Banks available","failed":"The annex could not be loaded. Try again."}; const scope = "cc-22-0704/en"; const photoStock = "../../exhibit-media/";
+const data = {"annexes":[{"salt":"velunoti-annex/cc-22-0704/en/0","iv":"6dc09d4cf4ce9fcd4ca5c597","files":["annex-0-0.js","annex-0-1.js","annex-0-2.js","annex-0-3.js","annex-0-4.js","annex-0-5.js"],"check":"e41fbda961c9b0a19e1232a464bdf5a03c5b5568b12147ee234d4a473c425beb"}],"words":false,"bad":"The credential could not be verified.","good":"Exhibits available.","partial":"Banks available","failed":"The annex could not be loaded. Try again."}; const scope = "cc-22-0704/en"; const photoStock = "../../exhibit-media/";
 
 const paper = new Map();
 const families = {

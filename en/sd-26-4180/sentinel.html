@@ -341,116 +341,7 @@
 const lang = "en";
 let currentChatId = null;
 
-const COPY = {
-    govSub: "Sentinel Digital Evidence & Forensic Mirror",
-    govWarn: "Fictional game terminal · Use the credentials printed in the dossier.",
-    loginTitle: "FBI Sentinel Terminal Sign-In",
-    loginSub: "Enter your assigned Special Agent credentials to access Dossier #SD-26-4180 digital exhibits.",
-    lblUser: "SPECIAL AGENT USERNAME",
-    lblPass: "TERMINAL PASSWORD",
-    btnLogin: "AUTHENTICATE SESSION →",
-    loginErr: "ACCESS DENIED: Invalid Special Agent username or password.",
-    modPhone: "📱 Exhibit #E-02 (iPhone)",
-    modAudio: "📼 Encrypted Audio Vault",
-    lockDate: "Wednesday, October 14",
-    pinPrompt: "Phone passcode",
-    phoneSubmit: "Open phone",
-    pinWrong: "Wrong Passcode. Try Again.",
-    subVoice: "🎙️ Voice Memos",
-    subHealth: "❤️ Watch & Wi-Fi",
-    waSub: "Forensic Extraction · Tap 'ⓘ Net Info' on any message for router/cell metadata",
-    vmTag: "UNSENT VOICE MEMO DRAFT · LOCAL STORAGE",
-    vmTitle: "Oct 14, 2026 · 21:42 — 'Before Tomorrow's Gala'",
-    vmText: "Julian Mercer. Recording at 9:42 PM. For two years, I blamed myself for little Lily Chen's death in Operating Room 7. Last night, Martha Bell, a retired nurse, sent me a paper copy of the perfusion pump log. It was printed before the digital records were wiped. The log shows that someone I trusted set the pump to ten times the intended dose. They let me carry the guilt. They're coming to Suite 408 at 10:15 PM. Either they confess to the Medical Board and the prosecutor at 8:00 AM tomorrow, or I hand this file over myself.",
-    hlEye: "APPLE WATCH SERIES 9 + iOS NETWORK TELEMETRY",
-    hlTitle: "Oct 14, 2026 — Synchronized Biometric & Wi-Fi Log",
-    healthLogs: [
-      { t: "22:14:02", txt: "Heart Rate: 76 bpm · Connected Wi-Fi: Harborview_Guest_5G (Suite 408)", crit: false },
-      { t: "22:24:19", txt: "Heart Rate: 109 bpm (Elevated stress) · Harborview_Guest_5G", crit: false },
-      { t: "22:33:08", txt: "Heart Rate: 41 bpm (Severe respiratory/cardiac depression)", crit: true },
-      { t: "22:38:14", txt: "⚠️ LAST OPTICAL SAMPLE. The watch was found on Mercer’s wrist in Suite 408.", crit: true },
-      { t: "22:43:05", txt: "iPhone Barometer & Accelerometer: Rapid footsteps + 4-floor elevator descent (Watch remained motionless in Suite 408)", crit: true },
-      { t: "23:11:52", txt: "📡 iPhone Auto-Joined Known Wi-Fi: METRO_HOSP_STAFF_WIFI (Metro Hospital Underground Garage B2)", crit: true },
-      { t: "23:38:40", txt: "📡 iPhone Auto-Joined Wi-Fi: Harborview_Guest_5G (Hotel 4th Floor Corridor)", crit: false }
-    ],
-    audEye: "PRECINCT & HOTEL ENCRYPTED AUDIO ARCHIVE",
-    audTitle: "Restricted Audio Locker — Dossier #SD-26-4180",
-    audSub: "Enter the 4-digit numeric security PIN assigned by Precinct Evidence Control.",
-    audBtn: "DECRYPT AUDIO LOCKER →",
-    audErr: "ACCESS DENIED: Incorrect 4-digit security PIN.",
-    t1Eye: "RECORDING #A-01 · HARBORVIEW 911 EMERGENCY DISPATCH",
-    t1Title: "Oct 14, 2026 · 23:40:12 — Caller: Dr. Nora Halstead",
-    t1Text: "DISPATCHER: 911. What is the address of your emergency?\nDR. NORA HALSTEAD: Harborview Grand Hotel. Suite 408. Please, send paramedics! It's Dr. Julian Mercer. He's cold. He's not breathing. He texted me a goodbye message at 11:12 PM. I was on ICU duty at Metro Hospital. I drove straight over and had maintenance unlock the door. Oh God, there's a suicide note open on his laptop.",
-    t2Eye: "RECORDING #A-02 · 4TH FLOOR SERVICE CORRIDOR INTERCOM",
-    t2Title: "Oct 14, 2026 · 22:03:40 — Suite 408 Threshold",
-    t2Text: "[Door unlatches. Heavy rain audible from the corridor window.]\nDR. MERCER: Come in for a moment, David. Please.\nDAVID CHEN: Dr. Mercer, if Captain Miller or hotel management sees my master keycard logged on your door, I'll be fired...\nDR. MERCER: Take this cashier's check. $150,000 for Lily's scholarship fund. Look me in the eye, David. I know what happened to Lily in Operating Room 7. The pump log shows the wrong dose. By 9:00 AM tomorrow, I swear the truth will be in the prosecutor's hands.\nDAVID CHEN: You're telling the truth. Thank you, Doctor. Goodnight.\n[Door latches and deadbolts from inside at 22:08:04.]",
-    t3Eye: "RECORDING #A-03 · HOTEL LOBBY LOUNGE BAR SECURITY AUDIO",
-    t3Title: "Oct 14, 2026 · 21:44:18 — Harborview Ground-Floor Lounge",
-    t3Text: "[Low lounge-bar ambience.]\nDR. VICTOR STERLING: Twenty-two years I built that department, Julian, and you want the board to strip my privileges on Friday?! Pour me another double Macallan!\nBARTENDER (M. TORRES): Easy, Dr. Sterling. You can barely stand. Dr. Mercer already went upstairs twenty minutes ago. Give me your BMW keys. I'm calling an Uber to take you home to Northshore right now.\nDR. STERLING: Fine. Call the damn car.",
-    chats: [
-      {
-        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "11:12 PM",
-        snip: "Forgive me Nora. I cannot carry this dishonor...",
-        msgs: [
-          { out: true, t: "Oct 14 · 5:20 PM", txt: "Nora, at the Foundation Gala on the evening of October 15 it will be my honour to announce your fellowship. Your surgical colour charts were spotless.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
-          { out: false, t: "Oct 14 · 5:24 PM", txt: "Thank you so much, Julian! I owe my entire career to you. I'm covering Pediatric ICU at Metro tonight, see you bright and early!", net: "Cell: Metro Hospital Sector #M-02" },
-          { out: true, t: "Oct 14 · 7:24 PM", txt: "Nora, Martha sent me a document. We need to talk tonight.", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: true, t: "Oct 14 · 9:48 PM", txt: "Nora. Hand off your pager for half an hour. Come to Suite 408 around 10:15 PM. I have the paper pump log from OR-7. Do not make me call the police tonight.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" },
-          { out: true, t: "Oct 14 · 11:12 PM", txt: "Forgive me Nora. I apologize for everything. Since little Lily died in my operating theater, the color of my world has been gray. I cannot carry this dishonor.", net: "Auto-Connected Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hospital Underground Garage B2)" }
-        ]
-      },
-      {
-        id: "martha", name: "Martha Bell (Ret. OR Nurse)", color: "#2d6a4f", initials: "MB", time: "Oct 13",
-        snip: "Dr. Mercer, I kept the OR-7 paper pump tape...",
-        msgs: [
-          { out: false, t: "Oct 13 · 9:14 PM", txt: "Dr. Mercer, my conscience won't let me sleep anymore. Before the power reset wiped the digital memory during Lily Chen's surgery on March 19, the thermal paper backup printed out in my locker.", net: "Cell: Northside Residential #N-11" },
-          { out: false, t: "Oct 13 · 9:16 PM", txt: "The operator field says NH-44. I’ll keep the signed thermal original in its sleeve.", net: "Cell: Northside Residential #N-11" },
-          { out: true, t: "Oct 13 · 9:30 PM", txt: "Thank you, Martha. I’ll request the duty roster and bring both records to the prosecutor.", net: "Wi-Fi: Harborview_Guest_5G" }
-        ]
-      },
-      {
-        id: "group", name: "Pediatric ICU Night Shift", color: "#1d4e89", initials: "IC", time: "10:42 PM",
-        snip: "Samir: Both trays are upstairs.",
-        msgs: [
-          { out: false, sender: "Dr. Nora Halstead", t: "Oct 14 · 9:55 PM", txt: "@Samir Patel Hey Samir, my knee is killing me—I'm lying down in Call Room B for 45 mins, please don't knock. Can you grab my burgundy scrub coat and badge off the hook and pick up the heparin trays from supply on the third floor? Once around 10:15 and again around 10:40 PM.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 9:57 PM", txt: "On it Chief! Put your coat on over my hoodie so the pockets hold the vials, heading down in my sneakers now.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Intern Samir Patel", t: "Oct 14 · 10:42 PM", txt: "All set, Dr. Halstead! I put everything back on the hook. Your coat and badge are back on the hook.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
-        ]
-      },
-      {
-        id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "9:32 PM",
-        snip: "Victor, go home in an Uber. My audit stands.",
-        msgs: [
-          { out: false, t: "Oct 14 · 8:55 PM", txt: "Julian, I'm downstairs in the Harborview Lounge bar. If you submit that mortality review to the Board on Friday morning, my surgical career is finished. Come down and talk to me man-to-man!", net: "Wi-Fi: Harborview_Guest_5G (Lobby)" },
-          { out: true, t: "Oct 14 · 9:32 PM", txt: "Victor, I saw you at the bar five minutes ago—you've had four scotches and can barely stand. Let the bartender put you in an Uber. Falsifying patient outcomes is unforgivable.", net: "Wi-Fi: Harborview_Guest_5G (Suite 408)" }
-        ]
-      },
-      {
-        id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "8:38 PM",
-        snip: "Boarding BA-214 to London now. Our lawyers...",
-        msgs: [
-          { out: false, t: "Oct 14 · 7:10 PM", txt: "Julian, please reconsider. A $500,000 research grant to your foundation solves everything—filing an FDA alert on the P7 valve tonight will tank Vespera's $140M IPO on Tuesday!", net: "Cell: Highway Airport Corridor" },
-          { out: true, t: "Oct 14 · 7:18 PM", txt: "What we once shared doesn't buy my silence, Camille. Children's lives depend on those valves.", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: false, t: "Oct 14 · 8:38 PM", txt: "Fine. I just cleared TSA at Gate C14—boarding Flight BA-214 to London Heathrow right now. Vespera's legal team will see you Monday.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
-        ]
-      },
-      {
-        id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "9:05 PM",
-        snip: "I need the money back by noon Monday.",
-        msgs: [
-          { out: false, t: "Oct 14 · 8:50 PM", txt: "Julian, I saw you highlight the $680k bridge transfer. Please—my commercial closing clears Monday morning. Give me 72 hours to wire every cent back before going to the auditors!", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: true, t: "Oct 14 · 9:05 PM", txt: "I need the money back in the account by noon Monday, Marcus. Drive safe across the bridge.", net: "Wi-Fi: Harborview_Guest_5G" }
-        ]
-      },
-      {
-        id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "10:48 PM",
-        snip: "I'm still at Claire's in Westside. Can we talk...",
-        msgs: [
-          { out: false, t: "Oct 14 · 10:48 PM", txt: "Julian, I've been out here at my sister's in Westside all evening thinking about us. Forget the lawyers—can we talk after your gala tomorrow?", net: "Cell: Westside Tower #W-19 (18 mi W) · Status: Unread" }
-        ]
-      }
-    ]
-  };
+const COPY = {"govSub":"Sentinel Digital Evidence & Forensic Mirror","govWarn":"Fictional game terminal · Use the credentials printed in the dossier.","loginTitle":"FBI Sentinel Terminal Sign-In","loginSub":"Enter your assigned Special Agent credentials to access Dossier #SD-26-4180 digital exhibits.","lblUser":"SPECIAL AGENT USERNAME","lblPass":"TERMINAL PASSWORD","btnLogin":"AUTHENTICATE SESSION →","loginErr":"ACCESS DENIED: Invalid Special Agent username or password.","modPhone":"📱 Exhibit #E-02 (iPhone)","modAudio":"📼 Encrypted Audio Vault","lockDate":"Wednesday, October 14","pinPrompt":"Phone passcode","phoneSubmit":"Open phone","pinWrong":"Wrong Passcode. Try Again.","subVoice":"🎙️ Voice Memos","subHealth":"❤️ Watch & Wi-Fi","waSub":"Forensic Extraction · Tap 'ⓘ Net Info' on any message for router/cell metadata","audEye":"PRECINCT & HOTEL ENCRYPTED AUDIO ARCHIVE","audTitle":"Restricted Audio Locker — Dossier #SD-26-4180","audSub":"Enter the 4-digit numeric security PIN assigned by Precinct Evidence Control.","audBtn":"DECRYPT AUDIO LOCKER →","audErr":"ACCESS DENIED: Incorrect 4-digit security PIN."};
 
 let audioCtx = null;
 function beep(freq, dur) {
@@ -479,18 +370,69 @@ async function verifyAccessCode(value, expected) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
 
-document.getElementById("phoneGate").addEventListener("submit", async event => {
-  event.preventDefault();
-  const input = document.getElementById("phonePass");
-  const ok = await verifyAccessCode(input.value.trim(), "7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5");
-  if (ok) {
-    document.getElementById("phoneLocked").classList.add("hidden");
-    document.getElementById("phoneUnlocked").classList.remove("hidden");
-  } else {
-    beep(200, 0.22);
-    document.getElementById("phoneError").textContent = COPY.pinWrong;
-    input.select();
+const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/en/sentinel/0","iv":"6154325982d836b0b50b318a","files":["sentinel-seal-0-0.js","sentinel-seal-0-1.js","sentinel-seal-0-2.js","sentinel-seal-0-3.js","sentinel-seal-0-4.js","sentinel-seal-0-5.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/en/sentinel/1","iv":"0cb447f4dc71fcc0f368f0d9","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js","sentinel-seal-1-12.js","sentinel-seal-1-13.js"],"check":"0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18"}];const sentinelLoadError = "The exhibit could not be loaded. Try again.";
+const tracks = new Map();
+const pendingSeals = new Map();
+window.velunotiAnnexPart = (id, part, contents) => pendingSeals.get(id)?.set(part, contents);
+
+async function loadSentinelExhibit(index, credential) {
+  const packet = sentinelPackets[index];
+  if (!await verifyAccessCode(credential, packet.check)) return false;
+  const parts = new Map();
+  pendingSeals.set(index, parts);
+  try {
+    await Promise.all(packet.files.map(file => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "./" + file;
+      script.onload = () => { script.remove(); resolve(); };
+      script.onerror = () => { script.remove(); reject(new Error("Missing evidence packet")); };
+      document.head.appendChild(script);
+    })));
+    const encoder = new TextEncoder();
+    const password = await crypto.subtle.importKey("raw", encoder.encode(credential), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: encoder.encode(packet.salt),
+      iterations: 120000, hash: "SHA-256"}, password, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    const iv = Uint8Array.from(packet.iv.match(/../g), pair => parseInt(pair, 16));
+    const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    const encrypted = decode(packet.files.map((_, part) => parts.get(part)).join(""));
+    const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv}, key, encrypted);
+    const exhibit = JSON.parse(new TextDecoder().decode(plain));
+    for (const [record, track] of Object.entries(exhibit.recordings)) {
+      if (!tracks.has(record)) {
+        tracks.set(record, URL.createObjectURL(new Blob([decode(track)], {type: "audio/mp4"})));
+      }
+    }
+    Object.assign(COPY, exhibit.fields);
+    renderAll();
+    return true;
+  } finally {
+    pendingSeals.delete(index);
   }
+}
+
+async function unlockSentinelExhibit(index, input, button, status, denied, locked, unlocked) {
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = "";
+  try {
+    if (await loadSentinelExhibit(index, input.value.trim())) {
+      document.getElementById(locked).classList.add("hidden");
+      document.getElementById(unlocked).classList.remove("hidden");
+      input.value = "";
+    } else {
+      status.textContent = denied;
+      input.select();
+    }
+  } catch {
+    status.textContent = sentinelLoadError;
+  } finally {
+    button.disabled = false;
+  }
+}
+document.getElementById("phoneGate").addEventListener("submit", event => {
+  event.preventDefault();
+  return unlockSentinelExhibit(0, document.getElementById("phonePass"), document.getElementById("phoneSubmit"),
+    document.getElementById("phoneError"), COPY.pinWrong, "phoneLocked", "phoneUnlocked");
 });
 
 // Login Authentication: oliviavelunoti / ov1250!
@@ -591,18 +533,9 @@ document.getElementById("btnWaBack").addEventListener("click", () => {
   document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
 });
 
-// Audio archive unlock
-document.getElementById("btnUnlockAudio").addEventListener("click", async () => {
-  const v = document.getElementById("audCodeInput").value.trim();
-  if (await verifyAccessCode(v, "0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18")) {
-    beep(920, 0.15);
-    document.getElementById("audioLockCard").classList.add("hidden");
-    document.getElementById("audioUnlockedBox").classList.remove("hidden");
-  } else {
-    beep(205, 0.22);
-    document.getElementById("audErr").textContent = COPY.audErr;
-  }
-});
+document.getElementById("btnUnlockAudio").addEventListener("click", event =>
+  unlockSentinelExhibit(1, document.getElementById("audCodeInput"), event.currentTarget,
+    document.getElementById("audErr"), COPY.audErr, "audioLockCard", "audioUnlockedBox"));
 
 let activeTrack = null;
 function stopTrack() {
@@ -618,7 +551,8 @@ function toggleSpeech(barsId, btnId, key) {
   stopTrack();
   if (same) return;
   const bars = document.getElementById(barsId);
-  const player = new Audio("audio/" + lang + "-" + key + ".m4a");
+  if (!tracks.has(key)) return;
+  const player = new Audio(tracks.get(key));
   activeTrack = {player, bars, btn};
   bars.classList.add("playing");
   btn.textContent = "■ Stop";
@@ -655,6 +589,7 @@ function renderAll() {
   document.getElementById("subTabVoice").textContent = c.subVoice;
   document.getElementById("subTabHealth").textContent = c.subHealth;
   document.getElementById("waHeaderSub").textContent = c.waSub;
+  if (c.chats) {
   document.getElementById("vmTag").textContent = c.vmTag;
   document.getElementById("vmTitle").textContent = c.vmTitle;
   document.getElementById("vmTranscript").textContent = c.vmText;
@@ -669,12 +604,14 @@ function renderAll() {
 
   renderChats();
   if (currentChatId) openChat(currentChatId);
+  }
 
   document.getElementById("audEyebrow").textContent = c.audEye;
   document.getElementById("audLockTitle").textContent = c.audTitle;
   document.getElementById("audLockSub").textContent = c.audSub;
   document.getElementById("btnUnlockAudio").textContent = c.audBtn;
   document.getElementById("audErr").textContent = "";
+  if (c.t1Text) {
   document.getElementById("t1Eye").textContent = c.t1Eye;
   document.getElementById("t1Title").textContent = c.t1Title;
   document.getElementById("t1Text").innerHTML = c.t1Text.replace(/\n/g, "<br><br>");
@@ -684,6 +621,7 @@ function renderAll() {
   document.getElementById("t3Eye").textContent = c.t3Eye;
   document.getElementById("t3Title").textContent = c.t3Title;
   document.getElementById("t3Text").innerHTML = c.t3Text.replace(/\n/g, "<br><br>");
+  }
 
   const pLbl = "▶ Play";
   ["btnPlayMemo", "btnPlay1", "btnPlay2", "btnPlay3"].forEach(id => {

@@ -32,7 +32,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const scope = "si-26-9012/tr"; const warrant = {"names":["236cbd0be49e37fa47871bc42da359e16da78133dc1dac121ecc68408c76a820"],"exhibits":["73a1d0f4b7ab75228ed514f5471507dbe611f29ab6ff790a4402207f6dd5fec8","2f457a11d9a3c65409dc0f303d12cc70cd4b6a12a532ea76167fd686322a38f6"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-26-9012-W01","required":["e8cbe7dd3ffa0568f1c2fc914d6df6dcfc2ce6c1f7c9714039169df3a4216162"],"locked":"Talep için önce ilgili kapalı eki açın."};
+const scope = "si-26-9012/tr"; const warrant = {"names":["236cbd0be49e37fa47871bc42da359e16da78133dc1dac121ecc68408c76a820"],"exhibits":["73a1d0f4b7ab75228ed514f5471507dbe611f29ab6ff790a4402207f6dd5fec8","2f457a11d9a3c65409dc0f303d12cc70cd4b6a12a532ea76167fd686322a38f6","f12ef04f44b9320fc10fc803b7966b57ea5d7408dbe014fe3bbf5f611bd6137a"],"received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Talep bu bilgilerle doğrulanamadı.","number":"SI-26-9012-W01","required":["e8cbe7dd3ffa0568f1c2fc914d6df6dcfc2ce6c1f7c9714039169df3a4216162"],"locked":"Talep için önce ilgili kapalı eki açın."};
 const scopeKey = 'velunoti/' + scope;
 function readProgress() {
   try {

@@ -32,7 +32,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const data = {"annexes":[{"salt":"velunoti-annex/si-26-9012/tr/0","iv":"48f546aae1f316ec48e5d9b1","files":["annex-0-0.js"],"check":"cf4eeb46136d04482f99a6819f9c5db82ebfb490a42cf5cbca6368ade161328c"}],"words":true,"bad":"Erişim bilgisi doğrulanamadı.","good":"Ekler açıldı.","partial":"Açılan gruplar","failed":"Ek yüklenemedi. Yeniden deneyin."}; const scope = "si-26-9012/tr"; const photoStock = "../../exhibit-media/";
+const data = {"annexes":[{"salt":"velunoti-annex/si-26-9012/tr/0","iv":"b96736be8e8264d46073da06","files":["annex-0-0.js","annex-0-1.js","annex-0-2.js"],"check":"cf4eeb46136d04482f99a6819f9c5db82ebfb490a42cf5cbca6368ade161328c"}],"words":true,"bad":"Erişim bilgisi doğrulanamadı.","good":"Ekler açıldı.","partial":"Açılan gruplar","failed":"Ek yüklenemedi. Yeniden deneyin."}; const scope = "si-26-9012/tr"; const photoStock = "../../exhibit-media/";
 
 const paper = new Map();
 const families = {

@@ -341,116 +341,7 @@
 const lang = "tr";
 let currentChatId = null;
 
-const COPY = {
-    govSub: "Sentinel Dijital Adli Bilişim & Kanıt Sistemi",
-    govWarn: "Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.",
-    loginTitle: "FBI Sentinel Terminali Girişi",
-    loginSub: "#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.",
-    lblUser: "ÖZEL AJAN KULLANICI ADI",
-    lblPass: "TERMİNAL ŞİFRESİ",
-    btnLogin: "OTURUMU DOĞRULA VE AÇ →",
-    loginErr: "ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.",
-    modPhone: "📱 Kanıt #E-02 (iPhone)",
-    modAudio: "📼 Şifreli Ses Kasası",
-    lockDate: "14 Ekim Çarşamba",
-    pinPrompt: "Telefon parolası",
-    phoneSubmit: "Telefonu aç",
-    pinWrong: "Hatalı Parola. Tekrar Deneyin.",
-    subVoice: "🎙️ Sesli Not",
-    subHealth: "❤️ Saat & Wi-Fi",
-    waSub: "Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun",
-    vmTag: "KAYDEDİLMİŞ TASLAK SES NOTU · CİHAZ HAFIZASI",
-    vmTitle: "14 Ekim 2026 · 21:42 — 'Yarınki Galadan Önce'",
-    vmText: "Ben Julian Mercer, saat 21.42. İki yıl boyunca küçük Lily Chen’in 7 numaralı ameliyathanede ölmesinden kendimi sorumlu tuttum. Dün gece emekli hemşire Martha Bell bana kalp-akciğer pompasının kayıt dökümünü gönderdi. Dijital kayıtlar silinmeden önce kâğıda basılmış. Dökümde her şey yazıyor. Güvendiğim biri pompaya verilmesi gereken dozun 10 katını girmiş. Ben de iki yıl boyunca suçu kendimde aradım. Saat 22.15’te 408 numaralı süite gelecek. Ya yarın sabah saat 8’de tıp kuruluna ve savcıya itiraf eder ya da dosyayı bizzat teslim ederim.",
-    hlEye: "APPLE WATCH SERIES 9 + iOS AĞ TELEMETRİSİ",
-    hlTitle: "14 Ekim 2026 — Senkronize Biyometrik & Wi-Fi Kaydı",
-    healthLogs: [
-      { t: "22:14:02", txt: "Nabız: 76 bpm · Bağlı Wi-Fi: Harborview_Guest_5G (Süit 408)", crit: false },
-      { t: "22:24:19", txt: "Nabız: 109 bpm (Ani stres artışı) · Harborview_Guest_5G", crit: false },
-      { t: "22:33:08", txt: "Nabız: 41 bpm (Ağır solunum/kalp baskılanması)", crit: true },
-      { t: "22:38:14", txt: "⚠️ SON OPTİK ÖLÇÜM. Saat Süit 408’de Mercer’ın bileğinde bulundu.", crit: true },
-      { t: "22:43:05", txt: "iPhone Hareket & Basınç Sensörü: Hızlı adımlar + 4 kat asansör inişi (Saat Oda 408'de sabit kaldı)", crit: true },
-      { t: "23:11:52", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: METRO_HOSP_STAFF_WIFI (Metro Hastanesi Yeraltı Otoparkı B2)", crit: true },
-      { t: "23:38:40", txt: "📡 iPhone Otomatik Wi-Fi Bağlantısı: Harborview_Guest_5G (Otel 4. Kat Koridoru)", crit: false }
-    ],
-    audEye: "EMNİYET & OTEL ŞİFRELİ SES ARŞİVİ",
-    audTitle: "Kısıtlı Ses Kasası — Dosya #SD-26-4180",
-    audSub: "Emniyet Kanıt Muhafaza Birimi tarafından atanan 4 haneli güvenlik şifresini girin.",
-    audBtn: "SES KASASINI ÇÖZ →",
-    audErr: "ERİŞİM REDDEDİLDİ: Hatalı 4 haneli kasa şifresi.",
-    t1Eye: "KAYIT #A-01 · HARBORVIEW 911 ACİL ÇAĞRI MERKEZİ",
-    t1Title: "14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead",
-    t1Text: "OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.",
-    t2Eye: "KAYIT #A-02 · 4. KAT SERVİS KORİDORU İNTERKOM KAYDI",
-    t2Title: "14 Ekim 2026 · 22:03:40 — Süit 408 Kapı Önü",
-    t2Text: "[Kapı açılır. Koridor penceresinden yağmur sesi gelir.]\nDR. MERCER: Bir dakika içeri gelir misin, David? Lütfen.\nDAVID CHEN: Doktor Bey, Yüzbaşı Miller ya da otel yönetimi ana kartımı kapınızda okuttuğumu görürse beni işten atarlar.\nDR. MERCER: Bu banka çekini al. 150 bin dolar. Lily’nin burs fonu için. Gözlerime bak, David. 7 numaralı ameliyathanede Lily’ye ne olduğunu artık biliyorum. Pompa kaydında dozun yanlış girildiği yazıyor. Yemin ederim, yarın sabah saat 9’a kadar bu kayıt savcının elinde olacak.\nDAVID CHEN: Doğru söylüyorsunuz. Teşekkür ederim, Doktor Bey. İyi geceler.\n[Kapı kapanır ve içeriden sürgülenir. Saat 22:08:04.]",
-    t3Eye: "KAYIT #A-03 · OTEL LOBİ BAR GÜVENLİK MİKROFONU",
-    t3Title: "14 Ekim 2026 · 21:44:18 — Harborview Zemin Kat Lounge",
-    t3Text: "[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı.",
-    chats: [
-      {
-        id: "nora", name: "Dr. Nora Halstead", color: "#8e3b63", initials: "NH", time: "23:12",
-        snip: "Affet beni Nora. Bu utancı taşıyamam...",
-        msgs: [
-          { out: true, t: "14 Eki · 17:20", txt: "Nora, 15 Ekim akşamındaki vakıf galasında kıdemli bursunu açıklamak benim için onurdur. (honour to announce; surgical colour charts)", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
-          { out: false, t: "14 Eki · 17:24", txt: "Çok teşekkür ederim hocam, kariyerimi size borçluyum. Bu gece Metro Çocuk Yoğun Bakım'da nöbetteyim, sabah görüşürüz!", net: "Baz: Metro Hastanesi Sektör #M-02" },
-          { out: true, t: "14 Eki · 19:24", txt: "Nora, Martha’dan bir belge geldi. Bu akşam mutlaka konuşmamız gerekiyor.", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: true, t: "14 Eki · 21:48", txt: "Nora. Çağrı cihazını yarım saatliğine devret. Onu çeyrek geçe Süit 408’e gel. OR-7 kağıt pompa dökümü elimde. Bu gece beni polisi aramak zorunda bırakma.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" },
-          { out: true, t: "14 Eki · 23:12", txt: "Affet beni Nora. Her şey için özür dilerim. Küçük Lily ameliyathanemde öldüğünden beri dünyamın rengi griye döndü. (I apologize; operating theater; the color of my world has been gray.)", net: "Otomatik Wi-Fi: METRO_HOSP_STAFF_WIFI (Router: Metro Hastanesi Yeraltı Otoparkı B2)" }
-        ]
-      },
-      {
-        id: "martha", name: "Martha Bell (Emekli Hemşire)", color: "#2d6a4f", initials: "MB", time: "13 Eki",
-        snip: "Dr. Mercer, OR-7 kağıt pompa çıktısını sakladım...",
-        msgs: [
-          { out: false, t: "13 Eki · 21:14", txt: "Dr. Mercer, vicdanım artık elvermiyor. 19 Mart 2024'te Lily Chen ameliyatında dijital hafıza sıfırlanmadan önce termal kağıt yedeği dolabımda basılmıştı.", net: "Baz: Kuzey Yakası #N-11" },
-          { out: false, t: "13 Eki · 21:16", txt: "Operatör hanesinde NH-44 yazıyor. İmzalı termal aslı kılıfında saklayacağım.", net: "Baz: Kuzey Yakası #N-11" },
-          { out: true, t: "13 Eki · 21:30", txt: "Teşekkür ederim Martha. Vardiya listesini isteyip iki belgeyi sabah savcılığa vereceğim.", net: "Wi-Fi: Harborview_Guest_5G" }
-        ]
-      },
-      {
-        id: "group", name: "Çocuk Yoğun Bakım Gece Nöbeti", color: "#1d4e89", initials: "YB", time: "22:42",
-        snip: "Samir: İki tepsi de üst katta.",
-        msgs: [
-          { out: false, sender: "Dr. Nora Halstead", t: "14 Eki · 21:55", txt: "@Samir Patel Samir dizim çok ağrıyor, Nöbet Odası B'de 45 dk uzanacağım, sakın kapıyı çalmayın. Askıdaki bordo önlüğümü ve yaka kartımı alıp üçüncü kattaki ilaç deposundan iki kez heparin alır mısın? İlki onu çeyrek geçe, ikincisi de on bire yirmi kala gibi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 21:57", txt: "Hemen hocam! Tüpleri taşımak için önlüğünüzü giydim, spor ayakkabılarımla iniyorum şimdi.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" },
-          { out: false, sender: "Stajyer Dr. Samir Patel", t: "14 Eki · 22:42", txt: "İkisini de aldım hocam. Askıdaki her şeyi yerine bıraktım. Önlüğünüzü ve kartınızı askıya bıraktım.", net: "Wi-Fi: METRO_HOSP_STAFF_WIFI" }
-        ]
-      },
-      {
-        id: "victor", name: "Dr. Victor Sterling", color: "#4a5568", initials: "VS", time: "21:32",
-        snip: "Victor, Uber'e binip evine git. Raporum kesin.",
-        msgs: [
-          { out: false, t: "14 Eki · 20:55", txt: "Julian, aşağıda otelin lobi barındayım. Cuma sabahı o ölüm oranı raporunu kurula verirsen cerrahi hayatım biter. Aşağı in, yüz yüze konuşalım!", net: "Wi-Fi: Harborview_Guest_5G (Lobi)" },
-          { out: true, t: "14 Eki · 21:32", txt: "Victor, beş dakika önce seni barda gördüm—dört kadeh içmişsin, ayakta duramıyorsun. Barmen sana Uber çağırsın. Hasta verilerini çarpıtmanın affı yok.", net: "Wi-Fi: Harborview_Guest_5G (Süit 408)" }
-        ]
-      },
-      {
-        id: "camille", name: "Camille Laurent (Vespera)", color: "#6b46c1", initials: "CL", time: "20:38",
-        snip: "Şu an BA-214 Londra uçağına biniyorum...",
-        msgs: [
-          { out: false, t: "14 Eki · 19:10", txt: "Julian lütfen bir daha düşün. Vakfına 500.000$ bağış yapalım—P7 kalp kapağı hakkında FDA'ya uyarı gönderirsen Salı günkü 140 milyon dolarlık halka arzımız çöker!", net: "Baz: Havalimanı Otoyolu" },
-          { out: true, t: "14 Eki · 19:18", txt: "Geçmişteki yakınlığımız sessizliğimi satın alamaz Camille. Çocukların hayatı söz konusu.", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: false, t: "14 Eki · 20:38", txt: "Peki. Az önce C14 kapısında biyometrik kontrolden geçtim, BA-214 Londra uçağına biniyorum. Pazartesi avukatlarımız görüşür.", net: "Wi-Fi: Intl_Airport_TerminalC_Free" }
-        ]
-      },
-      {
-        id: "marcus", name: "Marcus Kline (CFO)", color: "#7c5829", initials: "MK", time: "21:05",
-        snip: "Para pazartesi öğlene kadar hesapta olsun.",
-        msgs: [
-          { out: false, t: "14 Eki · 20:50", txt: "Julian, defterde 680 bin dolarlık transferi işaretlediğini gördüm. Yalvarırım denetçilere gitme—Pazartesi sabahı ticari satışım kapanıyor, kuruşu kuruşuna yatıracağım!", net: "Wi-Fi: Harborview_Guest_5G" },
-          { out: true, t: "14 Eki · 21:05", txt: "Para pazartesi öğlene kadar hesapta olsun, Marcus. Köprüden geçerken dikkatli sür.", net: "Wi-Fi: Harborview_Guest_5G" }
-        ]
-      },
-      {
-        id: "elena", name: "Elena Mercer", color: "#5c4d7d", initials: "EM", time: "22:48",
-        snip: "Hâlâ Batı Yakası'nda ablamdayım. Yarın konuşalım...",
-        msgs: [
-          { out: false, t: "14 Eki · 22:48", txt: "Julian, bütün akşam Batı Yakası'nda ablamın evinde bizi düşündüm. Avukatları boş ver—yarın galadan sonra baş başa konuşabilir miyiz?", net: "Baz: Batı Yakası Kulesi #W-19 (29 km Batı) · Okunmadı" }
-        ]
-      }
-    ]
-  };
+const COPY = {"govSub":"Sentinel Dijital Adli Bilişim & Kanıt Sistemi","govWarn":"Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.","loginTitle":"FBI Sentinel Terminali Girişi","loginSub":"#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.","lblUser":"ÖZEL AJAN KULLANICI ADI","lblPass":"TERMİNAL ŞİFRESİ","btnLogin":"OTURUMU DOĞRULA VE AÇ →","loginErr":"ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.","modPhone":"📱 Kanıt #E-02 (iPhone)","modAudio":"📼 Şifreli Ses Kasası","lockDate":"14 Ekim Çarşamba","pinPrompt":"Telefon parolası","phoneSubmit":"Telefonu aç","pinWrong":"Hatalı Parola. Tekrar Deneyin.","subVoice":"🎙️ Sesli Not","subHealth":"❤️ Saat & Wi-Fi","waSub":"Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun","audEye":"EMNİYET & OTEL ŞİFRELİ SES ARŞİVİ","audTitle":"Kısıtlı Ses Kasası — Dosya #SD-26-4180","audSub":"Emniyet Kanıt Muhafaza Birimi tarafından atanan 4 haneli güvenlik şifresini girin.","audBtn":"SES KASASINI ÇÖZ →","audErr":"ERİŞİM REDDEDİLDİ: Hatalı 4 haneli kasa şifresi."};
 
 let audioCtx = null;
 function beep(freq, dur) {
@@ -479,18 +370,69 @@ async function verifyAccessCode(value, expected) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
 
-document.getElementById("phoneGate").addEventListener("submit", async event => {
-  event.preventDefault();
-  const input = document.getElementById("phonePass");
-  const ok = await verifyAccessCode(input.value.trim(), "7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5");
-  if (ok) {
-    document.getElementById("phoneLocked").classList.add("hidden");
-    document.getElementById("phoneUnlocked").classList.remove("hidden");
-  } else {
-    beep(200, 0.22);
-    document.getElementById("phoneError").textContent = COPY.pinWrong;
-    input.select();
+const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/0","iv":"8f2991029d7dd4a1d4f4a379","files":["sentinel-seal-0-0.js","sentinel-seal-0-1.js","sentinel-seal-0-2.js","sentinel-seal-0-3.js","sentinel-seal-0-4.js","sentinel-seal-0-5.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/1","iv":"b79627093ef736dbf30e57b7","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js","sentinel-seal-1-12.js","sentinel-seal-1-13.js"],"check":"0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18"}];const sentinelLoadError = "Kayıt yüklenemedi. Yeniden deneyin.";
+const tracks = new Map();
+const pendingSeals = new Map();
+window.velunotiAnnexPart = (id, part, contents) => pendingSeals.get(id)?.set(part, contents);
+
+async function loadSentinelExhibit(index, credential) {
+  const packet = sentinelPackets[index];
+  if (!await verifyAccessCode(credential, packet.check)) return false;
+  const parts = new Map();
+  pendingSeals.set(index, parts);
+  try {
+    await Promise.all(packet.files.map(file => new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "./" + file;
+      script.onload = () => { script.remove(); resolve(); };
+      script.onerror = () => { script.remove(); reject(new Error("Missing evidence packet")); };
+      document.head.appendChild(script);
+    })));
+    const encoder = new TextEncoder();
+    const password = await crypto.subtle.importKey("raw", encoder.encode(credential), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({name: "PBKDF2", salt: encoder.encode(packet.salt),
+      iterations: 120000, hash: "SHA-256"}, password, {name: "AES-GCM", length: 256}, false, ["decrypt"]);
+    const iv = Uint8Array.from(packet.iv.match(/../g), pair => parseInt(pair, 16));
+    const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+    const encrypted = decode(packet.files.map((_, part) => parts.get(part)).join(""));
+    const plain = await crypto.subtle.decrypt({name: "AES-GCM", iv}, key, encrypted);
+    const exhibit = JSON.parse(new TextDecoder().decode(plain));
+    for (const [record, track] of Object.entries(exhibit.recordings)) {
+      if (!tracks.has(record)) {
+        tracks.set(record, URL.createObjectURL(new Blob([decode(track)], {type: "audio/mp4"})));
+      }
+    }
+    Object.assign(COPY, exhibit.fields);
+    renderAll();
+    return true;
+  } finally {
+    pendingSeals.delete(index);
   }
+}
+
+async function unlockSentinelExhibit(index, input, button, status, denied, locked, unlocked) {
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = "";
+  try {
+    if (await loadSentinelExhibit(index, input.value.trim())) {
+      document.getElementById(locked).classList.add("hidden");
+      document.getElementById(unlocked).classList.remove("hidden");
+      input.value = "";
+    } else {
+      status.textContent = denied;
+      input.select();
+    }
+  } catch {
+    status.textContent = sentinelLoadError;
+  } finally {
+    button.disabled = false;
+  }
+}
+document.getElementById("phoneGate").addEventListener("submit", event => {
+  event.preventDefault();
+  return unlockSentinelExhibit(0, document.getElementById("phonePass"), document.getElementById("phoneSubmit"),
+    document.getElementById("phoneError"), COPY.pinWrong, "phoneLocked", "phoneUnlocked");
 });
 
 // Login Authentication: oliviavelunoti / ov1250!
@@ -591,18 +533,9 @@ document.getElementById("btnWaBack").addEventListener("click", () => {
   document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
 });
 
-// Audio archive unlock
-document.getElementById("btnUnlockAudio").addEventListener("click", async () => {
-  const v = document.getElementById("audCodeInput").value.trim();
-  if (await verifyAccessCode(v, "0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18")) {
-    beep(920, 0.15);
-    document.getElementById("audioLockCard").classList.add("hidden");
-    document.getElementById("audioUnlockedBox").classList.remove("hidden");
-  } else {
-    beep(205, 0.22);
-    document.getElementById("audErr").textContent = COPY.audErr;
-  }
-});
+document.getElementById("btnUnlockAudio").addEventListener("click", event =>
+  unlockSentinelExhibit(1, document.getElementById("audCodeInput"), event.currentTarget,
+    document.getElementById("audErr"), COPY.audErr, "audioLockCard", "audioUnlockedBox"));
 
 let activeTrack = null;
 function stopTrack() {
@@ -618,7 +551,8 @@ function toggleSpeech(barsId, btnId, key) {
   stopTrack();
   if (same) return;
   const bars = document.getElementById(barsId);
-  const player = new Audio("audio/" + lang + "-" + key + ".m4a");
+  if (!tracks.has(key)) return;
+  const player = new Audio(tracks.get(key));
   activeTrack = {player, bars, btn};
   bars.classList.add("playing");
   btn.textContent = "■ Durdur";
@@ -655,6 +589,7 @@ function renderAll() {
   document.getElementById("subTabVoice").textContent = c.subVoice;
   document.getElementById("subTabHealth").textContent = c.subHealth;
   document.getElementById("waHeaderSub").textContent = c.waSub;
+  if (c.chats) {
   document.getElementById("vmTag").textContent = c.vmTag;
   document.getElementById("vmTitle").textContent = c.vmTitle;
   document.getElementById("vmTranscript").textContent = c.vmText;
@@ -669,12 +604,14 @@ function renderAll() {
 
   renderChats();
   if (currentChatId) openChat(currentChatId);
+  }
 
   document.getElementById("audEyebrow").textContent = c.audEye;
   document.getElementById("audLockTitle").textContent = c.audTitle;
   document.getElementById("audLockSub").textContent = c.audSub;
   document.getElementById("btnUnlockAudio").textContent = c.audBtn;
   document.getElementById("audErr").textContent = "";
+  if (c.t1Text) {
   document.getElementById("t1Eye").textContent = c.t1Eye;
   document.getElementById("t1Title").textContent = c.t1Title;
   document.getElementById("t1Text").innerHTML = c.t1Text.replace(/\n/g, "<br><br>");
@@ -684,6 +621,7 @@ function renderAll() {
   document.getElementById("t3Eye").textContent = c.t3Eye;
   document.getElementById("t3Title").textContent = c.t3Title;
   document.getElementById("t3Text").innerHTML = c.t3Text.replace(/\n/g, "<br><br>");
+  }
 
   const pLbl = "▶ Dinle";
   ["btnPlayMemo", "btnPlay1", "btnPlay2", "btnPlay3"].forEach(id => {
