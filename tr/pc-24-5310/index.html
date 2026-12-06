@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3. Vardiya: Doz Çizelgesi · PC-24-5310</title><style>
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel · 3. Vardiya: Doz Çizelgesi</title><style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
 body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
@@ -18,92 +17,297 @@ form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
 input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
 button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
 output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+aside{margin:1.25rem 0;padding:0 .8rem;border:1px solid var(--line);border-radius:.25rem}
+aside details details{padding-left:1rem}
 fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
 .fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
 [hidden]{display:none!important}
-</style></head><body><main><header><p>PC-24-5310</p><h1>3. Vardiya: Doz Çizelgesi</h1></header><h2>Delil arşivi</h2><details><summary><b>PC07-01</b> Narkotik zimmeti · üst sayfa ve alt karbon</summary><figure data-photo="0"><a target="_blank" rel="noopener"><img alt="PC07-01 · Narkotik zimmeti · üst sayfa ve alt karbon" loading="lazy" width="1350" height="898"></a></figure><figure data-photo="1"><a target="_blank" rel="noopener"><img alt="PC07-01 · Narkotik zimmeti · üst sayfa ve alt karbon / 2" loading="lazy" width="1350" height="898"></a></figure></details><details><summary><b>PC07-02</b> Oda 18 etiket aslı ve oda 17 müdahale kartı</summary><figure data-photo="2"><a target="_blank" rel="noopener"><img alt="PC07-02 · Oda 18 etiket aslı ve oda 17 müdahale kartı" loading="lazy" width="1350" height="644"></a></figure><figure data-photo="3"><a target="_blank" rel="noopener"><img alt="PC07-02 · Oda 18 etiket aslı ve oda 17 müdahale kartı / 2" loading="lazy" width="1350" height="899"></a></figure></details><h2>Kapalı ekler</h2><form id="gate"><label for="credential">Oda · ilaç parti numarası</label><input id="credential" name="credential" autocomplete="off" maxlength="300" required><button>Arşivi aç</button></form><section id="annex-0" hidden></section><output id="gate-status" aria-live="polite"></output><p><a id="continue-warrant" href="./warrant.html" hidden>Savcılık formuna geç</a></p></main><script>
+
+:root{color-scheme:dark;--paper:#e8edf3;--line:#405263;--muted:#a5b6c7;--gold:#e3b977}
+body{background:#0c1723;color:var(--paper)}
+.sentinel-banner{background:#0a111b;border-bottom:1px solid #826c48;padding:.85rem clamp(1rem,4vw,2.8rem);display:flex;align-items:center;gap:1rem}
+.sentinel-mark{width:3.2rem;height:3.2rem;flex:none}
+.sentinel-banner p{margin:0;color:#bed0df;font-size:.85rem}
+.sentinel-banner strong{display:block;color:var(--paper);font:.98rem ui-monospace,monospace;letter-spacing:.04em}
+.sentinel-main{max-width:78rem;padding:clamp(1rem,3vw,2.4rem)}
+.sentinel-main h1{font:600 clamp(1.6rem,4vw,2.25rem) system-ui}
+.login-card{max-width:30rem;margin:clamp(1.65rem,7vh,5rem) auto;padding:clamp(1rem,4vw,2rem);background:#142233;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.login-card h1{margin:.35rem 0 .9rem}.login-card p{color:var(--muted)}.login-card output{margin:.6rem 0 0;min-height:0}
+.login-card output:empty{display:none}
+.session-strip{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;background:#152434;border:1px solid var(--line);border-radius:.2rem;padding:.5rem .85rem;margin-bottom:1rem;color:#c3d3df;font:.86rem ui-monospace,monospace}
+.session-strip button{min-height:38px;padding:.35rem .6rem;background:#223545;color:var(--paper);font-size:.83rem;margin:0;border:1px solid var(--line)}
+.casedesk{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);gap:1.25rem}
+.sentinel-nav{background:#111f2b;border:1px solid var(--line);padding:.65rem;align-self:start;border-radius:.18rem}
+.sentinel-nav button{border:1px solid transparent;display:block;width:100%;text-align:left;color:#cad8e3;background:transparent;margin:.1rem 0;font:.92rem system-ui;min-height:44px}
+.sentinel-nav button[aria-pressed=true]{background:#22384c;border-color:#4a657b;color:#fff}
+.case-panel{min-width:0;background:#142331;border:1px solid var(--line);padding:clamp(.8rem,2.4vw,1.6rem);border-radius:.18rem}
+.case-panel h1{margin:.1rem 0 .65rem}.case-panel form{max-width:unset}
+.case-panel blockquote{padding:.7rem 1rem;margin:.35rem 0;background:#192e40;border-left:2px solid #67869d}
+.case-panel .auxiliary{margin:0}
+.case-footer{color:#9aafc0;font:.79rem system-ui;margin:1.5rem 0}
+@media(max-width:690px){.casedesk{grid-template-columns:1fr;gap:.55rem}.sentinel-nav{display:flex;gap:.2rem}.sentinel-nav button{text-align:center;padding:.45rem .45rem}.case-panel{padding:.85rem}}
+
+.instrument{border-top:1px solid var(--line);padding-top:.45rem}
+.instrument h2{margin:.8rem 0 .25rem}
+.provenance{color:#9eb3c5;font: .82rem/1.55 ui-monospace,monospace;margin:0 0 1.4rem}
+.tool-note{color:var(--muted);margin:0 0 .55rem}
+.tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem .9rem}
+.tool-fields label{margin:.5rem 0 .05rem}.tool-fields input{margin:.3rem 0 .7rem}
+.picker,.counter{margin:.3rem 0;padding:.65rem;min-width:0}
+.picker button,.counter button,.transport button{font:600 .93rem system-ui;border:1px solid var(--line);background:#172e41;color:var(--paper);margin:.22rem .18rem .22rem 0;min-height:44px;padding:.5rem .65rem}
+.picker button[aria-pressed=true],.picker button:disabled{border-color:#d4ad70;color:#fff;background:#3b3a36}
+.picker ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.42rem}
+.picker li{border:1px solid var(--line);font:.9rem ui-monospace,monospace;padding:.36rem .5rem;background:#0b1926}
+.counter input{width:4.1rem;text-align:center}.counter{display:flex;align-items:center;gap:.3rem}
+.video-instrument{background:#0b141c;border:1px solid var(--line);padding:.55rem;margin:0 0 .9rem}
+.video-instrument video{width:100%;max-height:52vh;display:block}
+.transport{display:flex;align-items:center;flex-wrap:wrap;gap:.18rem}
+.transport output{margin:.12rem 0 .12rem auto;font:.82rem ui-monospace,monospace}
+.readout{font:.95rem ui-monospace,monospace;margin:.45rem 0;min-height:1.25rem}
+.readout:empty{display:none}
+.access-result{border:1px solid #455e6b;border-left:3px solid #79b9a5;background:#162829;padding:.8rem 1rem;margin:1rem 0}
+.access-result h3{margin:0 0 .25rem;font-size:1rem}.access-result p{margin:.25rem 0}
+.access-result dl{margin:.5rem 0}.access-result dt{color:#beced4;font-size:.81rem}.access-result dd{margin:0 0 .48rem;font: .88rem/1.5 ui-monospace,monospace}
+</style></head><body><div class="sentinel-banner"><img class="sentinel-mark" src="./nbci-seal-tr.png" alt=""><p><strong>Bureau of Special Inquiry (BSI)</strong> Sentinel · Özel İnceleme Şubesi</p></div><main class="sentinel-main"><form id="sentinel-login" class="login-card"><p>PC-24-5310</p><h1>Sentinel oturumu</h1><p>İrtibat mektubundaki dosya erişim bilgilerinizi kullanın.</p><label for="sentinel-user">Kullanıcı adı</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Parola</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Oturumu aç</button><output id="sentinel-login-error" role="status"></output></form><div id="sentinel-workstation" hidden><div class="session-strip"><span>PC-24-5310 · Atanan görev · Başdedektif</span><button id="sentinel-signout">Oturumu kapat</button></div><div class="casedesk"><nav class="sentinel-nav" aria-label="Sentinel araçları"><button type="button" data-sentinel-pane="work" aria-controls="work" aria-pressed="true">Dijital inceleme</button><button type="button" data-sentinel-pane="liaison" aria-controls="liaison" aria-pressed="false">İrtibat kayıtları</button><button type="button" data-sentinel-pane="support" aria-controls="support" aria-pressed="false">İnceleme desteği</button></nav><div><section class="case-panel" id="work"><h1>3. Vardiya: Doz Çizelgesi</h1><form id="gate"><section class="instrument" data-instrument="join"><h2>Karbon nüsha karşılaştırması</h2><p class="provenance">PC07-01 / PC07-02 · Üst nüsha ve yatak başı kaydı</p><p class="tool-note">Girdi kaynağı · basılı delil dosyası</p><div class="tool-fields"><div><label for="tool-row">Üst nüsha satır numarası</label><input id="tool-row" name="row" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-lot">Yatak başı etiketi · lot</label><input id="tool-lot" name="lot" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div></div><output id="instrument-reading" class="readout" aria-live="polite"></output></section><button>Sorguyu yürüt</button><output id="gate-status" aria-live="polite"></output></form><section id="annex-0" hidden></section><p><a id="continue-warrant" href="./warrant.html" target="_top" hidden>Başsavcılık bağlantısı</a></p></section><section class="case-panel" id="liaison" hidden><p><button type="button" data-reveal="statement-0" aria-expanded="false">Eczane masasına · Karbon nüsha</button></p><blockquote id="statement-0" hidden>Alt nüsha vardiya sonunda üst kâğıttan ayrıldı. Sonraki işaretler karşı yaprağa geçmez.</blockquote><p><button type="button" data-reveal="statement-1" aria-expanded="false">Klinik servise · Yatak başı etiketi</button></p><blockquote id="statement-1" hidden>İlaç etiketindeki yatak numarası hasta başındaki tepsiden alındı.</blockquote></section><section class="case-panel" id="support" hidden><p><button type="button" data-reveal="help-0" aria-expanded="false">Kaynak kaydı</button></p><blockquote id="help-0" hidden>Eczane zimmetinin iki baskısını ve yatak başı etiketi açın.</blockquote><p><button type="button" data-reveal="help-1" aria-expanded="false">Karşılaştırma</button></p><blockquote id="help-1" hidden>PC07-01’in alt nüshasında boş kalan oda satırını PC07-02 etiketinde arayın.</blockquote><p><button type="button" data-reveal="help-2" aria-expanded="false">Ara gözlem</button></p><blockquote id="help-2" hidden>Eksik karbon satırı eklenti sırasını, etiket ise kullanılan partiyi anlamaya yarar.</blockquote></section></div></div></div><p class="case-footer">Velunoti · Kurgu oyun oturumu</p></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
 const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
 const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const refs = value => value.split(/[;,\n+]/).map(code).filter(Boolean);
 const key = value => ascii(value).trim().replace(/\s+/g,' ');
 const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const data = {"annexes":[{"salt":"velunoti-annex/pc-24-5310/tr/0","iv":"e5e74df9566860ed6ba19bf4","files":["annex-0-0.js"],"check":"3f613c55d57f95fe15534edae86f6863d67d2df186eb6721cd70a037b03cf7fa"}],"words":false,"bad":"Erişim bilgisi doğrulanamadı.","good":"Ekler açıldı.","partial":"Açılan gruplar","failed":"Ek yüklenemedi. Yeniden deneyin."}; const scope = "pc-24-5310/tr"; const photoStock = "../../exhibit-media/";
+const data = {"annexes":[{"salt":"velunoti-annex/pc-24-5310/tr/0","iv":"a3e9276bf4c2cae5c4003f6b","files":["annex-0-0.js"],"check":"3f613c55d57f95fe15534edae86f6863d67d2df186eb6721cd70a037b03cf7fa"}],"number":7,"lang":"tr","instrumentLabels":{"difference":"Fark","loss":"Zarar","offset":"Saat farkı","clock":"Dönüşüm","total":"Toplam"},"sentinel":false,"good":"İnceleme kaydı doğrulandı.","bad":"Sorgu kayıtla eşleşmedi. Kaynak değerlerini kontrol edin.","partial":"Doğrulanan kasa grupları","matches":"Dış kasa ve kaynak sicillerini kontrol edin.","vaultFormat":"Dış erişim kaydını ve dört haneli sicilleri girin.","format":"İnceleme alanlarını tamamlayın.","failed":"Kayıt yüklenemedi. Yeniden deneyin."}; const scope = "pc-24-5310/tr";const loginConfig = {"check":"d0eefaff65dd43be6842b5037491cd32a18d080765e08f325bebb43fa45f62f1","denied":"Kullanıcı adı veya parola dosyanın erişim kartıyla eşleşmiyor."};
+const sessionKey = 'velunoti/sentinel-session/' + scope;
+const login = document.querySelector('#sentinel-login');
+const station = document.querySelector('#sentinel-workstation');
+const error = document.querySelector('#sentinel-login-error');
+const signOut = document.querySelector('#sentinel-signout');
+function enterWorkstation() {
+  login.hidden = true;
+  station.hidden = false;
+}
+try {
+  if (sessionStorage.getItem(sessionKey) === 'active') enterWorkstation();
+} catch {}
+login.addEventListener('submit', async event => {
+  event.preventDefault();
+  const fields = event.currentTarget.elements;
+  const username = fields.username.value.trim().toLowerCase();
+  const password = fields.password.value.trim();
+  if (await digest(username + ':' + password) !== loginConfig.check) {
+    error.textContent = loginConfig.denied;
+    fields.password.select();
+    return;
+  }
+  try { sessionStorage.setItem(sessionKey, 'active'); } catch {}
+  fields.password.value = '';
+  error.textContent = '';
+  enterWorkstation();
+  document.querySelector('[data-sentinel-pane]').focus();
+});
+signOut.addEventListener('click', () => {
+  try { sessionStorage.removeItem(sessionKey); } catch {}
+  if (document.body.dataset.embedded) {
+    try {
+      sessionStorage.removeItem('velunoti/sentinel-session');
+      sessionStorage.removeItem('velunoti/sentinel-audio');
+    } catch {}
+    window.top.location.reload();
+  } else {
+    location.reload();
+  }
+});
+const paneChoices = [...document.querySelectorAll('[data-sentinel-pane]')];
+paneChoices.forEach(button => button.addEventListener('click', () => {
+  paneChoices.forEach(choice => {
+    const selected = choice === button;
+    choice.setAttribute('aria-pressed', String(selected));
+    document.getElementById(choice.dataset.sentinelPane).hidden = !selected;
+  });
+}));
 
-const paper = new Map();
-const families = {
-  'Arial Bold.ttf': 'bold {size}px Arial, sans-serif',
-  'Arial.ttf': '{size}px Arial, sans-serif',
-  'Courier New.ttf': '{size}px "Courier New", monospace',
-  'Bradley Hand Bold.ttf': '{size}px "Bradley Hand", "Segoe Print", cursive'
-};
-function background(kind) {
-  if (!paper.has(kind)) {
-    paper.set(kind, new Promise((resolve, reject) => {
-      const texture = new Image();
-      texture.onload = () => resolve(texture);
-      texture.onerror = reject;
-      texture.src = photoStock + kind + '.webp';
-    }));
-  }
-  return paper.get(kind);
-}
-async function picture(node, views) {
-  if (node.dataset.rendered) return;
-  node.dataset.rendered = 'yes';
-  try {
-    const [kind, width, height, marks] = views[Number(node.dataset.photo)];
-    const preview = document.createElement('canvas');
-    preview.width = width;
-    preview.height = height;
-    const ctx = preview.getContext('2d');
-    ctx.drawImage(await background(kind), 0, 0, width, height);
-    for (const [type, x, y, line, typeface, size, color, bottom] of marks) {
-      if (type === 'l') {
-        ctx.beginPath(); ctx.moveTo(x, line); ctx.lineTo(y, line);
-        ctx.strokeStyle = '#70604c'; ctx.lineWidth = 2; ctx.stroke();
-      } else {
-        ctx.textBaseline = bottom ? 'bottom' : 'top';
-        ctx.font = families[typeface].replace('{size}', size);
-        ctx.fillStyle = 'rgb(' + color.join(',') + ')';
-        ctx.fillText(line, x, y);
-      }
-    }
-    preview.toBlob(blob => {
-      const src = URL.createObjectURL(blob);
-      node.querySelector('a').href = src;
-      node.querySelector('img').src = src;
-    }, 'image/webp', 0.9);
-  } catch {
-    delete node.dataset.rendered;
-  }
-}
-function bindPictures(root, views) {
-  root.querySelectorAll('details').forEach(item => item.addEventListener('toggle', () => {
-    if (item.open) item.querySelectorAll('[data-photo]').forEach(figure => picture(figure, views));
-  }));
-  root.querySelectorAll('[data-exhibit]').forEach(anchor => anchor.addEventListener('click', event => {
-    event.preventDefault();
-    const bytes = Uint8Array.from(atob(anchor.querySelector('img').src.split(',')[1]), c => c.charCodeAt(0));
-    const url = URL.createObjectURL(new Blob([bytes], {type: 'image/webp'}));
-    window.open(url, '_blank', 'noopener');
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
-  }));
-}
-bindPictures(document, [["ledger",1536,1022,[["t",166,110,"D-01 · ÜST ASIL","Arial Bold.ttf",45,[35,47,69],false],["l",166,1390,169],["t",166,187,"Üst, satır 17 · 01:05 · A-46 / 17 · Dana Ruiz · teslim","Courier New.ttf",37,[35,47,69],false],["t",166,231,"eden: N. Choi.","Courier New.ttf",37,[35,47,69],false],["t",166,287,"Üst, satır 18 · 01:19 · A-46 / 18 · Ruiz’e benzer imza;","Courier New.ttf",37,[35,47,69],false],["t",166,331,"teslim eden hanesi boş.","Courier New.ttf",37,[35,47,69],false]]],["ledger",1536,1022,[["t",166,110,"E-04 · ALT KARBON NÜSHA","Arial Bold.ttf",45,[59,73,118],false],["l",166,1390,169],["t",166,187,"Karbon, satır 17 · 01:05 · A-46 / 17 · İki imza karbon","Courier New.ttf",37,[59,73,118],false],["t",166,231,"baskısında okunuyor.","Courier New.ttf",37,[59,73,118],false],["t",166,287,"18 __________________________","Courier New.ttf",37,[59,73,118],false]]],["ticket",1468,700,[["t",146,84,"YATAK BAŞI ETİKETİ","Arial Bold.ttf",45,[49,43,35],false],["l",146,1116,143],["t",146,161,"Yer · Oda 18 · Louis Grant","Arial.ttf",37,[49,43,35],false],["t",146,217,"Zaman · 01:19","Arial.ttf",37,[49,43,35],false],["t",146,273,"Lot / seri · B-72 / 72-18K","Arial.ttf",37,[49,43,35],false],["t",146,329,"Teslim / tanık · Alt kenar etiketi sağlam.","Arial.ttf",37,[49,43,35],false]]],["hand",1534,1022,[["t",154,126,"MÜDAHALE KARTI","Arial Bold.ttf",45,[49,43,35],false],["l",154,1380,185],["t",154,203,"Yer · Oda 17 · acil müdahale","Arial.ttf",37,[49,43,35],false],["t",154,259,"Zaman · 01:12–01:28","Arial.ttf",37,[49,43,35],false],["t",154,315,"Lot / seri · Oda 17 zimmeti A-46.","Arial.ttf",37,[49,43,35],false],["t",154,371,"Teslim / tanık · R. Lowe ve M. Hsu · ayrı imzalar.","Arial.ttf",37,[49,43,35],false]]]]);
+document.querySelectorAll('[data-reveal]').forEach(button => button.addEventListener('click', () => {
+  const note = document.getElementById(button.dataset.reveal);
+  note.hidden = !note.hidden;
+  button.setAttribute('aria-expanded', String(!note.hidden));
+}));
+
 const scopeKey = 'velunoti/' + scope;
 function readProgress() {
-  try {
-    const stored = JSON.parse(sessionStorage.getItem(scopeKey) || '[]');
-    return Array.isArray(stored) ? stored : [];
-  } catch { return []; }
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try {
+      const saved = JSON.parse(storage.getItem(scopeKey) || 'null');
+      if (Array.isArray(saved)) return saved;
+    } catch {}
+  }
+  return [];
+}
+function writeProgress(progress) {
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try { storage.setItem(scopeKey, JSON.stringify(progress)); } catch {}
+  }
 }
 function progressLink(tokens) {
   return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
+const instrument = document.querySelector('[data-instrument]');
+const instrumentMode = instrument?.dataset.instrument;
+const reading = document.querySelector('#instrument-reading');
+const digits = value => value.replace(/[^0-9]/g, '');
+const sumNumber = value => digits(value) ? Number(digits(value)) : NaN;
+const decimal = value => {
+  const normalized = value.replace(/\s/g, '').replace(',', '.');
+  return /^\d{1,4}(?:\.\d)?$/.test(normalized) ? Number(normalized) : NaN;
+};
+const times = value => {
+  if (!/^\d\d:\d\d$/.test(value)) return NaN;
+  const [h, m] = value.split(':').map(Number);
+  return h < 24 && m < 60 ? h * 60 + m : NaN;
+};
+const hhmm = minutes => {
+  if (!Number.isFinite(minutes)) return '';
+  const t = ((minutes % 1440) + 1440) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
+};
+const duration = value => String(value).padStart(2, '0');
+const numberText = value => Number.isFinite(value) ? String(value).replace('.', data.lang === 'tr' ? ',' : '.') : '';
+const lookupValue = name => String(gate.elements.namedItem(name)?.value || '').trim();
+function readInstrument(update) {
+  const mode = instrumentMode;
+  const joined = (...names) => {
+    const parts = names.map(name => digits(lookupValue(name)));
+    return parts.every(Boolean) ? parts.join('') : '';
+  };
+  const feedback = (label, value, unit='') => {
+    if (update && reading) reading.textContent = value === '' ? '' : data.instrumentLabels[label] + '  ' + value + unit;
+  };
+  if (mode === 'lookup') return joined('locker');
+  if (mode === 'serial') {
+    const [base, end] = data.number === 2 ? ['terminal','serial'] : ['floor','receipt'];
+    const a = digits(lookupValue(base));
+    const b = digits(lookupValue(end));
+    return a && b.length >= 2 ? (base === 'floor' ? a.padStart(2,'0') : a) + b.slice(-2) : '';
+  }
+  if (mode === 'clock') {
+    const from = times(lookupValue('powerOff'));
+    const to = times(lookupValue('powerOn'));
+    const offset = (to - from + 1440) % 1440;
+    feedback('offset', numberText(offset), ' min');
+    return hhmm(times(lookupValue('event')) + offset);
+  }
+  if (mode === 'zone') {
+    const local = hhmm(times(lookupValue('pos')) - 60);
+    feedback('clock', local ? local.slice(0,2) + ':' + local.slice(2) + ' CST' : '');
+    const berth = digits(lookupValue('berth'));
+    return local && berth ? berth.padStart(2,'0') + local : '';
+  }
+  if (mode === 'video') {
+    const moment = digits(lookupValue('moment'));
+    const vessel = digits(lookupValue('vessel'));
+    return moment && vessel ? vessel.padStart(2,'0') + moment : '';
+  }
+  if (mode === 'frame' || mode === 'film') {
+    const selected = digits(lookupValue('frame'));
+    const clock = hhmm(times(lookupValue(mode === 'film' ? 'moment' : 'release')));
+    return selected && clock ? selected + (mode === 'film' ? clock : clock.slice(2)) : '';
+  }
+  if (mode === 'weight') {
+    const delta = sumNumber(lookupValue('exit')) - sumNumber(lookupValue('boarding'));
+    feedback('difference', numberText(delta), ' kg');
+    const vehicle = digits(lookupValue('vehicle'));
+    return delta > 0 && vehicle ? delta + vehicle : '';
+  }
+  if (mode === 'cash') {
+    const loss = sumNumber(lookupValue('entry')) - sumNumber(lookupValue('out'));
+    feedback('loss', numberText(loss), ' USD');
+    const seat = digits(lookupValue('seat'));
+    return loss > 0 && loss % 100 === 0 && seat ? seat.padStart(2,'0') + duration(loss / 100) : '';
+  }
+  if (mode === 'cargo') {
+    const delta = Math.round((decimal(lookupValue('weighed')) - decimal(lookupValue('declared'))) * 10);
+    feedback('difference', numberText(delta / 10), ' kg');
+    const tube = digits(lookupValue('tube'));
+    const exit = digits(lookupValue('exit'));
+    return delta > 0 && tube && exit ? tube.padStart(2,'0') + delta + exit : '';
+  }
+  if (mode === 'muster') {
+    const total = ['alive','deck','reefer'].reduce((v, name) => v + sumNumber(lookupValue(name)), 0);
+    feedback('total', numberText(total));
+    const rack = digits(lookupValue('rack'));
+    return total && rack ? total + rack : '';
+  }
+  if (mode === 'words') {
+    const cards = ['card1','card2','card3'].map(name => key(lookupValue(name).replace(/[,·;]+/g,' ')));
+    return cards.every(value => value.split(' ').length === 4) ? cards.join(' ') : '';
+  }
+  if (mode === 'faxes') {
+    const selected = lookupValue('sequence').split(',');
+    return selected.length === 6 ? selected.map(value => value.slice(-1)).join('') : '';
+  }
+  if (data.number === 7) return joined('row','lot');
+  if (data.number === 10) return joined('trailer','bay');
+  if (data.number === 11) return joined('stub','cab');
+  if (data.number === 16) return joined('envelope','transmittal');
+  return '';
+}
+function setupInstrument() {
+  if (!instrument) return;
+  instrument.querySelectorAll('[data-select]').forEach(button => button.addEventListener('click', () => {
+    gate.elements.namedItem(button.dataset.select).value = button.dataset.value;
+    instrument.querySelectorAll('[data-select]').forEach(item =>
+      item.setAttribute('aria-pressed', String(item === button)));
+    readInstrument(true);
+  }));
+  instrument.querySelectorAll('[data-count]').forEach(button => button.addEventListener('click', () => {
+    const input = gate.elements.namedItem(button.dataset.count);
+    const delta = Number(button.dataset.step);
+    input.value = String(Math.max(Number(input.min), Math.min(Number(input.max), Number(input.value) + delta)));
+    readInstrument(true);
+  }));
+  if (instrumentMode === 'faxes') {
+    const order = document.querySelector('#fax-order');
+    const seq = [];
+    const buttons = [...instrument.querySelectorAll('[data-fax]')];
+    function updateOrder() {
+      gate.elements.namedItem('sequence').value = seq.join(',');
+      order.replaceChildren(...seq.map(value => {
+        const item = document.createElement('li');
+        item.textContent = value;
+        return item;
+      }));
+      buttons.forEach(button => { button.disabled = seq.includes(button.dataset.fax); });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => { seq.push(button.dataset.fax); updateOrder(); }));
+    document.querySelector('#fax-undo').addEventListener('click', () => { seq.pop(); updateOrder(); });
+  }
+  const video = instrument.querySelector('video');
+  if (video) {
+    const clock = document.querySelector('#video-time');
+    const cue = () => {
+      const frame = Math.floor((43 + video.currentTime) * 10 + .005);
+      return {second: Math.floor(frame / 10) % 60, tenth:frame % 10, minute:frame < 600 ? 59 : 0};
+    };
+    const displayClock = () => {
+      const mark = cue();
+      clock.textContent = (mark.minute ? '23:59:' : '00:00:') + duration(mark.second) + '.' + mark.tenth;
+    };
+    video.addEventListener('timeupdate', displayClock);
+    video.addEventListener('loadedmetadata', displayClock);
+    document.querySelectorAll('[data-video-step]').forEach(button => button.addEventListener('click', () => {
+      video.pause();
+      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + Number(button.dataset.videoStep)));
+    }));
+    document.querySelector('#video-mark').addEventListener('click', () => {
+      const mark = cue();
+      gate.elements.namedItem('moment').value = duration(mark.second) + '.' + mark.tenth;
+    });
+  }
+  instrument.querySelectorAll('input:not([type=hidden])').forEach(input => input.addEventListener('input', () => readInstrument(true)));
 }
 
 const active = new Map();
@@ -142,35 +346,99 @@ async function openSeal(group, credential) {
       iterations: 120000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
     const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ivBytes(entry.iv)}, aes, bodyText(parts.join('')));
     const annex = JSON.parse(new TextDecoder().decode(plain));
-    const section = document.querySelector('#annex-' + group);
-    section.innerHTML = annex.html;
-    bindPictures(section, annex.recipes);
-    section.hidden = false;
     progress[group] = await digest('velunoti-progress/' + scope + '/' + group + '/' + credential);
-    try { sessionStorage.setItem(scopeKey, JSON.stringify(progress)); } catch {}
+    readProgress().forEach((saved, index) => {
+      if (saved && !progress[index]) progress[index] = saved;
+    });
+    writeProgress(progress);
+    if (data.sentinel) {
+      try { sessionStorage.setItem('velunoti/sentinel-audio', credential); } catch {}
+    }
     opened.add(group);
     next.href = progressLink(progress);
     next.hidden = !data.annexes.every((_, index) => progress[index]);
+    const section = document.querySelector('#annex-' + group);
+    section.innerHTML = annex.html;
+    section.hidden = false;
     return true;
   } finally {
     active.delete(group);
   }
+}
+const isVault = data.annexes.length === 3;
+const vaultFields = isVault
+  ? [document.querySelector('#outer'), ...Array.from({length: 18}, (_, i) => document.querySelector('#slot-' + i))]
+  : [];
+const entriesKey = scopeKey + '/vault-entries';
+function readVaultEntries() {
+  try {
+    const entries = JSON.parse(window.localStorage.getItem(entriesKey) || '[]');
+    return Array.isArray(entries) ? entries : [];
+  } catch { return []; }
+}
+function saveVaultEntries(entries) {
+  try { window.localStorage.setItem(entriesKey, JSON.stringify(entries)); } catch {}
+}
+function renderBankStatus() {
+  status.textContent = opened.size === 3 ? data.good : opened.size
+    ? data.partial + ' · ' + [...opened].sort().map(i => 'ABC'[i]).join(', ')
+    : data.matches;
+}
+async function checkVault(entries) {
+  const [outer, ...slots] = entries;
+  if (!outer) return;
+  await Promise.all(data.annexes.map((_, group) => {
+    const groupSlots = slots.slice(group * 6, group * 6 + 6);
+    if (groupSlots.length !== 6 || groupSlots.some(value => !/^\d{4}$/.test(value))) return false;
+    return openSeal(group, [outer, ...groupSlots].join(' '));
+  }));
+  renderBankStatus();
+}
+function vaultEntries() {
+  return vaultFields.map((field, i) => {
+    const value = code(field.value);
+    return i ? value.replace(/^hf/, '') : value;
+  });
+}
+if (isVault) {
+  const saved = readVaultEntries();
+  vaultFields.forEach((field, i) => {
+    field.value = typeof saved[i] === 'string' ? saved[i] : '';
+    field.addEventListener('input', () => saveVaultEntries(vaultEntries()));
+  });
+  if (saved.length === vaultFields.length && progress.length) {
+    busy = true;
+    checkVault(vaultEntries()).catch(() => { status.textContent = data.failed; })
+      .finally(() => { busy = false; });
+  }
+}
+if (data.sentinel) {
+  try {
+    const restored = sessionStorage.getItem('velunoti/sentinel-audio');
+    if (restored) openSeal(0, restored).catch(() => { status.textContent = data.failed; });
+  } catch {}
 }
 gate.addEventListener('submit', async event => {
   event.preventDefault();
   if (busy) return;
   busy = true;
   try {
-    if (data.annexes.length === 3) {
-      const outer = code(document.querySelector('#outer').value);
-      const slots = Array.from({length: 18}, (_, i) => code(document.querySelector('#slot-' + i).value).replace(/^hf/, ''));
-      await Promise.all(data.annexes.map((_, group) =>
-        openSeal(group, [outer, ...slots.slice(group * 6, group * 6 + 6)].join(' '))));
-      status.textContent = opened.size === 3 ? data.good : opened.size ?
-        data.partial + ' · ' + [...opened].sort().map(i => 'ABC'[i]).join(', ') : data.bad;
+    if (isVault) {
+      const entries = vaultEntries();
+      saveVaultEntries(entries);
+      const [outer, ...slots] = entries;
+      if (!outer || slots.some(value => value && !/^\d{4}$/.test(value))) {
+        status.textContent = data.vaultFormat;
+        return;
+      }
+      await checkVault(entries);
     } else {
-      const value = gate.elements.credential.value;
-      status.textContent = await openSeal(0, data.words ? key(value) : code(value)) ? data.good : data.bad;
+      const credential = readInstrument(false);
+      if (!credential) {
+        status.textContent = data.format;
+        return;
+      }
+      status.textContent = await openSeal(0, credential) ? data.good : data.bad;
     }
   } catch {
     status.textContent = data.failed;
@@ -178,4 +446,6 @@ gate.addEventListener('submit', async event => {
     busy = false;
   }
 });
-</script></body></html>
+
+
+setupInstrument();</script></body></html>

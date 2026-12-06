@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Warrant request · SRD-0914-VAULT</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--court:#243a49;--wine:#7a2032;--soft:#f4efee;--line:#cfc0c0;--ink:#24212a}
+body{margin:0;background:var(--soft);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{background:#fff;max-width:52rem;margin:clamp(0rem,5vh,3.5rem) auto;padding:clamp(1.2rem,6vw,3.6rem);border-top:.44rem solid var(--wine);box-shadow:0 14px 45px #371a2115}
+header{border-bottom:1px solid var(--line);margin-bottom:1.55rem;padding:0 0 1.25rem}
+header p{margin:0;color:var(--wine);font-weight:700;font-size:.88rem}
+h1{font:clamp(2rem,6vw,3.4rem)/1.08 Georgia,serif;color:var(--court);margin:.35rem 0 .65rem}
+.assignment{color:var(--court);background:var(--soft);padding:.65rem .8rem;border-left:3px solid var(--wine)}
+header small{font: .88rem ui-monospace,monospace;color:#4e4850}
+form{max-width:38rem}label{display:block;font-weight:680;margin:1.3rem 0 .26rem}
+form p{color:#524853;margin:.25rem 0 .55rem;font-size:.9rem}
+input{font:inherit;color:inherit;background:#fffcfa;border:1px solid #796b70;border-radius:.16rem;padding:.66rem;width:100%}
+button{margin-top:1.4rem;background:var(--wine);color:#fff;border:0;border-radius:.16rem;padding:.75rem 1.05rem;font:700 1rem system-ui;cursor:pointer}
+output{display:block;border-left:3px solid var(--wine);padding:.6rem .85rem;margin:1.15rem 0;background:var(--soft)}
+output:empty{display:none}a{color:var(--wine);text-underline-offset:.22em}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--court);outline-offset:3px}
+footer{border-top:1px solid var(--line);color:#574e56;font-size:.88rem;margin-top:2.1rem}
+</style></head><body><main><header><p>Office of the Independent Prosecutor</p><h1>Warrant request</h1><small>SRD-0914-VAULT</small></header><p class="assignment">This filing desk is reserved for the lead investigator assigned to this case.</p><form id="request"><label for="names">Who should be named in the warrant request?</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Which two records from different banks show the exercise of authority and the related change or payment?</label><p id="references-format">Separate the two references with a comma. Example: B-06, D-12.</p><input id="exhibit" name="exhibit" aria-describedby="references-format" required autocomplete="off" maxlength="85"><button id="submit-warrant" type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Return to the evidence archive</a></p><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const refs = value => value.split(/[;,\n+]/).map(code).filter(Boolean);
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const scope = "srd-0914-vault/en"; const warrant = {"names":["130f8071d4e801b94c6399c22a35e6dca37e4fd753a5a70678a3632f12c8098d"],"pairs":["b234f51052fd57597b79d1d5adb232b9aaf11d3e6b79a467a420204704ff7ff8","e1d4619760618fc07cb5834732278adfd77ead191f170812614c3b661933e647","bf77a86d5eff7d9846a0ed2f3be506bcbe0fa1eb83521195a80fb3818d384b19","f64b2b2ed59602d0cc07ef12859d2f508647a6dfbabaee0e1b755d0f216bad85","4258657873f95b4fec648eea098e3fbf336f04d219ba6d5812cb91781bec4d2b","04e6781dd6e0f300b608ab94ad62b3f418bdc7a6c45ab5e62b95ee216e4a63d4","4585b8bbe50663deabbb0297c0a1767ab1a36909b6d745009cb50e8821156bed","40d0785352d5e7233afeeea107536712a8fc90d2e53aa980f4eb49f23045a5ec","a366bf0b2837ab2f98743e1db2d56be035687170846d9417e629dc96eecd4898","3965757309048425886fb7a4f20b491273c31ed70531b748757d6d1aad900ef1","6442c45658e2a69b16394c3b57a01d5926f2fec1013ceee1e451bcf7a9087934","9e8ff7a9fc765db4e46a56153821aaffb1d188fc455b7a0f821a7d47835c7b39","19c948a5a890aa3bee9c7436b8999d77892aede566edc4d9498c55b64e620ffc","8c60a2909804ce5c84c57138ba072cdc2061c9bb4757ca7c737e8f47fa2ebdf3","695c20e9fbbf45f26bc6b008a4fb5d214fe1d2bcd0d1c6f685ae8f070667810d","b35ac2736354e1eb602012c715887e0e7371d308ea4b9b6def62357092d0e5c1","4a7e27705a13d539de2e62cc51eca3ce32c19b008b0624cd41f6d09d35aa3de2","cc1698e0d5379270de9c1836d63634cfb49bb3d99a7e78a2fe2263b51fe5bfc7","c8e603fae40e4559c79933868de0a8cd64232241e0ae2b220b894ab1be135023","33b236728e00577c96b966a72ca488529460b885bcafe804eaa5aef9f893bafe"],"retry":"Three unsuccessful attempts recorded. You can submit again in {minutes} min.","format":"Enter two different exhibit references, separated by a comma.","received":"In-game arrest warrant issued. Receipt no. ","declined":"The clerk could not verify the subject and linked evidence together. Review the references and spelling.","grounds":"These references do not support this request together. Cite two independent sources.","number":"SRD-0914-VAULT-W01","required":["b0072e702c6032b6e3bd837e21edf2ab45d02356e1b00651e911c25528edc357","5361a63d4e96fdafb920044645e6c085dc25db49b4ae1527860733d3d802c05e","44baac1f444d9a04768525f9d040f1e40806239de7a8193d0c86d55547da5396"],"locked":"Open banks A, B, and C before submitting."};
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try {
+      const saved = JSON.parse(storage.getItem(scopeKey) || 'null');
+      if (Array.isArray(saved)) return saved;
+    } catch {}
+  }
+  return [];
+}
+function writeProgress(progress) {
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try { storage.setItem(scopeKey, JSON.stringify(progress)); } catch {}
+  }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
+const request = document.querySelector('#request');
+const result = document.querySelector('#result');
+const button = document.querySelector('#submit-warrant');
+const attemptKey = 'velunoti/warrant-attempts/' + scope.split('/')[0];
+let fallbackAttempts = {count: 0, until: 0};
+let unlockTimer;
+let submitting = false;
+
+function saveAttempts(attempts) {
+  fallbackAttempts = attempts;
+  try { localStorage.setItem(attemptKey, JSON.stringify(attempts)); } catch {}
+}
+
+function readAttempts() {
+  let saved = fallbackAttempts;
+  try { saved = JSON.parse(localStorage.getItem(attemptKey)) || saved; } catch {}
+  if (saved.until && saved.until <= Date.now()) {
+    saved = {count: 0, until: 0};
+    saveAttempts(saved);
+  }
+  return saved;
+}
+
+function refreshLock() {
+  clearTimeout(unlockTimer);
+  const remaining = readAttempts().until - Date.now();
+  button.disabled = submitting || remaining > 0;
+  if (remaining > 0) {
+    const minutes = Math.ceil(remaining / 60000);
+    result.textContent = warrant.retry.replace('{minutes}', String(minutes));
+    unlockTimer = setTimeout(() => {
+      result.textContent = '';
+      refreshLock();
+    }, remaining - (minutes - 1) * 60000);
+  }
+  return remaining > 0;
+}
+
+request.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitting || refreshLock()) return;
+  const submittedNames = names(request.elements.names.value);
+  const cited = refs(request.elements.exhibit.value);
+  submitting = true;
+  button.disabled = true;
+  try {
+    const saved = readProgress();
+    const transferred = location.hash.slice(1).split('.');
+    const confirmed = await Promise.all(warrant.required.map(async (expected, index) =>
+      await digest(saved[index] || '') === expected || await digest(transferred[index] || '') === expected));
+    if (!confirmed.every(Boolean)) {
+      result.textContent = warrant.locked;
+      return;
+    }
+    if (cited.length !== 2 || cited[0] === cited[1]) {
+      result.textContent = warrant.format;
+      return;
+    }
+    const [person, pair] = await Promise.all([digest(submittedNames), digest(cited.sort().join(','))]);
+    if (refreshLock()) return;
+    const linked = warrant.pairs.includes(pair);
+    if (linked && warrant.names.includes(person)) {
+      saveAttempts({count: 0, until: 0});
+      result.textContent = warrant.received + warrant.number;
+      return;
+    }
+    const count = readAttempts().count + 1;
+    saveAttempts({count, until: count >= 3 ? Date.now() + 10 * 60 * 1000 : 0});
+    result.textContent = linked ? warrant.declined : warrant.grounds;
+  } finally {
+    submitting = false;
+    refreshLock();
+  }
+});
+refreshLock();
+</script></body></html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>FBI Sentinel · Dijital Kanıt Terminali · SD-26-4180</title>
+<title>Sentinel · Dijital Kanıt Terminali · SD-26-4180</title>
 <style>
   :root {
     --bg: #070b12;
@@ -11,8 +11,8 @@
     --panel2: #151f30;
     --ink: #e8eef7;
     --muted: #8b9bb4;
-    --fbi-gold: #d4a84b;
-    --fbi-blue: #2563eb;
+    --sentinel-gold: #d4a84b;
+    --sentinel-blue: #2563eb;
     --crimson: #dc2626;
     --green: #25d366;
     --wa-bg: #0b141a;
@@ -34,20 +34,13 @@
 
   .gov-bar {
     background: #04070c;
-    border-bottom: 2px solid var(--fbi-gold);
+    border-bottom: 2px solid var(--sentinel-gold);
     padding: 10px 16px;
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
   .gov-left { display: flex; align-items: center; gap: 10px; }
-  .seal-ring {
-    width: 34px; height: 34px; border-radius: 50%;
-    border: 2px solid var(--fbi-gold);
-    background: radial-gradient(circle, #1d3557 0%, #0a1426 100%);
-    display: flex; align-items: center; justify-content: center;
-    font-family: var(--mono); font-size: 9px; font-weight: 900; color: var(--fbi-gold);
-    flex-shrink: 0;
-  }
-  .gov-title { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--fbi-gold); letter-spacing: 0.8px; }
+  .seal-ring { width: 48px; height: 48px; flex: none; }
+  .gov-title { font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--sentinel-gold); letter-spacing: 0.8px; }
   .gov-sub { font-size: 10.5px; color: var(--muted); }
 
 
@@ -75,16 +68,16 @@
   }
   .field-lbl {
     display: block; font-family: var(--mono); font-size: 11px; font-weight: 800;
-    color: var(--fbi-gold); letter-spacing: 0.8px; margin: 12px 0 6px;
+    color: var(--sentinel-gold); letter-spacing: 0.8px; margin: 12px 0 6px;
   }
   .inp {
     width: 100%; background: #070b13; border: 1px solid rgba(255,255,255,0.2);
     border-radius: 10px; padding: 12px 14px; color: #fff; font-family: var(--mono);
     font-size: 14px; outline: none;
   }
-  .inp:focus { border-color: var(--fbi-gold); }
+  .inp:focus { border-color: var(--sentinel-gold); }
   .btn-primary {
-    width: 100%; margin-top: 18px; background: var(--fbi-gold); color: #070a10;
+    width: 100%; margin-top: 18px; background: var(--sentinel-gold); color: #070a10;
     border: none; border-radius: 11px; padding: 13px; font-size: 13px; font-weight: 900;
     letter-spacing: 0.7px; cursor: pointer;
   }
@@ -109,19 +102,15 @@
     cursor: pointer; text-align: center;
   }
   .mod-tab.active {
-    background: rgba(212,168,75,0.16); border-color: var(--fbi-gold); color: var(--fbi-gold);
+    background: rgba(212,168,75,0.16); border-color: var(--sentinel-gold); color: var(--sentinel-gold);
   }
 
   /* REALISTIC HINT-FREE IPHONE */
-  .iphone-shell {
+  .phone-shell {
     background: linear-gradient(168deg, #1b2232 0%, #090d15 100%);
     border: 3px solid #2e3748; border-radius: 36px;
     padding: 20px 16px 28px;
     box-shadow: 0 26px 65px rgba(0,0,0,0.7);
-  }
-  .dynamic-island {
-    width: 106px; height: 24px; background: #030508;
-    border-radius: 999px; margin: 0 auto 22px;
   }
   .lock-time { text-align: center; font-size: 52px; font-weight: 200; letter-spacing: -1px; }
   .lock-date { text-align: center; font-size: 13.5px; color: #cbd5e1; margin-bottom: 26px; }
@@ -133,15 +122,23 @@
   .k-btn:active { background: rgba(255,255,255,0.32); }
 
   /* UNLOCKED APPS */
-  .app-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-  .app-tab {
-    background: rgba(255,255,255,0.06); border: 1px solid var(--border);
-    color: var(--ink); border-radius: 11px; padding: 9px 6px;
-    font-size: 11.5px; font-weight: 800; cursor: pointer; text-align: center;
-  }
-  .app-tab.active { background: var(--green); color: #051b0f; border-color: var(--green); }
-  .app-tab.active-gold { background: var(--fbi-gold); color: #090d14; border-color: var(--fbi-gold); }
-  .app-tab.active-red { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+  .app-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.6rem; }
+  .app-tile { display:grid; justify-items:center; align-content:start; gap:.45rem; padding:.55rem .18rem;
+    border:0; border-radius:.6rem; background:transparent; color:var(--ink); font:inherit; font-size:.82rem;
+    cursor:pointer; overflow-wrap:anywhere; }
+  .app-tile svg { width:3rem; height:3rem; padding:.65rem; border-radius:.85rem; box-sizing:border-box;
+    background:#314d4b; fill:none; stroke:#eef4f5; stroke-width:1.65; stroke-linejoin:round; stroke-linecap:round; }
+  #subTabVoice svg { background:#5a4936; }
+  #subTabHealth svg { background:#51394b; }
+  .app-tile:hover { background:#ffffff12; }
+  .app-tile:focus-visible, #appHomeBack:focus-visible { outline:2px solid var(--sentinel-gold); outline-offset:2px; }
+  #appHomeBack { margin-bottom:.75rem; min-height:44px; }
+  #paneAudio audio { width:100%; margin-top:.5rem; }
+  #paneAudio h2 { font-size:16px; margin:0 0 .5rem; }
+  .record-source { font:800 10.5px var(--mono); margin-bottom:4px; color:var(--sentinel-gold); }
+  #t1Eye { color:#f87171; }
+  #paneAudio strong { font-size:13.5px; }
+  #paneAudio .transcript { white-space:pre-line; }
 
   .wa-box { background: var(--wa-bg); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
   .wa-header {
@@ -177,92 +174,125 @@
   }
   .net-drawer {
     margin-top: 6px; padding: 7px 9px; border-radius: 8px; background: rgba(0,0,0,0.45);
-    font-family: var(--mono); font-size: 10.5px; color: #a5f3fc; line-height: 1.45; border-left: 3px solid var(--fbi-gold);
+    font-family: var(--mono); font-size: 10.5px; color: #a5f3fc; line-height: 1.45; border-left: 3px solid var(--sentinel-gold);
   }
 
   .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
   .audio-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
   .audio-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .play-btn { background: var(--fbi-gold); color: #080b11; border: none; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
+  .play-btn { background: var(--sentinel-gold); color: #080b11; border: none; padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 900; cursor: pointer; flex-shrink: 0; }
   .bars { display: flex; align-items: center; gap: 3px; height: 22px; margin: 8px 0; }
   .bar { flex: 1; background: rgba(212,168,75,0.3); height: 6px; border-radius: 3px; }
-  .bars.playing .bar { background: var(--fbi-gold); animation: eq 0.5s ease-in-out infinite alternate; }
+  .bars.playing .bar { background: var(--sentinel-gold); animation: eq 0.5s ease-in-out infinite alternate; }
   @keyframes eq { 0%{height:4px} 100%{height:21px} }
   .transcript { font-size: 12.5px; line-height: 1.55; color: #d8e1ee; background: rgba(0,0,0,0.28); padding: 11px; border-radius: 10px; }
   .log-row { font-family: var(--mono); font-size: 11.5px; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; gap: 10px; line-height: 1.45; }
   .log-row.crit { background: rgba(220,38,38,0.15); color: #fecaca; border-left: 3px solid var(--crimson); }
-  .log-t { color: var(--fbi-gold); font-weight: 800; flex-shrink: 0; min-width: 68px; }
+  .log-t { color: var(--sentinel-gold); font-weight: 800; flex-shrink: 0; min-width: 68px; }
+
+    .wrap{max-width:76rem;padding:clamp(.9rem,3vw,2rem)}
+    #loginView{max-width:32rem;margin:clamp(1rem,8vh,5rem) auto}
+    #panePhone,#paneAudio{max-width:40rem;margin:1rem auto}
+    #sentinelExhibits{display:block;width:100%;min-height:76vh;border:1px solid #40505d;border-radius:.35rem}
+    #endSession{color:var(--sentinel-gold);background:transparent;border:1px solid currentColor;border-radius:.25rem;padding:.25rem .55rem}
+    .mod-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+    .mod-tabs .mod-tab{width:100%;min-height:2.7rem}
+    @media(max-width:540px){
+      .mod-tabs{gap:.35rem}.mod-tabs .mod-tab{font-size:.72rem;line-height:1.2;padding:.45rem .2rem;min-height:44px}
+      .agent-strip{gap:.7rem;flex-wrap:wrap}
+    }
+    .mod-tab:focus-visible,#endSession:focus-visible{outline:2px solid var(--sentinel-gold);outline-offset:3px}
+    
+#panePhone{max-width:27rem}
+#panePhone .phone-shell{position:relative;min-height:38rem;padding:1rem 1.25rem 1.5rem;border:4px solid #4d5c69;outline:1px solid #1b2433;background:radial-gradient(ellipse at 65% 19%,#2c4559 0%,#152637 36%,#0c1725 73%)}
+.phone-status{display:flex;align-items:center;justify-content:space-between;margin:.18rem .25rem .55rem;font:600 .77rem ui-monospace,monospace;color:#e8f0f3;letter-spacing:.04em}
+#panePhone .lock-time{margin-top:1.1rem;font-size:3rem;line-height:1.07}
+#panePhone .lock-date{margin-bottom:1.05rem}
+.phone-entry{max-width:17rem}
+.pin-indicators{display:flex;justify-content:center;gap:1.1rem;margin:.35rem 0 .95rem}
+.pin-dot{width:.57rem;height:.57rem;border:1px solid #d7e0e7;border-radius:50%;display:block}
+.pin-dot[data-filled]{background:#f2f5f8}
+.touchpad{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;justify-items:center}
+.touchpad button{height:3.7rem;width:3.7rem;border-radius:50%;color:#fff;background:#ffffff20;border:1px solid #ffffff12;font:500 1.56rem system-ui;line-height:1;display:grid;place-content:center;gap:.14rem;cursor:pointer;touch-action:manipulation}
+.touchpad button:active{background:#ffffff49;transform:scale(.97)}
+.touchpad button small{font:700 .53rem system-ui;letter-spacing:.14em}
+.touchpad button:focus-visible{outline:2px solid #ffda97;outline-offset:2px}
+.touchpad [data-zero]{grid-column:2}
+.touchpad [data-backspace]{font:500 1.35rem system-ui;background:transparent;border-color:transparent;grid-column:3}
+#phoneError{min-height:1.05rem;margin:.55rem 0 0}
+#phoneHome{background:linear-gradient(140deg,#263b49,#111c27 56%,#142e3b)}
+#phoneHome .phone-status{margin-bottom:1.35rem}
+#phoneHome .card,#phoneHome .audio-box{overflow-wrap:anywhere}
+@media(max-width:410px){
+  #panePhone .phone-shell{min-height:34.5rem;padding:1rem .7rem 1.45rem}
+  .touchpad button{width:3.3rem;height:3.3rem}
+}
 </style>
 </head>
 <body>
 
 <div class="gov-bar">
   <div class="gov-left">
-    <div class="seal-ring">FBI</div>
+    <img class="seal-ring" src="./nbci-seal-tr.png" alt="">
     <div>
-      <div class="gov-title">ABD ADALET BAKANLIĞI · FBI SENTINEL</div>
+      <div class="gov-title">Bureau of Special Inquiry (BSI) · Sentinel</div>
       <div class="gov-sub" id="govSub">Dijital Adli Bilişim ve Kanıt Sistemi</div>
     </div>
   </div>
 </div>
 
-<div class="wrap"><p><a style="color:#eac07c" href="index.html">Kaynak belgeler</a></p>
-  <!-- STEP 1: FBI AGENT LOGIN GATE -->
-  <section id="loginView">
+<div class="wrap">
+  <!-- STEP 1: SENTINEL LOGIN GATE -->
+  <section id="loginView"><form id="sentinelLogin">
     <div class="login-card">
       <div class="warn-box" id="govWarn"></div>
       <h2 style="font-size:19px; margin-bottom:4px;" id="loginTitle"></h2>
       <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;" id="loginSub"></p>
 
-      <label class="field-lbl" id="lblUser"></label>
-      <input class="inp" type="text" id="inpUser" autocomplete="off" autocapitalize="none" spellcheck="false" />
+      <label class="field-lbl" for="inpUser" id="lblUser"></label>
+      <input class="inp" type="text" id="inpUser" required maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" />
 
-      <label class="field-lbl" id="lblPass"></label>
-      <input class="inp" type="password" id="inpPass" autocomplete="off" />
+      <label class="field-lbl" for="inpPass" id="lblPass"></label>
+      <input class="inp" type="password" id="inpPass" required maxlength="80" autocomplete="off" />
 
       <button class="btn-primary" id="btnLogin"></button>
-      <div class="err-msg" id="loginErr"></div>
-    </div>
+      <div class="err-msg" id="loginErr" aria-live="polite"></div>
+    </div></form>
   </section>
 
-  <!-- STEP 2: AUTHENTICATED FBI WORKSTATION -->
+  <!-- STEP 2: AUTHENTICATED WORKSTATION -->
   <section id="workstationView" class="hidden">
     <div class="agent-strip">
-      <span id="agentBadge">ÖZEL AJAN OLIVIA VELUNOTI · JCIU #OV-1250</span>
+      <span id="agentBadge">OTURUM · BAŞDEDEKTİF</span><button type="button" id="endSession">Oturumu kapat</button>
       <span>DOSYA #SD-26-4180</span>
     </div>
 
     <div class="mod-tabs">
-      <button class="mod-tab active" id="modBtnPhone"></button>
+      <button type="button" class="mod-tab active" id="modBtnDocs">Sayısal inceleme</button><button type="button" class="mod-tab" id="modBtnPhone"></button>
       <button class="mod-tab" id="modBtnAudio"></button>
     </div>
 
-    <!-- MODULE A: CLONED IPHONE (ZERO HINTS ON SCREEN!) -->
-    <div id="panePhone">
-      <div class="iphone-shell" id="phoneLocked">
-        <div class="dynamic-island"></div>
+    <!-- MODULE A: PHONE EXTRACTION -->
+    <div id="paneDocs"><iframe id="sentinelExhibits" title="Sayısal inceleme"></iframe></div><div id="panePhone" class="hidden">
+      <div class="phone-shell" id="phoneLocked"><div class="phone-status"><span>23:40</span><span>LTE · 62%</span></div>
         <div class="lock-time">23:40</div>
         <div class="lock-date" id="lockDate"></div>
-        <form id="phoneGate" class="phone-entry">
-          <label class="pin-prompt" for="phonePass" id="pinPrompt"></label>
-          <input id="phonePass" type="password" inputmode="numeric" autocomplete="off" required maxlength="12">
-          <button class="btn-primary" id="phoneSubmit" type="submit"></button>
-          <div class="err-msg" id="phoneError" aria-live="polite"></div>
-        </form>
+        <div class="phone-entry" id="phoneGate"><p class="pin-prompt" id="pinPrompt"></p><div id="pinIndicators" class="pin-indicators" aria-live="polite" aria-atomic="true"><span class="pin-dot" aria-hidden="true"></span><span class="pin-dot" aria-hidden="true"></span><span class="pin-dot" aria-hidden="true"></span><span class="pin-dot" aria-hidden="true"></span></div><div class="touchpad" id="keypad"><button type="button" data-pin="1" aria-label="1">1</button><button type="button" data-pin="2" aria-label="2">2<small>ABC</small></button><button type="button" data-pin="3" aria-label="3">3<small>DEF</small></button><button type="button" data-pin="4" aria-label="4">4<small>GHI</small></button><button type="button" data-pin="5" aria-label="5">5<small>JKL</small></button><button type="button" data-pin="6" aria-label="6">6<small>MNO</small></button><button type="button" data-pin="7" aria-label="7">7<small>PQRS</small></button><button type="button" data-pin="8" aria-label="8">8<small>TUV</small></button><button type="button" data-pin="9" aria-label="9">9<small>WXYZ</small></button><button type="button" data-pin="0" data-zero aria-label="0">0</button><button type="button" data-backspace aria-label="Son haneyi sil">⌫</button></div><div class="err-msg" id="phoneError" aria-live="polite"></div></div>
       </div>
 
-      <div id="phoneUnlocked" class="hidden">
-        <div class="app-tabs">
-          <button class="app-tab active" id="subTabWA">WhatsApp (7)</button>
-          <button class="app-tab" id="subTabVoice"></button>
-          <button class="app-tab" id="subTabHealth"></button>
+      <div id="phoneUnlocked" class="hidden"><div class="phone-shell" id="phoneHome"><div class="phone-status"><span>23:40</span><span>LTE · 62%</span></div>
+        <div class="app-grid" id="appGrid">
+          <button type="button" class="app-tile" id="subTabWA"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9h8m-8 3h6"/></svg><span id="appLabelWA"></span></button>
+          <button type="button" class="app-tile" id="subTabVoice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 11v2m4-5v8m4-12v16m4-12v8m4-5v2"/></svg><span id="appLabelVoice"></span></button>
+          <button type="button" class="app-tile" id="subTabHealth"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 13h5l3-6 4 10 2-4h6"/></svg><span id="appLabelHealth"></span></button>
         </div>
+        <button type="button" class="wa-back hidden" id="appHomeBack"></button>
 
-        <div class="wa-box" id="appWA">
+        <div class="wa-box hidden" id="appWA">
           <div class="wa-header">
             <button class="wa-back hidden" id="btnWaBack">←</button>
             <div>
-              <div style="font-size:13.5px; font-weight:800;" id="waHeaderTitle">WhatsApp · Dr. Julian Mercer</div>
+              <div style="font-size:13.5px; font-weight:800;" id="waHeaderTitle">Messages · Dr. Julian Mercer</div>
               <div style="font-size:10.5px; color:#94a3b8;" id="waHeaderSub"></div>
             </div>
           </div>
@@ -270,16 +300,37 @@
           <div id="waThreadView" class="wa-msgs hidden"></div>
         </div>
 
-        <div class="card hidden" id="appVoice">
-          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); margin-bottom:5px;" id="vmTag"></div>
-          <h3 style="font-size:16px; margin-bottom:10px;" id="vmTitle"></h3>
-          <div class="audio-box">
-            <div class="audio-top">
-              <span style="font-size:11.5px; color:var(--muted);">iPhone_Draft_2142.m4a (00:34)</span>
-              <button class="play-btn" id="btnPlayMemo">▶ Dinle</button>
+        <div id="appVoice" class="hidden">
+          <form class="card" id="audioLockCard">
+            <div style="font-family:var(--mono); font-size:11px; color:var(--sentinel-gold); margin-bottom:6px;" id="audEyebrow"></div>
+            <h2 style="font-size:18px; margin-bottom:8px;" id="audLockTitle"></h2>
+            <label for="audCodeInput" id="audLockSub"></label>
+            <input class="inp" type="password" inputmode="numeric" id="audCodeInput" maxlength="4" minlength="4" pattern="[0-9]{4}" required autocomplete="off" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
+            <button class="btn-primary" id="btnUnlockAudio"></button>
+            <div class="err-msg" id="audErr" aria-live="polite"></div>
+          </form>
+
+          <div id="audioUnlockedBox" class="hidden">
+            <div class="audio-box">
+              <div style="font-family:var(--mono); font-size:10.5px; color:var(--sentinel-gold); margin-bottom:5px;" id="vmTag"></div>
+              <h3 style="font-size:16px; margin-bottom:10px;" id="vmTitle"></h3>
+              <div class="audio-top">
+                <span style="font-size:11.5px; color:var(--muted);">21:42 · 00:34</span>
+                <button class="play-btn" id="btnPlayMemo">▶ Dinle</button>
+              </div>
+              <div class="bars" id="barsMemo"></div>
+              <div class="transcript" id="vmTranscript"></div>
             </div>
-            <div class="bars" id="barsMemo"></div>
-            <div class="transcript" id="vmTranscript"></div>
+
+            <div class="audio-box">
+              <div style="font-family:var(--mono); font-size:10.5px; color:var(--sentinel-gold); font-weight:800; margin-bottom:4px;" id="t2Eye"></div>
+              <div class="audio-top">
+                <strong style="font-size:13.5px;" id="t2Title"></strong>
+                <button class="play-btn" id="btnPlay2">▶ Dinle</button>
+              </div>
+              <div class="bars" id="bars2"></div>
+              <div class="transcript" id="t2Text"></div>
+            </div>
           </div>
         </div>
 
@@ -291,48 +342,23 @@
       </div>
     </div>
 
-    <!-- MODULE B: ENCRYPTED AUDIO VAULT (ZERO HINTS ON SCREEN!) -->
+    </div>
+    <!-- MODULE B: DISPATCH RECORDING -->
     <div id="paneAudio" class="hidden">
-      <div class="card" id="audioLockCard">
-        <div style="font-family:var(--mono); font-size:11px; color:var(--fbi-gold); margin-bottom:6px;" id="audEyebrow"></div>
-        <h2 style="font-size:18px; margin-bottom:8px;" id="audLockTitle"></h2>
-        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;" id="audLockSub"></p>
-        <input class="inp" type="password" inputmode="numeric" id="audCodeInput" maxlength="4" placeholder="••••" style="text-align:center; font-size:22px; letter-spacing:10px;" />
-        <button class="btn-primary" id="btnUnlockAudio"></button>
-        <div class="err-msg" id="audErr"></div>
-      </div>
-
-      <div id="audioUnlockedBox" class="hidden">
-        <div class="audio-box">
-          <div style="font-family:var(--mono); font-size:10.5px; color:#f87171; font-weight:800; margin-bottom:4px;" id="t1Eye"></div>
-          <div class="audio-top">
-            <strong style="font-size:13.5px;" id="t1Title"></strong>
-            <button class="play-btn" id="btnPlay1">▶ Dinle</button>
-          </div>
-          <div class="bars" id="bars1"></div>
-          <div class="transcript" id="t1Text"></div>
-        </div>
-
-        <div class="audio-box">
-          <div style="font-family:var(--mono); font-size:10.5px; color:var(--fbi-gold); font-weight:800; margin-bottom:4px;" id="t2Eye"></div>
-          <div class="audio-top">
-            <strong style="font-size:13.5px;" id="t2Title"></strong>
-            <button class="play-btn" id="btnPlay2">▶ Dinle</button>
-          </div>
-          <div class="bars" id="bars2"></div>
-          <div class="transcript" id="t2Text"></div>
-        </div>
-
-        <div class="audio-box">
-          <div style="font-family:var(--mono); font-size:10.5px; color:#60a5fa; font-weight:800; margin-bottom:4px;" id="t3Eye"></div>
-          <div class="audio-top">
-            <strong style="font-size:13.5px;" id="t3Title"></strong>
-            <button class="play-btn" id="btnPlay3">▶ Dinle</button>
-          </div>
-          <div class="bars" id="bars3"></div>
-          <div class="transcript" id="t3Text"></div>
-        </div>
-      </div>
+      <section class="audio-box" aria-labelledby="dispatchHeading">
+        <h2 id="dispatchHeading"></h2>
+        <div class="record-source" id="t1Eye"></div>
+        <strong id="t1Title"></strong>
+        <audio id="dispatchTrack" controls preload="none" src="./audio/tr-t1Text.m4a" aria-labelledby="t1Title"></audio>
+        <div class="transcript" id="t1Text"></div>
+      </section>
+      <section class="audio-box" aria-labelledby="witnessHeading">
+        <h2 id="witnessHeading"></h2>
+        <div class="record-source" id="t3Eye"></div>
+        <strong id="t3Title"></strong>
+        <audio id="witnessTrack" controls preload="none" src="./audio/tr-t3Text.m4a" aria-labelledby="t3Title"></audio>
+        <div class="transcript" id="t3Text"></div>
+      </section>
     </div>
   </section>
 </div>
@@ -341,7 +367,7 @@
 const lang = "tr";
 let currentChatId = null;
 
-const COPY = {"govSub":"Sentinel Dijital Adli Bilişim & Kanıt Sistemi","govWarn":"Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.","loginTitle":"FBI Sentinel Terminali Girişi","loginSub":"#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.","lblUser":"ÖZEL AJAN KULLANICI ADI","lblPass":"TERMİNAL ŞİFRESİ","btnLogin":"OTURUMU DOĞRULA VE AÇ →","loginErr":"ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.","modPhone":"📱 Kanıt #E-02 (iPhone)","modAudio":"📼 Şifreli Ses Kasası","lockDate":"14 Ekim Çarşamba","pinPrompt":"Telefon parolası","phoneSubmit":"Telefonu aç","pinWrong":"Hatalı Parola. Tekrar Deneyin.","subVoice":"🎙️ Sesli Not","subHealth":"❤️ Saat & Wi-Fi","waSub":"Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun","audEye":"EMNİYET & OTEL ŞİFRELİ SES ARŞİVİ","audTitle":"Kısıtlı Ses Kasası — Dosya #SD-26-4180","audSub":"Emniyet Kanıt Muhafaza Birimi tarafından atanan 4 haneli güvenlik şifresini girin.","audBtn":"SES KASASINI ÇÖZ →","audErr":"ERİŞİM REDDEDİLDİ: Hatalı 4 haneli kasa şifresi."};
+const COPY = {"govSub":"Sentinel Dijital Adli Bilişim & Kanıt Sistemi","govWarn":"Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.","loginTitle":"Sentinel Terminali Girişi","loginSub":"#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.","lblUser":"ÖZEL AJAN KULLANICI ADI","lblPass":"TERMİNAL ŞİFRESİ","btnLogin":"OTURUMU DOĞRULA VE AÇ →","loginErr":"ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.","modPhone":"Telefon · E-02","modAudio":"Harici ses kayıtları","dispatchHeading":"Acil çağrı merkezi kaydı","witnessHeading":"Tanık Teslimi Kayıt","lockDate":"14 Ekim Çarşamba","pinPrompt":"Telefon parolası","phoneSubmit":"Telefonu aç","pinWrong":"Hatalı Parola. Tekrar Deneyin.","messages":"Mesajlar","homeBack":"← Ana ekran","subVoice":"Ses Kayıtları","subHealth":"Saat ve Wi-Fi","waSub":"Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun","audEye":"CİHAZ HAFIZASI","audTitle":"Ses Kayıtları","audSub":"Dört haneli uygulama parolası","audBtn":"AÇ →","audErr":"Uygulama parolası hatalı.","t1Eye":"KAYIT #A-01 · İLÇE ACİL ÇAĞRI MERKEZİ","t1Title":"14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead","t1Text":"OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.","t3Eye":"KAYIT #A-03 · MIGUEL TORRES'İN TELEFONU · OTEL LOUNGE · TANIK İFADESİYLE TESLİM EDİLDİ","t3Title":"14 Ekim 2026 · 21:44:18 — Harborview Lobi Barı","t3Text":"[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı."};
 
 let audioCtx = null;
 function beep(freq, dur) {
@@ -354,7 +380,7 @@ function beep(freq, dur) {
   } catch (e) {}
 }
 
-["barsMemo", "bars1", "bars2", "bars3"].forEach(id => {
+["barsMemo", "bars2"].forEach(id => {
   const el = document.getElementById(id);
   for (let i = 0; i < 28; i++) {
     const b = document.createElement("div");
@@ -370,7 +396,7 @@ async function verifyAccessCode(value, expected) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
 
-const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/0","iv":"8f2991029d7dd4a1d4f4a379","files":["sentinel-seal-0-0.js","sentinel-seal-0-1.js","sentinel-seal-0-2.js","sentinel-seal-0-3.js","sentinel-seal-0-4.js","sentinel-seal-0-5.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/1","iv":"b79627093ef736dbf30e57b7","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js","sentinel-seal-1-12.js","sentinel-seal-1-13.js"],"check":"0d4d1c94890441d6fc5a505e2fa36881420fd783b306256cebcdf2dccf3d2b18"}];const sentinelLoadError = "Kayıt yüklenemedi. Yeniden deneyin.";
+const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/0","iv":"b5d234f922ba72bb37fff75c","files":["sentinel-seal-0-0.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/1","iv":"23ddc2caf01b49c9fa5e4657","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js"],"check":"488a33f1de72566bba0d9255eb057f2b52e94d20d71ccc94e15c7e76ddb21db5"}];const sentinelLoadError = "Kayıt yüklenemedi. Yeniden deneyin.";
 const tracks = new Map();
 const pendingSeals = new Map();
 window.velunotiAnnexPart = (id, part, contents) => pendingSeals.get(id)?.set(part, contents);
@@ -418,6 +444,18 @@ async function unlockSentinelExhibit(index, input, button, status, denied, locke
     if (await loadSentinelExhibit(index, input.value.trim())) {
       document.getElementById(locked).classList.add("hidden");
       document.getElementById(unlocked).classList.remove("hidden");
+      if (index === 1) {
+        const credential = input.value.trim();
+        try {
+          sessionStorage.setItem('velunoti/sentinel-audio', credential);
+          const scope = 'sd-26-4180/' + lang;
+          const digest = await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode('velunoti-progress/' + scope + '/0/' + credential));
+          const token = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+          sessionStorage.setItem('velunoti/' + scope, JSON.stringify([token]));
+          localStorage.setItem('velunoti/' + scope, JSON.stringify([token]));
+        } catch {}
+      }
       input.value = "";
     } else {
       status.textContent = denied;
@@ -429,55 +467,121 @@ async function unlockSentinelExhibit(index, input, button, status, denied, locke
     button.disabled = false;
   }
 }
-document.getElementById("phoneGate").addEventListener("submit", event => {
-  event.preventDefault();
-  return unlockSentinelExhibit(0, document.getElementById("phonePass"), document.getElementById("phoneSubmit"),
-    document.getElementById("phoneError"), COPY.pinWrong, "phoneLocked", "phoneUnlocked");
-});
+const PIN_COUNT_LABEL = "girilen hane";
 
-// Login Authentication: oliviavelunoti / ov1250!
-function attemptLogin() {
-  const u = document.getElementById("inpUser").value.trim().toLowerCase();
-  const p = document.getElementById("inpPass").value.trim();
-  if (u === "oliviavelunoti" && p === "ov1250!") {
-    beep(780, 0.12);
-    setTimeout(() => beep(1040, 0.18), 110);
-    document.getElementById("loginView").classList.add("hidden");
-    document.getElementById("workstationView").classList.remove("hidden");
-  } else {
-    beep(190, 0.24);
-    document.getElementById("loginErr").textContent = COPY.loginErr;
+let pin = "";
+const pinIndicators = document.getElementById('pinIndicators');
+const keyButtons = [...document.querySelectorAll('[data-pin]')];
+const keyPad = document.getElementById('keypad');
+const pinError = document.getElementById('phoneError');
+let checkingPin = false;
+function paintPIN() {
+  [...pinIndicators.children].forEach((dot, i) => dot.toggleAttribute('data-filled', i < pin.length));
+  pinIndicators.setAttribute('aria-label', pin.length + ' / 4 · ' + PIN_COUNT_LABEL);
+}
+async function tapDigit(digit) {
+  if (checkingPin) return;
+  pinError.textContent = '';
+  pin += digit;
+  paintPIN();
+  if (pin.length < 4) return;
+  checkingPin = true;
+  keyPad.setAttribute('aria-busy', 'true');
+  try {
+    if (await loadSentinelExhibit(0, pin)) {
+      document.getElementById('phoneLocked').classList.add('hidden');
+      document.getElementById('phoneUnlocked').classList.remove('hidden');
+      document.getElementById('subTabWA').focus();
+    } else {
+      pinError.textContent = COPY.pinWrong;
+    }
+  } catch {
+    pinError.textContent = sentinelLoadError;
+  } finally {
+    pin = '';
+    paintPIN();
+    checkingPin = false;
+    keyPad.removeAttribute('aria-busy');
   }
 }
-document.getElementById("btnLogin").addEventListener("click", attemptLogin);
-document.getElementById("inpPass").addEventListener("keydown", e => { if (e.key === "Enter") attemptLogin(); });
+keyButtons.forEach(button => button.addEventListener('click', () => tapDigit(button.dataset.pin)));
+document.querySelector('[data-backspace]').addEventListener('click', () => {
+  if (checkingPin) return;
+  pin = pin.slice(0, -1);
+  pinError.textContent = '';
+  paintPIN();
+});
+paintPIN();
 
-// Module Switcher
-document.getElementById("modBtnPhone").addEventListener("click", () => {
-  document.getElementById("panePhone").classList.remove("hidden");
-  document.getElementById("paneAudio").classList.add("hidden");
-  document.getElementById("modBtnPhone").classList.add("active");
-  document.getElementById("modBtnAudio").classList.remove("active");
+const LOGIN_DIGEST = "5197d3163db759cdba187d82b68c52917a06f35182069e4d62a07f9c83ec9ed0";
+
+const loginKey = 'velunoti/sentinel-session';
+const sessionMarker = 'reviewer-408';
+const tabs = {Docs:'paneDocs', Phone:'panePhone', Audio:'paneAudio'};
+function showModule(selected) {
+  if (selected !== 'Phone') stopTrack();
+  if (selected !== 'Audio') {
+    document.getElementById('dispatchTrack').pause();
+    document.getElementById('witnessTrack').pause();
+  }
+  for (const [tab, pane] of Object.entries(tabs)) {
+    document.getElementById(pane).classList.toggle('hidden', tab !== selected);
+    const control = document.getElementById('modBtn' + tab);
+    control.classList.toggle('active', tab === selected);
+    control.setAttribute('aria-pressed', String(tab === selected));
+  }
+  if (selected === 'Docs') {
+    const viewer = document.getElementById('sentinelExhibits');
+    if (!viewer.getAttribute('src')) viewer.src = './exhibits.html';
+  }
+}
+function beginSession() {
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('workstationView').classList.remove('hidden');
+  showModule('Phone');
+}
+async function attemptLogin(event) {
+  event.preventDefault();
+  const user = document.getElementById('inpUser').value.trim().toLowerCase();
+  const secret = document.getElementById('inpPass');
+  if (!await verifyAccessCode(user + ':' + secret.value.trim(), LOGIN_DIGEST)) {
+    document.getElementById('loginErr').textContent = COPY.loginErr;
+    secret.select();
+    return;
+  }
+  sessionStorage.setItem(loginKey, sessionMarker);
+  secret.value = '';
+  beginSession();
+}
+document.getElementById('sentinelLogin').addEventListener('submit', attemptLogin);
+for (const tab of Object.keys(tabs)) {
+  document.getElementById('modBtn' + tab).addEventListener('click', () => showModule(tab));
+}
+document.getElementById('endSession').addEventListener('click', () => {
+  sessionStorage.removeItem(loginKey);
+  sessionStorage.removeItem('velunoti/sentinel-audio');
+  location.reload();
 });
-document.getElementById("modBtnAudio").addEventListener("click", () => {
-  document.getElementById("paneAudio").classList.remove("hidden");
-  document.getElementById("panePhone").classList.add("hidden");
-  document.getElementById("modBtnAudio").classList.add("active");
-  document.getElementById("modBtnPhone").classList.remove("active");
-});
+if (sessionStorage.getItem(loginKey) === sessionMarker) beginSession();
 
 // Phone Sub-Apps
-[
-  ["subTabWA", "appWA", "active"],
-  ["subTabVoice", "appVoice", "active-gold"],
-  ["subTabHealth", "appHealth", "active-red"]
-].forEach(([bId, pId, cls]) => {
-  document.getElementById(bId).addEventListener("click", () => {
-    ["appWA", "appVoice", "appHealth"].forEach(x => document.getElementById(x).classList.toggle("hidden", x !== pId));
-    ["subTabWA", "subTabVoice", "subTabHealth"].forEach(x => document.getElementById(x).className = "app-tab");
-    document.getElementById(bId).classList.add(cls);
-  });
-});
+const phoneApps = {subTabWA: "appWA", subTabVoice: "appVoice", subTabHealth: "appHealth"};
+let openApp = "";
+function showPhoneApp(selected) {
+  stopTrack();
+  const home = document.getElementById("appHomeBack");
+  for (const pane of Object.values(phoneApps)) {
+    document.getElementById(pane).classList.toggle("hidden", pane !== phoneApps[selected]);
+  }
+  document.getElementById("appGrid").classList.toggle("hidden", Boolean(selected));
+  home.classList.toggle("hidden", !selected);
+  document.getElementById(selected ? "appHomeBack" : openApp).focus();
+  openApp = selected;
+}
+for (const button of Object.keys(phoneApps)) {
+  document.getElementById(button).addEventListener("click", () => showPhoneApp(button));
+}
+document.getElementById("appHomeBack").addEventListener("click", () => showPhoneApp(""));
 
 function renderChats() {
   const list = document.getElementById("waChatList");
@@ -530,12 +634,16 @@ document.getElementById("btnWaBack").addEventListener("click", () => {
   document.getElementById("waThreadView").classList.add("hidden");
   document.getElementById("waChatList").classList.remove("hidden");
   document.getElementById("btnWaBack").classList.add("hidden");
-  document.getElementById("waHeaderTitle").textContent = "WhatsApp · Dr. Julian Mercer";
+  document.getElementById("waHeaderTitle").textContent = COPY.messages + " · Dr. Julian Mercer";
 });
 
-document.getElementById("btnUnlockAudio").addEventListener("click", event =>
-  unlockSentinelExhibit(1, document.getElementById("audCodeInput"), event.currentTarget,
-    document.getElementById("audErr"), COPY.audErr, "audioLockCard", "audioUnlockedBox"));
+document.getElementById("audioLockCard").addEventListener("submit", event => {
+  event.preventDefault();
+  if (document.getElementById("phoneUnlocked").classList.contains("hidden") ||
+      document.getElementById("appVoice").classList.contains("hidden")) return;
+  return unlockSentinelExhibit(1, document.getElementById("audCodeInput"), document.getElementById("btnUnlockAudio"),
+    document.getElementById("audErr"), COPY.audErr, "audioLockCard", "audioUnlockedBox");
+});
 
 let activeTrack = null;
 function stopTrack() {
@@ -565,9 +673,7 @@ function toggleSpeech(barsId, btnId, key) {
 }
 
 document.getElementById("btnPlayMemo").addEventListener("click", () => toggleSpeech("barsMemo", "btnPlayMemo", "vmText"));
-document.getElementById("btnPlay1").addEventListener("click", () => toggleSpeech("bars1", "btnPlay1", "t1Text"));
 document.getElementById("btnPlay2").addEventListener("click", () => toggleSpeech("bars2", "btnPlay2", "t2Text"));
-document.getElementById("btnPlay3").addEventListener("click", () => toggleSpeech("bars3", "btnPlay3", "t3Text"));
 
 function renderAll() {
   stopTrack();
@@ -585,25 +691,24 @@ function renderAll() {
   document.getElementById("modBtnAudio").textContent = c.modAudio;
   document.getElementById("lockDate").textContent = c.lockDate;
   document.getElementById("pinPrompt").textContent = c.pinPrompt;
-  document.getElementById("phoneSubmit").textContent = c.phoneSubmit;
-  document.getElementById("subTabVoice").textContent = c.subVoice;
-  document.getElementById("subTabHealth").textContent = c.subHealth;
+  document.getElementById("appLabelWA").textContent = c.messages;
+  document.getElementById("appLabelVoice").textContent = c.subVoice;
+  document.getElementById("appLabelHealth").textContent = c.subHealth;
+  document.getElementById("appHomeBack").textContent = c.homeBack;
+  if (!currentChatId) document.getElementById("waHeaderTitle").textContent = c.messages + " · Dr. Julian Mercer";
   document.getElementById("waHeaderSub").textContent = c.waSub;
   if (c.chats) {
-  document.getElementById("vmTag").textContent = c.vmTag;
-  document.getElementById("vmTitle").textContent = c.vmTitle;
-  document.getElementById("vmTranscript").textContent = c.vmText;
-  document.getElementById("hlEyebrow").textContent = c.hlEye;
-  document.getElementById("hlTitle").textContent = c.hlTitle;
+    document.getElementById("hlEyebrow").textContent = c.hlEye;
+    document.getElementById("hlTitle").textContent = c.hlTitle;
 
-  document.getElementById("healthLogs").innerHTML = c.healthLogs.map(r => `
-    <div class="log-row ${r.crit ? 'crit' : ''}">
-      <span class="log-t">${r.t}</span><span>${r.txt}</span>
-    </div>
-  `).join("");
+    document.getElementById("healthLogs").innerHTML = c.healthLogs.map(r => `
+      <div class="log-row ${r.crit ? 'crit' : ''}">
+        <span class="log-t">${r.t}</span><span>${r.txt}</span>
+      </div>
+    `).join("");
 
-  renderChats();
-  if (currentChatId) openChat(currentChatId);
+    renderChats();
+    if (currentChatId) openChat(currentChatId);
   }
 
   document.getElementById("audEyebrow").textContent = c.audEye;
@@ -611,20 +716,25 @@ function renderAll() {
   document.getElementById("audLockSub").textContent = c.audSub;
   document.getElementById("btnUnlockAudio").textContent = c.audBtn;
   document.getElementById("audErr").textContent = "";
-  if (c.t1Text) {
   document.getElementById("t1Eye").textContent = c.t1Eye;
   document.getElementById("t1Title").textContent = c.t1Title;
-  document.getElementById("t1Text").innerHTML = c.t1Text.replace(/\n/g, "<br><br>");
-  document.getElementById("t2Eye").textContent = c.t2Eye;
-  document.getElementById("t2Title").textContent = c.t2Title;
-  document.getElementById("t2Text").innerHTML = c.t2Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t1Text").textContent = c.t1Text;
+  document.getElementById("dispatchHeading").textContent = c.dispatchHeading;
+  document.getElementById("witnessHeading").textContent = c.witnessHeading;
   document.getElementById("t3Eye").textContent = c.t3Eye;
   document.getElementById("t3Title").textContent = c.t3Title;
-  document.getElementById("t3Text").innerHTML = c.t3Text.replace(/\n/g, "<br><br>");
+  document.getElementById("t3Text").textContent = c.t3Text;
+  if (c.vmText) {
+    document.getElementById("vmTag").textContent = c.vmTag;
+    document.getElementById("vmTitle").textContent = c.vmTitle;
+    document.getElementById("vmTranscript").textContent = c.vmText;
+    document.getElementById("t2Eye").textContent = c.t2Eye;
+    document.getElementById("t2Title").textContent = c.t2Title;
+    document.getElementById("t2Text").innerHTML = c.t2Text.replace(/\n/g, "<br><br>");
   }
 
   const pLbl = "▶ Dinle";
-  ["btnPlayMemo", "btnPlay1", "btnPlay2", "btnPlay3"].forEach(id => {
+  ["btnPlayMemo", "btnPlay2"].forEach(id => {
     const b = document.getElementById(id);
     if (b.textContent !== "■ Durdur") b.textContent = pLbl;
   });
