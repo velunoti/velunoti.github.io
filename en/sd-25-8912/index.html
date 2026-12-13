@@ -1,4 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel · December 31: Midnight Countdown</title><style>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel · December 31: Midnight Countdown</title><style>
 *{box-sizing:border-box}
 :root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
 body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
@@ -46,54 +49,147 @@ body{background:#0c1723;color:var(--paper)}
 .case-panel .auxiliary{margin:0}
 .case-footer{color:#9aafc0;font:.79rem system-ui;margin:1.5rem 0}
 @media(max-width:690px){.casedesk{grid-template-columns:minmax(0,1fr);gap:.55rem}.sentinel-nav{display:flex;gap:.2rem}.sentinel-nav button{min-width:0;overflow-wrap:anywhere;font-size:.83rem;text-align:center;padding:.45rem .45rem}.case-panel{padding:.85rem}}
+:root{--line:#304958;--gold:#f1c583;--muted:#adc0ca;--ink:#08141e;--tile:#122332;--mint:#94e6d1}
+body{min-height:100vh;background:radial-gradient(ellipse at 70% 0,#183342,transparent 65%),var(--ink);font-size:16px}
+.brand{border-bottom:1px solid #3b505b;background:#08141deb}
+.rail,main{max-width:68rem;margin:auto;padding:0 clamp(14px,3.5vw,42px)}
+.rail,.topline,#order,.transport,.buttons{display:flex;align-items:center;gap:12px}
+.rail{padding-block:14px}.sentinel-mark{margin:0;width:48px;height:48px}
+.rail strong{font:650 18px/1.2 system-ui;letter-spacing:.23em}
+.rail small,.preview,.caption,nav b,canvas{display:block}
+.rail small{font-size:12px;color:var(--muted)}
+.docket,.location,.topline,nav small,time,.tag,#source-id,.access-result small{font:500 12px/1.45 ui-monospace,monospace;letter-spacing:.045em}
+.docket{margin-left:auto;color:var(--gold)}
+#entrance{position:relative;margin:clamp(32px,8vh,80px) auto 0;max-width:450px}
+.login-card{margin:0;border-radius:7px;box-shadow:0 22px 82px #02080f70}
+.login-card h1{font:normal 2rem Georgia,serif}.login-card p:first-child{font:13px ui-monospace,monospace;color:var(--gold)}
+.login-card button{width:100%;margin-top:18px}.login-card input{background:var(--ink);border-color:#506674}
+main{padding-block:20px}
+button{min-height:44px;margin:0;padding:10px 16px;font:600 14px system-ui;border:1px solid transparent;border-radius:5px}
+button:disabled{cursor:wait;opacity:.65}
+button:hover{filter:brightness(1.12)}
+.topline{justify-content:space-between;color:var(--mint)}
+.topline button,.buttons button,#reset{background:#152937;border:1px solid #3e5a6c;color:#e5eff3}
+.topline button{font-size:13px}.topline span{overflow-wrap:anywhere}
+h1{font:normal clamp(26px,3.5vw,42px)/1.12 Georgia,serif;margin:20px 0 9px;text-wrap:balance}
+.location,.caption,.guide,#guidance,#sound-note,#source-id{color:var(--muted)}
+.location{margin:0 0 22px}
+#sources{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#sources button{padding:0;overflow:hidden;background:var(--tile);border-color:#3f5764;color:var(--paper);text-align:left}
+#sources button:hover,#sources button[aria-pressed=true]{border-color:var(--gold);background:#1b3243}
+#sources button[aria-pressed=true]{box-shadow:inset 0 -3px var(--gold)}
+.preview{position:relative;background:#07121a;aspect-ratio:2/1;overflow:hidden}
+.preview canvas,.preview video{object-fit:cover;width:100%;height:100%;pointer-events:none}
+.preview i,#overlay{display:grid;place-items:center;color:var(--paper);font:19px system-ui;width:52px;height:52px;padding:0 0 0 4px;position:absolute;inset:0;margin:auto;border-radius:50%;border:1px solid #fff9;background:#05151bbd}
+nav button>span+span{display:block;padding:18px 20px}nav small{color:var(--gold)}
+nav b{font:normal 24px/1.2 Georgia,serif;margin:6px 0}.caption{font:14px system-ui}
+#sources.compact button>span+span{padding:12px 16px}
+.compact b{font:600 16px system-ui;margin:3px 0}
+.compact .preview,.compact .caption{display:none}
+#review{padding:14px;margin-top:12px;border:1px solid var(--line);border-radius:7px;background:#0d1d29}
+.screen,.model{position:relative;overflow:hidden;background:#02060b;border-radius:4px}
+.screen video{width:100%;max-height:53vh;aspect-ratio:16/9;object-fit:contain;display:block}
+#black{position:absolute;inset:0;display:grid;place-items:center;background:#010509;color:var(--muted);font:14px ui-monospace,monospace}
+#black span{position:absolute;bottom:10%}
+#room{width:100%;cursor:ew-resize;touch-action:pan-y}
+.tag{position:absolute;right:10px;top:10px;background:#071522de;padding:4px 9px;color:#ebdfc9;pointer-events:none}
+.transport{margin:12px 0}.transport label{font:550 14px system-ui;margin:0}.transport>*{flex:none}
+input[type=range]{flex:1;min-width:40px;margin:0;accent-color:var(--gold);height:44px;padding:0;cursor:pointer}
+.buttons{gap:7px;flex-wrap:wrap}
+.buttons [aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#113d3d}
+button.text{color:var(--gold);background:none;font-weight:500;padding:10px 0;text-decoration:underline;text-underline-offset:.25em}
+#help{margin-top:8px}.guide,#guidance,#sound-note{font-size:14px;max-width:72ch;line-height:1.5}
+#delivery{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+#delivery-error:empty,#play-error:empty{display:none}
+#order{justify-content:space-between;flex-wrap:wrap}
+.access-result{padding:12px 16px;border-left:3px solid var(--mint);background:#103134}
+.access-result small{color:var(--mint)}.access-result h2{margin:5px 0;font-size:21px}
+.access-result p{margin:0;font-size:15px}
+#continue-warrant{display:inline-block;padding:12px 0 3px}
+footer{border-top:1px solid var(--line);padding-top:4px}
+@media(max-width:620px){
+.rail{padding-block:10px;gap:9px}.rail strong{font-size:15px}.rail small{font-size:10px}.sentinel-mark{width:38px;height:38px}
+.docket{font-size:10px;letter-spacing:0}main{padding-top:10px}.topline{font-size:11px}
+.topline button{min-width:max-content;padding:7px;font-size:12px}
+h1{margin-top:12px}.location{font-size:11px;margin-bottom:14px}
+#sources{gap:9px}#sources:not(.compact){grid-template-columns:1fr}
+.preview{aspect-ratio:2.85/1}
+nav button>span+span{padding:12px 14px}
+nav b{font-size:21px;margin:2px 0 4px}.compact b{font-size:14px}
+#sources.compact button>span+span{padding:8px}
+nav small{font-size:10px;letter-spacing:.01em}#review{padding:8px;margin-top:8px}
+.transport{gap:7px}.transport label{font-size:12px}
+.transport button,.buttons button,#order button{padding:9px;font-size:13px}
+.buttons button{flex:1 1 auto}.transport time{font-size:11px;letter-spacing:0}
+.tag{font-size:10px;right:4px;top:4px;padding:2px 6px}
+#order{gap:6px}#order button{width:100%}.guide{font-size:13px}
+}
+</style></head>
+<body>
+<div class="brand"><div class="rail">
+<img class="sentinel-mark" src="./nbci-seal-en.png" alt="">
+<div><strong>SENTINEL</strong><small>Bureau of Special Inquiry (BSI)</small></div>
+<span class="docket">SD-25-8912</span></div></div>
+<main>
+<div id="entrance"><form id="sentinel-login" class="login-card"><p>SD-25-8912</p><h1>Sentinel sign-in</h1><p>Use the dossier credentials issued in your liaison letter.</p><label for="sentinel-user">Username</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Password</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Sign in</button><output id="sentinel-login-error" role="status"></output></form></div>
+<div id="sentinel-workstation" hidden data-instrument="gala">
+<div class="topline"><span>Lead investigator &nbsp; / &nbsp; Audiovisual review</span>
+<button id="sentinel-signout">Sign out</button></div>
+<h1>December 31: Midnight Countdown</h1>
+<p class="location">Harborview Tower · Floor 42 · December 31, 2025</p>
+<nav id="sources" aria-label="Materials">
+<button id="clip" aria-controls="clip-panel" aria-pressed="false">
+<span class="preview film"><i>▶</i></span><span><small>VID_441 &nbsp; / &nbsp; 00:17</small>
+<b>Guest recording</b><span class="caption">Phone video · Mono audio</span></span></button>
+<button id="glass" aria-controls="glass-panel" aria-pressed="false">
+<span class="preview"><canvas id="mini" width="660" height="340" aria-hidden="true"></canvas></span>
+<span><small>SD04-02 &nbsp; / &nbsp; IMG_9904</small><b>Glass wall</b>
+<span class="caption">Photographer’s viewpoint</span></span></button>
+</nav>
+<div id="review" hidden>
+<section id="clip-panel" hidden aria-label="Guest recording">
+<div class="screen" id="screen">
+<video id="ex-VID-441" playsinline preload="none" src="../../exhibit-media/vid-441.mp4" aria-label="VID_441"></video>
+<div id="black" hidden><span>◖ )) &nbsp; Audio only</span></div>
+<button id="overlay" aria-label="Play">▶</button>
+</div>
+<div class="transport">
+<button id="play">Play</button>
+<input id="seek" type="range" min="0" max="17" step="0.01" value="0" aria-label="Seek recording">
+<time id="elapsed">00:00 / 00:17</time></div>
+<div class="buttons">
+<button id="back">↶ Back 3 s</button>
+<button id="loop" aria-pressed="false">Loop last 3 s</button>
+<button id="speed" aria-pressed="false">0.5×</button>
+<button id="listen" aria-pressed="false">Audio only</button>
+</div>
+<p id="play-error" role="status"></p>
+<button class="text" id="describe" aria-expanded="false" aria-controls="sound-note">Sound description</button>
+<p id="sound-note" hidden>A flash appears over the bay. A few seconds later there is a sharp breaking sound and a human voice, followed closely by a deeper, distant boom.</p>
+</section>
+<section id="glass-panel" hidden aria-label="Viewpoint model">
+<div class="model"><canvas id="room" width="1500" height="780" role="img" aria-label="Illustration of the fireplace, ice pillar, French door and terrace latch"></canvas>
+<span class="tag">Illustrative model</span></div>
+<div class="transport">
+<label for="position">Viewpoint</label>
+<input type="range" min="-100" max="100" step="1" value="0" id="position">
+<button id="reset">Reset view</button></div>
+<div class="buttons"><button id="reflection" aria-pressed="true">Reflection</button>
+<button id="compare" aria-pressed="false">Compare views</button></div>
+<p class="guide">Drag the view to move the camera. The printed IMG_9904 photograph is on page 16 of the main dossier.</p>
+</section>
+<div id="delivery">
+<div id="order"><span id="source-id"></span>
+<button id="request-bag">Request related evidence envelope</button></div>
+<p role="alert" id="delivery-error"></p>
+<section id="annex-0" hidden></section>
+<a id="continue-warrant" href="./warrant.html" hidden>Open prosecutor’s office ↗</a>
+</div></div>
+<button class="text" id="help" aria-controls="guidance" aria-expanded="false">Examination support</button>
+<div id="guidance" hidden>Review either item first. Headphones may help distinguish brief sounds. The glass model shows how the fixed features in the photograph relate to each other. Positions are approximate. You can continue reviewing both items after requesting the envelope.</div>
+</div><footer class="case-footer"><p>Velunoti · Fictional game session · <a href="https://www.etsy.com/shop/VelunotiStore" target="_blank" rel="noopener">VelunotiStore on Etsy</a></p></footer></main>
+<script>const scope = "sd-25-8912/en", data = {"entry": {"salt": "velunoti-annex/sd-25-8912/en/0", "iv": "80041cd48454c84ad470c539", "files": ["annex-0-0.js"], "check": "2944afd34a180006f93efb55f8ea2c2175885dacb462b91cc5f4815739e8fcdc"}, "login": {"check": "baf2976b9a6f058f250990f4239229154b41237d269389d9d11a7efa5ad8c3c6", "denied": "The username or password does not match the dossier access card."}, "failed": "Receipt unavailable. Please try again.", "play": "Play", "pause": "Pause", "unavailable": "Playback unavailable. A sound description is available below.", "side": "Selected view", "reference": "Reference"};
 
-.instrument{border-top:1px solid var(--line);padding-top:.45rem}
-.instrument h2{margin:.8rem 0 .25rem}
-.provenance{color:#9eb3c5;font: .82rem/1.55 ui-monospace,monospace;margin:0 0 1.4rem}
-.tool-note{color:var(--muted);margin:0 0 .55rem}
-.tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem .9rem}
-.tool-fields label{margin:.5rem 0 .05rem}.tool-fields input{margin:.3rem 0 .7rem}
-.picker,.counter{margin:.3rem 0;padding:.65rem;min-width:0}
-.picker button,.counter button,.transport button{font:600 .93rem system-ui;border:1px solid var(--line);background:#172e41;color:var(--paper);margin:.22rem .18rem .22rem 0;min-height:44px;padding:.5rem .65rem}
-.picker button[aria-pressed=true],.picker button:disabled{border-color:#d4ad70;color:#fff;background:#3b3a36}
-.picker ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.42rem}
-.picker li{border:1px solid var(--line);font:.9rem ui-monospace,monospace;padding:.36rem .5rem;background:#0b1926}
-.counter input{width:4.1rem;text-align:center}.counter{display:flex;align-items:center;gap:.3rem}
-.video-instrument{background:#0b141c;border:1px solid var(--line);padding:.55rem;margin:0 0 .9rem}
-.video-instrument video{width:100%;max-height:52vh;display:block}
-.transport{display:flex;align-items:center;flex-wrap:wrap;gap:.18rem}
-.transport output{margin:.12rem 0 .12rem auto;font:.82rem ui-monospace,monospace}
-.readout{font:.95rem ui-monospace,monospace;margin:.45rem 0;min-height:1.25rem}
-.readout:empty{display:none}
-.access-result{--signal:#86dfc4;border:1px solid #466476;border-top:3px solid var(--signal);background:#0a1825;padding:clamp(.85rem,3vw,1.5rem);margin:1rem 0;overflow-wrap:anywhere;font: .94rem/1.5 ui-monospace,monospace}
-.access-result small{color:#a6c2d7;font:.76rem/1.6 ui-monospace,monospace;letter-spacing:.035em}
-.access-result>small span{display:inline-block}.case-footer a{white-space:nowrap}
-.access-result[data-case="09"] .entries{border-block:1px dashed #6890a2;padding:.35rem 0}
-.access-result[data-case="09"] dd{font-size:1.18rem}
-.access-result:is([data-case="11"],[data-case="13"]) .entries{padding-left:.9rem;border-left:1px solid #51828b}
-.access-result:is([data-case="11"],[data-case="13"]) dt{position:relative;color:var(--signal)}
-.access-result:is([data-case="11"],[data-case="13"]) dt:before{content:"";position:absolute;left:-1.17rem;top:.45rem;width:.48rem;height:.48rem;background:currentColor;border-radius:50%}
-.access-result[data-case="17"] strong{display:block;width:100%;margin-top:.4rem;font-size:1.2rem}
-.access-result h3{margin:.35rem 0 1rem;font:600 clamp(1.15rem,3vw,1.5rem)/1.25 system-ui}
-.access-result p{color:var(--signal);margin:1.15rem 0 0;border-top:1px dashed #4f7176;padding-top:.85rem;font:500 .98rem/1.55 system-ui}
-.entries{margin:0}.entries div,.reading,.fax-pair span{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:.85rem;padding:.54rem 0}
-.entries div+div{border-top:1px solid #273949}.entries dt{color:#b3c4d4}.entries dd{margin:0;font-weight:600}
-.reading{background:#122f34;color:var(--signal);padding:.8rem;margin:.65rem 0;border-left:3px solid currentColor}
-.reading.alert{background:#391f29;color:#ffaba6}.reading strong{font-size:1.12rem}
-.strip,.fax-pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.42rem;margin:1rem 0}
-.strip span,.fax-pair>div{background:#142b3c;padding:.6rem .25rem;text-align:center;border:1px solid #3e5970}
-.strip small{display:block;margin-bottom:.4rem}
-.route span{position:relative;border-top:2px solid var(--gold)}
-.route span+span:before{content:"→";position:absolute;top:40%;left:-.8rem;background:#0a1825;color:var(--gold);width:1.16rem}
-.frames,.film{background:repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 0/100% 4px, repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 100%/100% 4px;background-repeat:no-repeat;padding:.6rem 0}
-.film span:nth-child(2){border:1px dashed #edb57a;color:#edb57a;background:transparent}
-.trace{display:block;margin:.6rem auto;color:var(--signal);width:100%;max-width:30rem;background:#102333}
-.mass{height:.55rem;background:#243c4e}.mass i{display:block;height:100%;background:var(--gold)}.mass~.mass i{background:var(--signal)}
-.fax-pair>div{padding:.55rem;font-size:.86rem}.fax-pair span{border-top:1px dashed #4c677a;color:var(--gold);margin-top:.45rem;padding:.4rem;gap:.3rem}
-#continue-warrant{display:inline-block;padding:.7rem 1rem;background:var(--gold);color:#0a1825;font-weight:650;text-decoration:none;border-radius:.2rem}
-#continue-warrant:hover{text-decoration:underline}
-.case-panel,.tool-fields>*{min-width:0}.case-panel h1,.provenance{overflow-wrap:anywhere}
-</style></head><body><div class="sentinel-banner"><img class="sentinel-mark" src="./nbci-seal-en.png" alt=""><p><strong>Bureau of Special Inquiry (BSI)</strong> Sentinel · Special Review Division</p></div><main class="sentinel-main"><form id="sentinel-login" class="login-card"><p>SD-25-8912</p><h1>Sentinel sign-in</h1><p>Use the dossier credentials issued in your liaison letter.</p><label for="sentinel-user">Username</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Password</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Sign in</button><output id="sentinel-login-error" role="status"></output></form><div id="sentinel-workstation" hidden><div class="session-strip"><span>SD-25-8912 · Assigned role · Lead investigator</span><button id="sentinel-signout">End session</button></div><div class="casedesk"><nav class="sentinel-nav" aria-label="Sentinel tools"><button type="button" data-sentinel-pane="work" aria-controls="work" aria-pressed="true">Digital examination</button><button type="button" data-sentinel-pane="liaison" aria-controls="liaison" aria-pressed="false">Liaison records</button><button type="button" data-sentinel-pane="support" aria-controls="support" aria-pressed="false">Examination support</button></nav><div><section class="case-panel" id="work"><h1>December 31: Midnight Countdown</h1><form id="gate"><section class="instrument" data-instrument="video"><h2>Video and audio timecode</h2><p class="provenance">VID_441 / SD04-01 · Synchronized forensic reconstruction</p><div class="video-instrument"><video id="ex-VID-441" controls playsinline preload="metadata" src="../../exhibit-media/vid-441.mp4"></video><div class="transport"><button type="button" data-video-step="-1" aria-label="−1">−1</button><button type="button" data-video-step="-0.1" aria-label="−0.1">−0.1</button><button type="button" data-video-step="0.1" aria-label="+0.1">+0.1</button><button type="button" data-video-step="1" aria-label="+1">+1</button><button type="button" id="video-mark">Capture timecode</button><output id="video-time"></output></div></div><p class="tool-note">Input source · printed evidence dossier</p><div class="tool-fields"><div><label for="tool-vessel">Barge number</label><input id="tool-vessel" name="vessel" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-moment">Captured timecode (SS.s)</label><input id="tool-moment" name="moment" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div></div><output id="instrument-reading" class="readout" aria-live="polite"></output></section><button>Run examination</button><output id="gate-status" aria-live="polite"></output></form><section id="annex-0" hidden></section><p><a id="continue-warrant" href="./warrant.html" target="_top" hidden>Independent Prosecutor</a></p></section><section class="case-panel" id="liaison" hidden><p><button type="button" data-reveal="statement-0" aria-expanded="false">Harbor observer · Barge record</button></p><blockquote id="statement-0" hidden>The firing station logged the barge’s position. The video microphone was at the tower.</blockquote><p><button type="button" data-reveal="statement-1" aria-expanded="false">Photographer · IMG_9904</button></p><blockquote id="statement-1" hidden>The file on the card is uncropped. The glass reflected both the room and the threshold side.</blockquote></section><section class="case-panel" id="support" hidden><p><button type="button" data-reveal="help-0" aria-expanded="false">Source record</button></p><blockquote id="help-0" hidden>Read the picture and sound log for VID_441 or replay it in Sentinel.</blockquote><p><button type="button" data-reveal="help-1" aria-expanded="false">Comparison</button></p><blockquote id="help-1" hidden>Mark the two sounds after the flash separately, then check the time base in SD04-01.</blockquote><p><button type="button" data-reveal="help-2" aria-expanded="false">Intermediate observation</button></p><blockquote id="help-2" hidden>Compare the timecodes of A-1 and A-2 to separate the short sound from the scheduled report.</blockquote><p><button type="button" data-reveal="audio-description" aria-expanded="false">VID_441</button></p><blockquote id="audio-description" hidden>23:59:45.0 flash. 23:59:48.0 short glass break and voice. 23:59:48.5 distant report.</blockquote></section></div></div></div><footer class="case-footer"><p>Velunoti · Fictional game session · <a href="https://www.etsy.com/shop/VelunotiStore" target="_blank" rel="noopener">VelunotiStore on Etsy</a></p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -105,61 +201,6 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const data = {"annexes":[{"salt":"velunoti-annex/sd-25-8912/en/0","iv":"a9ae0f69d5491a857a90e755","files":["annex-0-0.js"],"check":"4e2f6cf36490c3bc7de7195211dcef4b9ccb458410dbb04ff1610e0d3081283d"}],"number":4,"lang":"en","instrumentLabels":{"difference":"Difference","loss":"Loss","offset":"Clock offset","clock":"Converted time","total":"Total"},"sentinel":false,"good":"Examination record verified.","bad":"No matching return. Check the source values.","partial":"Verified vault banks","matches":"Check the outer credential and source references.","vaultFormat":"Enter the outer credential and four-digit references.","format":"Complete the examination fields.","failed":"The record could not be loaded. Try again."}; const scope = "sd-25-8912/en";const loginConfig = {"check":"baf2976b9a6f058f250990f4239229154b41237d269389d9d11a7efa5ad8c3c6","denied":"The username or password does not match the dossier access card."};
-const sessionKey = 'velunoti/sentinel-session/' + scope;
-const login = document.querySelector('#sentinel-login');
-const station = document.querySelector('#sentinel-workstation');
-const error = document.querySelector('#sentinel-login-error');
-const signOut = document.querySelector('#sentinel-signout');
-function enterWorkstation() {
-  login.hidden = true;
-  station.hidden = false;
-}
-try {
-  if (sessionStorage.getItem(sessionKey) === 'active') enterWorkstation();
-} catch {}
-login.addEventListener('submit', async event => {
-  event.preventDefault();
-  const fields = event.currentTarget.elements;
-  const username = fields.username.value.trim().toLowerCase();
-  const password = fields.password.value.trim();
-  if (await digest(username + ':' + password) !== loginConfig.check) {
-    error.textContent = loginConfig.denied;
-    fields.password.select();
-    return;
-  }
-  try { sessionStorage.setItem(sessionKey, 'active'); } catch {}
-  fields.password.value = '';
-  error.textContent = '';
-  enterWorkstation();
-  document.querySelector('[data-sentinel-pane]').focus();
-});
-signOut.addEventListener('click', () => {
-  try { sessionStorage.removeItem(sessionKey); } catch {}
-  if (document.body.dataset.embedded) {
-    try {
-      sessionStorage.removeItem(sessionKey);
-      sessionStorage.removeItem('velunoti/sentinel-audio/' + data.lang);
-    } catch {}
-    window.top.location.reload();
-  } else {
-    location.reload();
-  }
-});
-const paneChoices = [...document.querySelectorAll('[data-sentinel-pane]')];
-paneChoices.forEach(button => button.addEventListener('click', () => {
-  paneChoices.forEach(choice => {
-    const selected = choice === button;
-    choice.setAttribute('aria-pressed', String(selected));
-    document.getElementById(choice.dataset.sentinelPane).hidden = !selected;
-  });
-}));
-
-document.querySelectorAll('[data-reveal]').forEach(button => button.addEventListener('click', () => {
-  const note = document.getElementById(button.dataset.reveal);
-  note.hidden = !note.hidden;
-  button.setAttribute('aria-expanded', String(!note.hidden));
-}));
 
 const scopeKey = 'velunoti/' + scope;
 function readProgress() {
@@ -180,161 +221,6 @@ function progressLink(tokens) {
   return './warrant.html#' + tokens.map(t => t || '-').join('.');
 }
 
-const instrument = document.querySelector('[data-instrument]');
-const instrumentMode = instrument?.dataset.instrument;
-const reading = document.querySelector('#instrument-reading');
-const digits = value => value.replace(/[^0-9]/g, '');
-const sumNumber = value => digits(value) ? Number(digits(value)) : NaN;
-const decimal = value => {
-  const normalized = value.replace(/\s/g, '').replace(',', '.');
-  return /^\d{1,4}(?:\.\d)?$/.test(normalized) ? Number(normalized) : NaN;
-};
-const times = value => {
-  if (!/^\d\d:\d\d$/.test(value)) return NaN;
-  const [h, m] = value.split(':').map(Number);
-  return h < 24 && m < 60 ? h * 60 + m : NaN;
-};
-const hhmm = minutes => {
-  if (!Number.isFinite(minutes)) return '';
-  const t = ((minutes % 1440) + 1440) % 1440;
-  return String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
-};
-const duration = value => String(value).padStart(2, '0');
-const numberText = value => Number.isFinite(value) ? String(value).replace('.', data.lang === 'tr' ? ',' : '.') : '';
-const lookupValue = name => String(gate.elements.namedItem(name)?.value || '').trim();
-function readInstrument(update) {
-  const mode = instrumentMode;
-  const joined = (...names) => {
-    const parts = names.map(name => digits(lookupValue(name)));
-    return parts.every(Boolean) ? parts.join('') : '';
-  };
-  const feedback = (label, value, unit='') => {
-    if (update && reading) reading.textContent = value === '' ? '' : data.instrumentLabels[label] + '  ' + value + unit;
-  };
-  if (mode === 'lookup') return joined('locker');
-  if (mode === 'serial') {
-    const [base, end] = data.number === 2 ? ['terminal','serial'] : ['floor','receipt'];
-    const a = digits(lookupValue(base));
-    const b = digits(lookupValue(end));
-    return a && b.length >= 2 ? (base === 'floor' ? a.padStart(2,'0') : a) + b.slice(-2) : '';
-  }
-  if (mode === 'clock') {
-    const from = times(lookupValue('powerOff'));
-    const to = times(lookupValue('powerOn'));
-    const offset = (to - from + 1440) % 1440;
-    feedback('offset', numberText(offset), ' min');
-    return hhmm(times(lookupValue('event')) + offset);
-  }
-  if (mode === 'zone') {
-    const local = hhmm(times(lookupValue('pos')) - 60);
-    feedback('clock', local ? local.slice(0,2) + ':' + local.slice(2) + ' CST' : '');
-    const berth = digits(lookupValue('berth'));
-    return local && berth ? berth.padStart(2,'0') + local : '';
-  }
-  if (mode === 'video') {
-    const moment = digits(lookupValue('moment'));
-    const vessel = digits(lookupValue('vessel'));
-    return moment && vessel ? vessel.padStart(2,'0') + moment : '';
-  }
-  if (mode === 'frame' || mode === 'film') {
-    const selected = digits(lookupValue('frame'));
-    const clock = hhmm(times(lookupValue(mode === 'film' ? 'moment' : 'release')));
-    return selected && clock ? selected + (mode === 'film' ? clock : clock.slice(2)) : '';
-  }
-  if (mode === 'weight') {
-    const delta = sumNumber(lookupValue('exit')) - sumNumber(lookupValue('boarding'));
-    feedback('difference', numberText(delta), ' kg');
-    const vehicle = digits(lookupValue('vehicle'));
-    return delta > 0 && vehicle ? delta + vehicle : '';
-  }
-  if (mode === 'cash') {
-    const loss = sumNumber(lookupValue('entry')) - sumNumber(lookupValue('out'));
-    feedback('loss', numberText(loss), ' USD');
-    const seat = digits(lookupValue('seat'));
-    return loss > 0 && loss % 100 === 0 && seat ? seat.padStart(2,'0') + duration(loss / 100) : '';
-  }
-  if (mode === 'cargo') {
-    const delta = Math.round((decimal(lookupValue('weighed')) - decimal(lookupValue('declared'))) * 10);
-    feedback('difference', numberText(delta / 10), ' kg');
-    const tube = digits(lookupValue('tube'));
-    const exit = digits(lookupValue('exit'));
-    return delta > 0 && tube && exit ? tube.padStart(2,'0') + delta + exit : '';
-  }
-  if (mode === 'muster') {
-    const total = ['alive','deck','reefer'].reduce((v, name) => v + sumNumber(lookupValue(name)), 0);
-    feedback('total', numberText(total));
-    const rack = digits(lookupValue('rack'));
-    return total && rack ? total + rack : '';
-  }
-  if (mode === 'words') {
-    const cards = ['card1','card2','card3'].map(name => key(lookupValue(name).replace(/[,·;]+/g,' ')));
-    return cards.every(value => value.split(' ').length === 4) ? cards.join(' ') : '';
-  }
-  if (mode === 'faxes') {
-    const selected = lookupValue('sequence').split(',');
-    return selected.length === 6 ? selected.map(value => value.slice(-1)).join('') : '';
-  }
-  if (data.number === 7) return joined('row','lot');
-  if (data.number === 10) return joined('trailer','bay');
-  if (data.number === 11) return joined('stub','cab');
-  if (data.number === 16) return joined('envelope','transmittal');
-  return '';
-}
-function setupInstrument() {
-  if (!instrument) return;
-  instrument.querySelectorAll('[data-select]').forEach(button => button.addEventListener('click', () => {
-    gate.elements.namedItem(button.dataset.select).value = button.dataset.value;
-    instrument.querySelectorAll('[data-select]').forEach(item =>
-      item.setAttribute('aria-pressed', String(item === button)));
-    readInstrument(true);
-  }));
-  instrument.querySelectorAll('[data-count]').forEach(button => button.addEventListener('click', () => {
-    const input = gate.elements.namedItem(button.dataset.count);
-    const delta = Number(button.dataset.step);
-    input.value = String(Math.max(Number(input.min), Math.min(Number(input.max), Number(input.value) + delta)));
-    readInstrument(true);
-  }));
-  if (instrumentMode === 'faxes') {
-    const order = document.querySelector('#fax-order');
-    const seq = [];
-    const buttons = [...instrument.querySelectorAll('[data-fax]')];
-    function updateOrder() {
-      gate.elements.namedItem('sequence').value = seq.join(',');
-      order.replaceChildren(...seq.map(value => {
-        const item = document.createElement('li');
-        item.textContent = value;
-        return item;
-      }));
-      buttons.forEach(button => { button.disabled = seq.includes(button.dataset.fax); });
-    }
-    buttons.forEach(button => button.addEventListener('click', () => { seq.push(button.dataset.fax); updateOrder(); }));
-    document.querySelector('#fax-undo').addEventListener('click', () => { seq.pop(); updateOrder(); });
-  }
-  const video = instrument.querySelector('video');
-  if (video) {
-    const clock = document.querySelector('#video-time');
-    const cue = () => {
-      const frame = Math.floor((43 + video.currentTime) * 10 + .005);
-      return {second: Math.floor(frame / 10) % 60, tenth:frame % 10, minute:frame < 600 ? 59 : 0};
-    };
-    const displayClock = () => {
-      const mark = cue();
-      clock.textContent = (mark.minute ? '23:59:' : '00:00:') + duration(mark.second) + '.' + mark.tenth;
-    };
-    video.addEventListener('timeupdate', displayClock);
-    video.addEventListener('loadedmetadata', displayClock);
-    document.querySelectorAll('[data-video-step]').forEach(button => button.addEventListener('click', () => {
-      video.pause();
-      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + Number(button.dataset.videoStep)));
-    }));
-    document.querySelector('#video-mark').addEventListener('click', () => {
-      const mark = cue();
-      gate.elements.namedItem('moment').value = duration(mark.second) + '.' + mark.tenth;
-    });
-  }
-  instrument.querySelectorAll('input:not([type=hidden])').forEach(input => input.addEventListener('input', () => readInstrument(true)));
-}
-
 const active = new Map();
 const encoder = new TextEncoder();
 const bodyText = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
@@ -352,16 +238,7 @@ function fetchPart(file) {
     document.head.appendChild(script);
   });
 }
-const progress = readProgress();
-const opened = new Set();
-const next = document.querySelector('#continue-warrant');
-const gate = document.querySelector('#gate');
-const status = document.querySelector('#gate-status');
-let busy = false;
-async function openSeal(group, credential) {
-  const entry = data.annexes[group];
-  if (await digest(credential) !== entry.check) return false;
-  if (opened.has(group)) return true;
+async function readPacket(group, entry, credential) {
   const parts = [];
   active.set(group, parts);
   try {
@@ -370,108 +247,397 @@ async function openSeal(group, credential) {
     const aes = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: encoder.encode(entry.salt),
       iterations: 120000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
     const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ivBytes(entry.iv)}, aes, bodyText(parts.join('')));
-    const annex = JSON.parse(new TextDecoder().decode(plain));
-    progress[group] = await digest('velunoti-progress/' + scope + '/' + group + '/' + credential);
-    readProgress().forEach((saved, index) => {
-      if (saved && !progress[index]) progress[index] = saved;
-    });
-    writeProgress(progress);
-    if (data.sentinel) {
-      try { sessionStorage.setItem('velunoti/sentinel-audio/' + data.lang, credential); } catch {}
-    }
-    opened.add(group);
-    next.href = progressLink(progress);
-    next.hidden = opened.size !== data.annexes.length;
-    const section = document.querySelector('#annex-' + group);
-    section.innerHTML = annex.html;
-    section.hidden = false;
-    if (isVault && !next.hidden) document.querySelector('#vault-complete').hidden = false;
-    return true;
+    return JSON.parse(new TextDecoder().decode(plain));
   } finally {
     active.delete(group);
   }
 }
-const isVault = data.annexes.length === 3;
-const vaultFields = isVault
-  ? [document.querySelector('#outer'), ...Array.from({length: 18}, (_, i) => document.querySelector('#slot-' + i))]
-  : [];
-const entriesKey = scopeKey + '/vault-entries';
-function readVaultEntries() {
-  try {
-    const entries = JSON.parse(window.localStorage.getItem(entriesKey) || '[]');
-    return Array.isArray(entries) ? entries : [];
-  } catch { return []; }
-}
-function saveVaultEntries(entries) {
-  try { window.localStorage.setItem(entriesKey, JSON.stringify(entries)); } catch {}
-}
-function renderBankStatus() {
-  status.textContent = opened.size === 3 ? data.good : opened.size
-    ? data.partial + ' · ' + [...opened].sort().map(i => 'ABC'[i]).join(', ')
-    : data.matches;
-}
-async function checkVault(entries) {
-  const [outer, ...slots] = entries;
-  if (!outer) return;
-  await Promise.all(data.annexes.map((_, group) => {
-    const groupSlots = slots.slice(group * 6, group * 6 + 6);
-    if (groupSlots.length !== 6 || groupSlots.some(value => !/^\d{4}$/.test(value))) return false;
-    return openSeal(group, [outer, ...groupSlots].join(' '));
-  }));
-  renderBankStatus();
-}
-function vaultEntries() {
-  return vaultFields.map((field, i) => {
-    const value = code(field.value);
-    return i ? value.replace(/^hf/, '') : value;
-  });
-}
-if (isVault) {
-  const saved = readVaultEntries();
-  vaultFields.forEach((field, i) => {
-    field.value = typeof saved[i] === 'string' ? saved[i] : '';
-    field.addEventListener('input', () => saveVaultEntries(vaultEntries()));
-  });
-  if (saved.length === vaultFields.length && progress.length) {
-    busy = true;
-    checkVault(vaultEntries()).catch(() => { status.textContent = data.failed; })
-      .finally(() => { busy = false; });
-  }
-}
-if (data.sentinel) {
-  try {
-    const restored = sessionStorage.getItem('velunoti/sentinel-audio/' + data.lang);
-    if (restored) openSeal(0, restored).catch(() => { status.textContent = data.failed; });
-  } catch {}
-}
-gate.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (busy) return;
-  busy = true;
-  try {
-    if (isVault) {
-      const entries = vaultEntries();
-      saveVaultEntries(entries);
-      const [outer, ...slots] = entries;
-      if (!outer || slots.some(value => value && !/^\d{4}$/.test(value))) {
-        status.textContent = data.vaultFormat;
-        return;
-      }
-      await checkVault(entries);
-    } else {
-      const credential = readInstrument(false);
-      if (!credential) {
-        status.textContent = data.format;
-        return;
-      }
-      status.textContent = await openSeal(0, credential) ? data.good : data.bad;
+// Architectural study, in arbitrary units. Camera slides parallel to the
+// glazing. A reflected point is drawn at its virtual depth behind the glass.
+// The exterior, door frame and handle stay on their own physical planes.
+function drawStudy(canvas,position,reflection,compare) {
+  const c=canvas.getContext('2d');
+  const stacked=compare && canvas.clientWidth<580;
+  const height=Math.round(canvas.width * (stacked ? 1.04 : compare ? .26 : .52));
+  if (canvas.height!==height) canvas.height=height;
+  const scale=canvas.width/(compare && !stacked ? 2000 : 1000);
+  c.setTransform(scale,0,0,scale,0,0);
+  if (compare) {
+    scene(0,reflection,data.reference);
+    c.save();c.translate(stacked?0:1000,stacked?520:0);
+    scene(position,reflection,data.side);c.restore();
+  } else scene(position,reflection,'');
+  function scene(offset,lit,label) {
+    c.save();c.beginPath();c.rect(0,0,1000,520);c.clip();
+    const xEye=offset*.010, glassZ=6, f=780;
+    const mirror=z=>2*glassZ-z;
+    const X=(x,z)=>500+f*(x-xEye)/z;
+    const Y=(y,z)=>246+f*(1.6-y)/z;
+    function rect(x,y,w,h,color) {c.fillStyle=color;c.fillRect(x,y,w,h)}
+    function poly(points,color,edge) {
+      c.beginPath();points.forEach(([x,y],i)=>i ? c.lineTo(x,y) : c.moveTo(x,y));
+      c.closePath();c.fillStyle=color;c.fill();
+      if(edge){c.strokeStyle=edge;c.lineWidth=1.4;c.stroke()}
     }
-  } catch {
-    status.textContent = data.failed;
-  } finally {
-    busy = false;
+    function line(x,y,u,v,color,width=1) {
+      c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=width;c.stroke();
+    }
+    function grad(x,y,u,v,...colors){
+      const g=c.createLinearGradient(x,y,u,v);
+      colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));return g;
+    }
+    function glow(x,y,r,color) {
+      const g=c.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,color);g.addColorStop(1,'transparent');
+      rect(x-r,y-r,r*2,r*2,g);
+    }
+    function slab(x,y,z,w,h,color) {
+      rect(X(x,z),Y(y+h,z),w*f/z,h*f/z,color);
+    }
+    // Distant harbor, visible through the reflected room.
+    rect(0,0,1000,520,grad(0,0,0,520,'#091526','#285067','#061924','#03141e'));
+    let seed=441;
+    const rnd=()=>((seed=seed*16807%2147483647)/2147483647);
+    for(let i=-2;i<46;i++){
+      const x=i*25-xEye*8, h=15+rnd()*92;
+      rect(x,268-h,24,h,'#0c1b29');
+      for(let j=0;j<h-8;j+=9)for(let k=0;k<3;k++)
+        if(rnd()>.51)rect(x+3+k*7,261-j,3,3,rnd()>.4?'#ffd69e':'#88bcbf');
+      const lamp=x+rnd()*23;
+      glow(lamp,268,15,'#ffc97a77');
+      for(let j=0;j<12;j++)rect(lamp+rnd()*9,270+j*5,3+rnd()*9,1,'#f8c57850');
+    }
+    slab(-8,1.01,8,16,.055,'#071522');
+    for(let i=-6;i<=6;i++)slab(i*1.25,0,8,.036,1.02,'#091725');
+    const edge=X(2.17,glassZ);
+    if (lit) {
+      c.save();c.beginPath();c.rect(0,0,edge,520);c.clip();
+      const wall=mirror(-1.8);
+      rect(0,0,1000,520,grad(0,0,0,520,'#15151bf7','#413733f3','#171a20e8'));
+      // Wainscot, floor, perspective joints, crown molding.
+      const floor=Y(0,wall);
+      rect(0,floor,1000,520-floor,grad(0,floor,0,520,'#16181d','#594636','#1f2021'));
+      for(let i=-13;i<14;i++){
+        const x=X(i*.94,wall);
+        rect(x,Y(3.95,wall),47,197,'#141c235a');
+        rect(x+4,Y(3.95,wall)+5,39,187,'#342d29');
+        line(x,0,x,floor,'#cda56a44',2);
+        line(x,floor,X(i*.94,4),Y(0,4),'#d7ad7e47',1.1);
+      }
+      for(let z=13;z>4;z-=.94)line(0,Y(0,z),1000,Y(0,z),'#e5b88245');
+      for(const y of [0,.06,.2,3.98,4.08,4.32])slab(-16,y,wall,32,.042,'#a77b51');
+      for(let i=-3;i<=3;i++){
+        let x=X(i*2.82+.4,wall), y=Y(2.69,wall);
+        glow(x,y,102,'#ffcb7a70');rect(x-6,y-14,12,29,'#edb97e');
+        rect(x-3,y-12,6,22,'#fff4c8');glow(x,y,36,'#ffca6c99');
+      }
+      for(const x of [-3.3,1.7]){
+        const z=mirror(2.5), u=X(x,z),v=Y(3.72,z);
+        glow(u,v,134,'#ffdc9655');line(u,0,u,v,'#80634c',3);
+        for(const n of [0,9,18]){
+          c.beginPath();c.ellipse(u,v+n,66-n*1.9,8,0,0,Math.PI*2);
+          c.strokeStyle='#edc78e';c.lineWidth=3;c.stroke();
+        }
+        for(let j=-5;j<=5;j++)rect(u+11*j,v-5,3,13,'#fff0cc');
+      }
+      // Stone fireplace, on the opposite side of the room from the glass.
+      const z=mirror(.55), hx=X(-4.55,z);
+      slab(-6.25,0,z,3.4,2.22,'#786653');
+      slab(-6.05,.07,z,3.0,2.08,'#ab8f70');
+      slab(-5.76,0,z,2.42,1.66,'#46362c');
+      slab(-5.61,0,z,2.12,1.53,'#200f0e');
+      for(const y of [1.81,2.20,2.31])slab(-6.42,y,z,3.74,.09,'#d1b18c');
+      for(const x of [-6.22,-3.27])for(let j=0;j<4;j++)slab(x+j*.086,0,z,.035,1.8,'#664532');
+      glow(hx,Y(.47,z),150,'#f9731caa');
+      for(let j=0;j<27;j++){
+        const x=hx-58+rnd()*116,y=Y(.08,z);
+        poly([[x-8,y],[x+3,y-30-rnd()*48],[x+11,y]],j%2?'#fa7e27cc':'#ffdf81e0');
+      }
+      for(let i=0;i<6;i++)slab(-5.54+i*.36,.05,z,.045,.37,'#302623');
+      slab(-5.6,.36,z,2.08,.045,'#302623');
+      glow(hx,Y(.38,z),68,'#ffa023b5');
+      glow(hx,423,96,'#f583233c');
+      // Ice sculpture. Project each exposed face and edge in perspective.
+      function block(x,y,w,h,depth,z,stone) {
+        const a=X(x-w/2,z), b=X(x+w/2,z), t=Y(y+h,z), d=Y(y,z);
+        const far=z+depth, l=X(x-w/2,far), r=X(x+w/2,far), u=Y(y+h,far),v=Y(y,far);
+        const stroke=stone?'#92836c':'#e5faffb3';
+        if(t>246)poly([[a,t],[l,u],[r,u],[b,t]],stone?'#ad8e60':'#caf3feae',stroke);
+        if(d<246)poly([[a,d],[l,v],[r,v],[b,d]],'#92d1ebc0',stroke);
+        if(l<a)poly([[a,t],[l,u],[l,v],[a,d]],stone?'#201d1c':'#6fbaccbd',stroke);
+        if(r>b)poly([[b,t],[r,u],[r,v],[b,d]],stone?'#282225':'#7faabebd',stroke);
+        poly([[a,t],[b,t],[b,d],[a,d]],stone?grad(a,t,b,d,'#333339','#100e13'):
+          grad(a,t,b,d,'#d2fcffe6','#55869cc0','#b6d6dbbd','#aee4ed85','#ebf9ffca'),stroke);
+        if(!stone){
+          for(let i=0;i<13;i++){
+            let p=a+rnd()*(b-a), q=t+rnd()*(d-t);
+            line(p,q,Math.min(p+14,b),Math.min(d,q+17*rnd()),'#f4ffff7e');
+          }
+          glow(a,t,17,'#dafaffaf');
+        }
+      }
+      const ice=mirror(3.35);
+      glow(X(-.08,ice),Y(1.6,ice),160,'#b0eeff3d');
+      block(-.08,0,1.82,.52,1.3,ice-.23,true);
+      for(const [i,x] of [0,.08,-.1,.04,-.16,.03,.02].entries())
+        block(x-.08,.52+i*.4,1.16-i*.05,.399,.93,ice+(i%3)*.11,false);
+      glow(X(-.08,ice),Y(.53,ice),90,'#ccfaff88');
+      // A pair of French doors behind the photographer.
+      const door=mirror(1.35);
+      slab(1.65,0,door,2.23,3.46,'#121e29');
+      for(let i=0;i<3;i++)slab(1.65+i*1.09,0,door,.052,3.46,'#c99f69');
+      for(let i=0;i<=5;i++)slab(1.65,i*.68,door,2.23,.04,'#b99463');
+      rect(0,0,1000,520,grad(0,0,870,430,'#a7ccea12','#d8f9ff13','#acc6d830','#dffbff09'));
+      for (let i=0;i<4;i++) {
+        const x=110+212*i-xEye*102;
+        poly([[x,0],[x+23,0],[x-156,520],[x-180,520]],'#dfffff0b');
+      }
+      c.restore();
+    }
+    // The latch is on the viewer's side of the glazing.
+    const wood=grad(edge-22,0,edge+45,0,'#3c3031','#ae8861','#615046','#302723','#886847');
+    rect(edge-22,0,64,520,wood);
+    for(const dx of [-20,-11,32,39])rect(edge+dx,0,2,520,'#f4dca876');
+    for(let i=0;i<3;i++){
+      const y=Y(.52+i*1.12,glassZ);
+      rect(edge+42,y,440,14,grad(0,y,0,y+14,'#d6b987','#715b46','#292427'));
+    }
+    rect(edge+205,0,13,520,'#90735a');
+    const bx=X(2.22,5.89),by=Y(1.17,5.89);
+    const metal=grad(bx-17,0,bx+15,0,'#5a3417','#d59642','#ffe6ad','#a96725','#734718');
+    rect(bx-17,by-44,34,98,metal);
+    for(const y of [by-34,by+43]){glow(bx,y,6,'#281c10');rect(bx-3,y,6,1,'#573917')}
+    rect(bx-10,by-12,115,21,grad(0,by-12,0,by+10,'#724113','#ffd586','#fff5bf','#c7822e','#452408'));
+    glow(bx+5,by-8,23,'#ffeaa697');
+    const vignette=c.createRadialGradient(500,260,200,500,260,600);
+    vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'#030911a0');rect(0,0,1000,520,vignette);
+    if(label){
+      rect(12,452,320,57,'#071522de');c.font='28px system-ui';c.fillStyle='#fff';c.fillText(label,28,490);
+      rect(0,0,3,520,'#152735');rect(0,0,1000,3,'#152735');
+    }
+    c.restore();
   }
+}
+const el = id => document.querySelector('#' + id);
+const setPressed = (element, on) => element.setAttribute('aria-pressed',String(on));
+const sessionKey = scopeKey + '/gala-session';
+const receiptKey = scopeKey + '/gala-source';
+const sources = {clip:'VID_441', glass:'IMG_9904'};
+const video = el('ex-VID-441');
+let session = '', selected = '', issued = false, pending = false;
+
+async function enterStudio(secret) {
+  if (!secret || await digest(secret) !== data.entry.check) return;
+  session = secret;
+  try {sessionStorage.setItem(sessionKey,secret)} catch {}
+  el('entrance').hidden = true;
+  el('sentinel-workstation').hidden = false;
+  el('clip').focus();
+  let prior;
+  try {prior = localStorage.getItem(receiptKey)} catch {}
+  if (Object.hasOwn(sources,prior) && readProgress()[0]) {
+    selectSource(prior);
+    await deliver(true);
+  }
+}
+el('sentinel-login').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const access = el('sentinel-user').value.trim().toLowerCase()+':'+el('sentinel-pass').value.trim();
+  if (await digest(access) !== data.login.check) {
+    el('sentinel-login-error').textContent = data.login.denied;
+    return;
+  }
+  el('sentinel-pass').value = '';
+  el('sentinel-login-error').textContent = '';
+  await enterStudio(await digest('gala/'+scope+'/'+access));
+});
+el('sentinel-signout').addEventListener('click',()=>{
+  try {sessionStorage.removeItem(sessionKey)} catch {}
+  location.reload();
 });
 
+function selectSource(id) {
+  if (!session || !Object.hasOwn(sources,id)) return;
+  selected = id;
+  if (id !== 'clip') video.pause();
+  el('sources').classList.add('compact');
+  el('review').hidden = false;
+  for (const item of Object.keys(sources)) {
+    setPressed(el(item),id === item);
+    el(item+'-panel').hidden = id !== item;
+  }
+  el('source-id').textContent = sources[id];
+  if (id === 'glass') renderRoom();
+}
+for (const item of Object.keys(sources)) {
+  el(item).addEventListener('click',()=>{
+    selectSource(item);
+    el('sources').scrollIntoView({block:'nearest'});
+  });
+}
 
-setupInstrument();</script></body></html>
+async function deliver(restore=false) {
+  if (!session || !selected || issued || pending) return;
+  const source = selected;
+  pending = el('request-bag').disabled = true;
+  el('delivery-error').textContent = '';
+  try {
+    const packet = await readPacket(0,data.entry,session);
+    const receipt = el('annex-0');
+    const card = document.createElement('div');
+    card.className = 'access-result';
+    for (const [tag,content] of [['small','BSI  /  SD-25-8912  /  '+sources[source]],
+          ['h2',packet.heading],['p',packet.release]]) {
+      const line = document.createElement(tag);
+      line.textContent = content;
+      card.append(line);
+    }
+    receipt.replaceChildren(card);
+    const progress = [packet.grant];
+    writeProgress(progress);
+    try {localStorage.setItem(receiptKey,source)} catch {}
+    el('order').hidden = true;
+    el('continue-warrant').href = progressLink(progress);
+    receipt.hidden = el('continue-warrant').hidden = false;
+    issued = true;
+    if (!restore) {
+      receipt.tabIndex = -1;
+      receipt.focus();
+      receipt.scrollIntoView({block:'nearest'});
+    }
+  } catch {
+    el('delivery-error').textContent = data.failed;
+  } finally {
+    pending = el('request-bag').disabled = false;
+  }
+}
+el('request-bag').addEventListener('click',()=>deliver());
+for (const id of ['describe','help']) {
+  const btn = el(id);
+  btn.addEventListener('click',()=>{
+    const note = el(btn.getAttribute('aria-controls'));
+    note.hidden = !note.hidden;
+    btn.setAttribute('aria-expanded',String(!note.hidden));
+  });
+}
+
+// One unmodified media stream keeps sound and image in sync at both speeds.
+let loopRange = null;
+const clock = t => '00:'+String(Math.floor(t || 0)).padStart(2,'0');
+function noClip() {el('play-error').textContent = data.unavailable}
+function play() {
+  el('play-error').textContent = '';
+  video.play().catch(err=>{if (err.name !== 'AbortError') noClip()});
+}
+function playback() {
+  el('overlay').hidden = !video.paused;
+  el('play').textContent = video.paused ? data.play : data.pause;
+}
+function toggleVideo() {video.paused ? play() : video.pause()}
+function setLoop(range) {
+  loopRange = range;
+  setPressed(el('loop'),!!range);
+}
+function advance() {
+  if (loopRange && video.currentTime >= loopRange.end && !video.seeking) {
+    video.currentTime = loopRange.start;
+  }
+  el('seek').value = video.currentTime;
+  el('elapsed').textContent = clock(video.currentTime)+' / '+clock(video.duration || 17);
+}
+let frame = 0;
+function tick() {
+  if (video.paused) return;
+  advance();
+  frame = requestAnimationFrame(tick);
+}
+video.addEventListener('error',noClip);
+video.addEventListener('play',()=>{playback(); cancelAnimationFrame(frame); tick()});
+video.addEventListener('pause',()=>{cancelAnimationFrame(frame); playback()});
+video.addEventListener('ended',()=>{if (loopRange) {video.currentTime=loopRange.start; play()}});
+video.addEventListener('timeupdate',advance);
+video.addEventListener('loadedmetadata',()=>{el('seek').max=video.duration;advance()});
+for (const id of ['overlay','play','ex-VID-441','black']) el(id).addEventListener('click',toggleVideo);
+el('seek').addEventListener('input',event=>{
+  setLoop(null);
+  video.currentTime=Number(event.target.value);
+});
+el('back').addEventListener('click',()=>{
+  setLoop(null);
+  video.currentTime=Math.max(0,video.currentTime-3);
+});
+el('loop').addEventListener('click',()=>{
+  if (loopRange) {setLoop(null);return}
+  const end=Math.max(3,video.currentTime);
+  setLoop({start:end-3,end});
+  video.currentTime=end-3;
+  play();
+});
+el('speed').addEventListener('click',()=>{
+  video.playbackRate=video.playbackRate===1 ? 0.5 : 1;
+  setPressed(el('speed'),video.playbackRate===0.5);
+});
+el('listen').addEventListener('click',()=>{
+  el('black').hidden=!el('black').hidden;
+  setPressed(el('listen'),!el('black').hidden);
+});
+
+let reflected=true, paired=false;
+function renderRoom() {
+  const value=Number(el('position').value);
+  drawStudy(el('room'),value,reflected,paired);
+}
+el('position').addEventListener('input',renderRoom);
+el('reset').addEventListener('click',()=>{el('position').value=0;renderRoom()});
+el('reflection').addEventListener('click',()=>{
+  reflected=!reflected;setPressed(el('reflection'),reflected);renderRoom();
+});
+el('compare').addEventListener('click',()=>{
+  paired=!paired;setPressed(el('compare'),paired);renderRoom();
+});
+const room=el('room');
+let drag=null;
+room.addEventListener('pointerdown',event=>{
+  if (!event.isPrimary) return;
+  drag={x:event.clientX,origin:Number(el('position').value)};
+  room.setPointerCapture(event.pointerId);
+});
+room.addEventListener('pointermove',event=>{
+  if (!drag || !room.hasPointerCapture(event.pointerId)) return;
+  el('position').value=drag.origin+(event.clientX-drag.x)*260/room.clientWidth;
+  renderRoom();
+});
+room.addEventListener('lostpointercapture',()=>{drag=null});
+
+async function start() {
+  drawStudy(el('mini'),0,true,false);
+  window.addEventListener('resize',()=>{
+    if (selected==='glass') renderRoom();
+  });
+  let previous;
+  try {previous=sessionStorage.getItem(sessionKey)} catch {}
+  enterStudio(previous);
+  // Load one seekable copy for both the preview and the player, even on
+  // hosts that serve the entire clip without supporting byte ranges.
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    try {
+      const response=await fetch(video.src);
+      if (response.ok && video.paused && !video.currentTime && !video.played.length) {
+        const blob=await response.blob();
+        if (blob.size && video.paused && !video.played.length && !video.currentTime)
+          video.src=URL.createObjectURL(blob);
+      }
+    } catch { /* The original media URL remains available. */ }
+  }
+  video.preload='auto';
+  const thumbnail=video.cloneNode(false);
+  thumbnail.removeAttribute('id');
+  thumbnail.muted=true;
+  thumbnail.setAttribute('aria-hidden','true');
+  thumbnail.preload='auto';
+  thumbnail.addEventListener('loadedmetadata',()=>{thumbnail.currentTime=.5},{once:true});
+  el('clip').querySelector('.preview').prepend(thumbnail);
+  if (video.readyState) el('seek').max=video.duration;
+}
+document.addEventListener('DOMContentLoaded',start);
+</script></body></html>
