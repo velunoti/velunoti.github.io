@@ -45,7 +45,7 @@ body{background:#0c1723;color:var(--paper)}
 .case-panel blockquote{padding:.7rem 1rem;margin:.35rem 0;background:#192e40;border-left:2px solid #67869d}
 .case-panel .auxiliary{margin:0}
 .case-footer{color:#9aafc0;font:.79rem system-ui;margin:1.5rem 0}
-@media(max-width:690px){.casedesk{grid-template-columns:1fr;gap:.55rem}.sentinel-nav{display:flex;gap:.2rem}.sentinel-nav button{text-align:center;padding:.45rem .45rem}.case-panel{padding:.85rem}}
+@media(max-width:690px){.casedesk{grid-template-columns:minmax(0,1fr);gap:.55rem}.sentinel-nav{display:flex;gap:.2rem}.sentinel-nav button{min-width:0;overflow-wrap:anywhere;font-size:.83rem;text-align:center;padding:.45rem .45rem}.case-panel{padding:.85rem}}
 
 .instrument{border-top:1px solid var(--line);padding-top:.45rem}
 .instrument h2{margin:.8rem 0 .25rem}
@@ -65,10 +65,35 @@ body{background:#0c1723;color:var(--paper)}
 .transport output{margin:.12rem 0 .12rem auto;font:.82rem ui-monospace,monospace}
 .readout{font:.95rem ui-monospace,monospace;margin:.45rem 0;min-height:1.25rem}
 .readout:empty{display:none}
-.access-result{border:1px solid #455e6b;border-left:3px solid #79b9a5;background:#162829;padding:.8rem 1rem;margin:1rem 0}
-.access-result h3{margin:0 0 .25rem;font-size:1rem}.access-result p{margin:.25rem 0}
-.access-result dl{margin:.5rem 0}.access-result dt{color:#beced4;font-size:.81rem}.access-result dd{margin:0 0 .48rem;font: .88rem/1.5 ui-monospace,monospace}
-</style></head><body><div class="sentinel-banner"><img class="sentinel-mark" src="./nbci-seal-tr.png" alt=""><p><strong>Bureau of Special Inquiry (BSI)</strong> Sentinel · Özel İnceleme Şubesi</p></div><main class="sentinel-main"><form id="sentinel-login" class="login-card"><p>SI-26-9012</p><h1>Sentinel oturumu</h1><p>İrtibat mektubundaki dosya erişim bilgilerinizi kullanın.</p><label for="sentinel-user">Kullanıcı adı</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Parola</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Oturumu aç</button><output id="sentinel-login-error" role="status"></output></form><div id="sentinel-workstation" hidden><div class="session-strip"><span>SI-26-9012 · Atanan görev · Başdedektif</span><button id="sentinel-signout">Oturumu kapat</button></div><div class="casedesk"><nav class="sentinel-nav" aria-label="Sentinel araçları"><button type="button" data-sentinel-pane="work" aria-controls="work" aria-pressed="true">Dijital inceleme</button><button type="button" data-sentinel-pane="liaison" aria-controls="liaison" aria-pressed="false">İrtibat kayıtları</button><button type="button" data-sentinel-pane="support" aria-controls="support" aria-pressed="false">İnceleme desteği</button></nav><div><section class="case-panel" id="work"><h1>Soğuk Cüzdan: 12 Kelime</h1><form id="gate"><section class="instrument" data-instrument="words"><h2>Donanım cihazı arşiv imajı</h2><p class="provenance">D-01 / E-03 / E-06 · Üç fiziksel kart · cihazın eğitim arayüzü</p><p class="tool-note">Girdi kaynağı · basılı delil dosyası</p><div class="tool-fields"><div><label for="tool-card1">İlk kart · dört kelime</label><input id="tool-card1" name="card1" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-card2">İkinci kart · dört kelime</label><input id="tool-card2" name="card2" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-card3">Üçüncü kart · dört kelime</label><input id="tool-card3" name="card3" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div></div><output id="instrument-reading" class="readout" aria-live="polite"></output></section><button>Sorguyu yürüt</button><output id="gate-status" aria-live="polite"></output></form><section id="annex-0" hidden></section><p><a id="continue-warrant" href="./warrant.html" target="_top" hidden>Başsavcılık bağlantısı</a></p></section><section class="case-panel" id="liaison" hidden><p><button type="button" data-reveal="statement-0" aria-expanded="false">Aileye · Test kartları</button></p><blockquote id="statement-0" hidden>Kartlar deneme için ayrılmıştı. Üçünü kaynak evrak ceplerinde teslim ettim.</blockquote><p><button type="button" data-reveal="statement-1" aria-expanded="false">Şirket denetimine · İşlem kaydı</button></p><blockquote id="statement-1" hidden>Denetim numarası cihazdaki sayaçla eşleştirilir. Lehtar imzası ayrı alındıda.</blockquote></section><section class="case-panel" id="support" hidden><p><button type="button" data-reveal="help-0" aria-expanded="false">Kaynak kaydı</button></p><blockquote id="help-0" hidden>Üç kâğıt kartı ve bakım kılıfını bulun.</blockquote><p><button type="button" data-reveal="help-1" aria-expanded="false">Karşılaştırma</button></p><blockquote id="help-1" hidden>Bakım notundaki sıra kuralını üç köşe baskısına uygulayın.</blockquote><p><button type="button" data-reveal="help-2" aria-expanded="false">Ara gözlem</button></p><blockquote id="help-2" hidden>Köşe numarası kartları sıralar. Her kartın dört kelimesi kendi sırasını korur.</blockquote></section></div></div></div><p class="case-footer">Velunoti · Kurgu oyun oturumu</p></main><script>
+.access-result{--signal:#86dfc4;border:1px solid #466476;border-top:3px solid var(--signal);background:#0a1825;padding:clamp(.85rem,3vw,1.5rem);margin:1rem 0;overflow-wrap:anywhere;font: .94rem/1.5 ui-monospace,monospace}
+.access-result small{color:#a6c2d7;font:.76rem/1.6 ui-monospace,monospace;letter-spacing:.035em}
+.access-result>small span{display:inline-block}.case-footer a{white-space:nowrap}
+.access-result[data-case="09"] .entries{border-block:1px dashed #6890a2;padding:.35rem 0}
+.access-result[data-case="09"] dd{font-size:1.18rem}
+.access-result:is([data-case="11"],[data-case="13"]) .entries{padding-left:.9rem;border-left:1px solid #51828b}
+.access-result:is([data-case="11"],[data-case="13"]) dt{position:relative;color:var(--signal)}
+.access-result:is([data-case="11"],[data-case="13"]) dt:before{content:"";position:absolute;left:-1.17rem;top:.45rem;width:.48rem;height:.48rem;background:currentColor;border-radius:50%}
+.access-result[data-case="17"] strong{display:block;width:100%;margin-top:.4rem;font-size:1.2rem}
+.access-result h3{margin:.35rem 0 1rem;font:600 clamp(1.15rem,3vw,1.5rem)/1.25 system-ui}
+.access-result p{color:var(--signal);margin:1.15rem 0 0;border-top:1px dashed #4f7176;padding-top:.85rem;font:500 .98rem/1.55 system-ui}
+.entries{margin:0}.entries div,.reading,.fax-pair span{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:.85rem;padding:.54rem 0}
+.entries div+div{border-top:1px solid #273949}.entries dt{color:#b3c4d4}.entries dd{margin:0;font-weight:600}
+.reading{background:#122f34;color:var(--signal);padding:.8rem;margin:.65rem 0;border-left:3px solid currentColor}
+.reading.alert{background:#391f29;color:#ffaba6}.reading strong{font-size:1.12rem}
+.strip,.fax-pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.42rem;margin:1rem 0}
+.strip span,.fax-pair>div{background:#142b3c;padding:.6rem .25rem;text-align:center;border:1px solid #3e5970}
+.strip small{display:block;margin-bottom:.4rem}
+.route span{position:relative;border-top:2px solid var(--gold)}
+.route span+span:before{content:"→";position:absolute;top:40%;left:-.8rem;background:#0a1825;color:var(--gold);width:1.16rem}
+.frames,.film{background:repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 0/100% 4px, repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 100%/100% 4px;background-repeat:no-repeat;padding:.6rem 0}
+.film span:nth-child(2){border:1px dashed #edb57a;color:#edb57a;background:transparent}
+.trace{display:block;margin:.6rem auto;color:var(--signal);width:100%;max-width:30rem;background:#102333}
+.mass{height:.55rem;background:#243c4e}.mass i{display:block;height:100%;background:var(--gold)}.mass~.mass i{background:var(--signal)}
+.fax-pair>div{padding:.55rem;font-size:.86rem}.fax-pair span{border-top:1px dashed #4c677a;color:var(--gold);margin-top:.45rem;padding:.4rem;gap:.3rem}
+#continue-warrant{display:inline-block;padding:.7rem 1rem;background:var(--gold);color:#0a1825;font-weight:650;text-decoration:none;border-radius:.2rem}
+#continue-warrant:hover{text-decoration:underline}
+.case-panel,.tool-fields>*{min-width:0}.case-panel h1,.provenance{overflow-wrap:anywhere}
+</style></head><body><div class="sentinel-banner"><img class="sentinel-mark" src="./nbci-seal-tr.png" alt=""><p><strong>Bureau of Special Inquiry (BSI)</strong> Sentinel · Özel İnceleme Şubesi</p></div><main class="sentinel-main"><form id="sentinel-login" class="login-card"><p>SI-26-9012</p><h1>Sentinel oturumu</h1><p>İrtibat mektubundaki dosya erişim bilgilerinizi kullanın.</p><label for="sentinel-user">Kullanıcı adı</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Parola</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Oturumu aç</button><output id="sentinel-login-error" role="status"></output></form><div id="sentinel-workstation" hidden><div class="session-strip"><span>SI-26-9012 · Atanan görev · Başdedektif</span><button id="sentinel-signout">Oturumu kapat</button></div><div class="casedesk"><nav class="sentinel-nav" aria-label="Sentinel araçları"><button type="button" data-sentinel-pane="work" aria-controls="work" aria-pressed="true">Dijital inceleme</button><button type="button" data-sentinel-pane="liaison" aria-controls="liaison" aria-pressed="false">İrtibat kayıtları</button><button type="button" data-sentinel-pane="support" aria-controls="support" aria-pressed="false">İnceleme desteği</button></nav><div><section class="case-panel" id="work"><h1>Soğuk Cüzdan: 12 Kelime</h1><form id="gate"><section class="instrument" data-instrument="words"><h2>Donanım cihazı arşiv imajı</h2><p class="provenance">D-01 / E-03 / E-06 · Üç fiziksel kart · cihazın eğitim arayüzü</p><p class="tool-note">Girdi kaynağı · basılı delil dosyası</p><div class="tool-fields"><div><label for="tool-card1">İlk kart · dört kelime</label><input id="tool-card1" name="card1" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-card2">İkinci kart · dört kelime</label><input id="tool-card2" name="card2" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-card3">Üçüncü kart · dört kelime</label><input id="tool-card3" name="card3" type="text" inputmode="text" autocomplete="off" autocorrect="off" spellcheck="false" required></div></div><output id="instrument-reading" class="readout" aria-live="polite"></output></section><button>Sorguyu yürüt</button><output id="gate-status" aria-live="polite"></output></form><section id="annex-0" hidden></section><p><a id="continue-warrant" href="./warrant.html" target="_top" hidden>Başsavcılık bağlantısı</a></p></section><section class="case-panel" id="liaison" hidden><p><button type="button" data-reveal="statement-0" aria-expanded="false">Aileye · Test kartları</button></p><blockquote id="statement-0" hidden>Kartlar deneme için ayrılmıştı. Üçünü kaynak evrak ceplerinde teslim ettim.</blockquote><p><button type="button" data-reveal="statement-1" aria-expanded="false">Şirket denetimine · İşlem kaydı</button></p><blockquote id="statement-1" hidden>Denetim numarası cihazdaki sayaçla eşleştirilir. Lehtar imzası ayrı alındıda.</blockquote></section><section class="case-panel" id="support" hidden><p><button type="button" data-reveal="help-0" aria-expanded="false">Kaynak kaydı</button></p><blockquote id="help-0" hidden>Üç kâğıt kartı ve bakım kılıfını bulun.</blockquote><p><button type="button" data-reveal="help-1" aria-expanded="false">Karşılaştırma</button></p><blockquote id="help-1" hidden>Bakım notundaki sıra kuralını üç köşe baskısına uygulayın.</blockquote><p><button type="button" data-reveal="help-2" aria-expanded="false">Ara gözlem</button></p><blockquote id="help-2" hidden>Köşe numarası kartları sıralar. Her kartın dört kelimesi kendi sırasını korur.</blockquote></section></div></div></div><footer class="case-footer"><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -80,7 +105,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const data = {"annexes":[{"salt":"velunoti-annex/si-26-9012/tr/0","iv":"a2cedf2d53d3ef67327a39d4","files":["annex-0-0.js"],"check":"a7f7d47337a75f0b879b80701958d7a35db08e61d49e9a972791d97194a8fc23"}],"number":17,"lang":"tr","instrumentLabels":{"difference":"Fark","loss":"Zarar","offset":"Saat farkı","clock":"Dönüşüm","total":"Toplam"},"sentinel":false,"good":"İnceleme kaydı doğrulandı.","bad":"Sorgu kayıtla eşleşmedi. Kaynak değerlerini kontrol edin.","partial":"Doğrulanan kasa grupları","matches":"Dış kasa ve kaynak sicillerini kontrol edin.","vaultFormat":"Dış erişim kaydını ve dört haneli sicilleri girin.","format":"İnceleme alanlarını tamamlayın.","failed":"Kayıt yüklenemedi. Yeniden deneyin."}; const scope = "si-26-9012/tr";const loginConfig = {"check":"dfb5bc38d8afcd096e4fa65512e5d4c61b556108e90f380fd67c08cfb1030d3f","denied":"Kullanıcı adı veya parola dosyanın erişim kartıyla eşleşmiyor."};
+const data = {"annexes":[{"salt":"velunoti-annex/si-26-9012/tr/0","iv":"dde6acd8a36e840982f0a6ab","files":["annex-0-0.js"],"check":"a7f7d47337a75f0b879b80701958d7a35db08e61d49e9a972791d97194a8fc23"}],"number":17,"lang":"tr","instrumentLabels":{"difference":"Fark","loss":"Zarar","offset":"Saat farkı","clock":"Dönüşüm","total":"Toplam"},"sentinel":false,"good":"İnceleme kaydı doğrulandı.","bad":"Sorgu kayıtla eşleşmedi. Kaynak değerlerini kontrol edin.","partial":"Doğrulanan kasa grupları","matches":"Dış kasa ve kaynak sicillerini kontrol edin.","vaultFormat":"Dış erişim kaydını ve dört haneli sicilleri girin.","format":"İnceleme alanlarını tamamlayın.","failed":"Kayıt yüklenemedi. Yeniden deneyin."}; const scope = "si-26-9012/tr";const loginConfig = {"check":"dfb5bc38d8afcd096e4fa65512e5d4c61b556108e90f380fd67c08cfb1030d3f","denied":"Kullanıcı adı veya parola dosyanın erişim kartıyla eşleşmiyor."};
 const sessionKey = 'velunoti/sentinel-session/' + scope;
 const login = document.querySelector('#sentinel-login');
 const station = document.querySelector('#sentinel-workstation');
@@ -113,8 +138,8 @@ signOut.addEventListener('click', () => {
   try { sessionStorage.removeItem(sessionKey); } catch {}
   if (document.body.dataset.embedded) {
     try {
-      sessionStorage.removeItem('velunoti/sentinel-session');
-      sessionStorage.removeItem('velunoti/sentinel-audio');
+      sessionStorage.removeItem(sessionKey);
+      sessionStorage.removeItem('velunoti/sentinel-audio/' + data.lang);
     } catch {}
     window.top.location.reload();
   } else {
@@ -352,14 +377,15 @@ async function openSeal(group, credential) {
     });
     writeProgress(progress);
     if (data.sentinel) {
-      try { sessionStorage.setItem('velunoti/sentinel-audio', credential); } catch {}
+      try { sessionStorage.setItem('velunoti/sentinel-audio/' + data.lang, credential); } catch {}
     }
     opened.add(group);
     next.href = progressLink(progress);
-    next.hidden = !data.annexes.every((_, index) => progress[index]);
+    next.hidden = opened.size !== data.annexes.length;
     const section = document.querySelector('#annex-' + group);
     section.innerHTML = annex.html;
     section.hidden = false;
+    if (isVault && !next.hidden) document.querySelector('#vault-complete').hidden = false;
     return true;
   } finally {
     active.delete(group);
@@ -414,7 +440,7 @@ if (isVault) {
 }
 if (data.sentinel) {
   try {
-    const restored = sessionStorage.getItem('velunoti/sentinel-audio');
+    const restored = sessionStorage.getItem('velunoti/sentinel-audio/' + data.lang);
     if (restored) openSeal(0, restored).catch(() => { status.textContent = data.failed; });
   } catch {}
 }

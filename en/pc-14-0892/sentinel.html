@@ -1,0 +1,477 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sentinel · Trace of the Missing Check</title><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f0e9dc;--line:#40505d;--muted:#bac3cb;--gold:#edc182}
+body{margin:0;background:#111b25;color:var(--paper);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+header{border-bottom:1px solid var(--line);padding-bottom:1.25rem;margin-bottom:1.6rem}
+header p,figcaption{color:var(--muted)}header p{margin:0}
+h1{font:clamp(2.1rem,6vw,3.6rem)/1.08 Georgia,serif;margin:.25em 0}
+h2{font:1.5rem/1.25 Georgia,serif;margin:1.6rem 0 .8rem}
+a{color:var(--gold);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+details{border-bottom:1px solid var(--line);padding:.75rem 0}
+summary{cursor:pointer}summary b{color:var(--gold);font:.85em ui-monospace,monospace;margin-right:.4em}
+figure{margin:1rem 0}img{display:block;max-width:100%;width:auto;height:auto;margin:auto}
+figure a{display:block;background:#0b141c;padding:.5rem;border:1px solid var(--line)}
+figcaption{font-size:.85rem;margin:.35rem 0}
+form{max-width:37rem}label{display:block;margin-top:.9rem;font-weight:600}
+input{font:inherit;color:inherit;width:100%;margin:.28rem 0 .6rem;padding:.55rem .65rem;background:#1d2a35;border:1px solid #677481;border-radius:.2rem}
+button{font:700 1rem system-ui;color:#17212a;border:0;border-radius:.25rem;background:var(--gold);padding:.68rem 1rem;cursor:pointer;margin-top:.6rem}
+output{display:block;min-height:1.6em;margin:1rem 0;color:var(--gold)}
+aside{margin:1.25rem 0;padding:0 .8rem;border:1px solid var(--line);border-radius:.25rem}
+aside details details{padding-left:1rem}
+fieldset{border:1px solid var(--line);margin:0 0 1rem;min-width:0;border-radius:.3rem}
+.fields{display:grid;gap:.4rem 1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.8rem),1fr))}
+[hidden]{display:none!important}
+
+:root{color-scheme:dark;--paper:#e8edf3;--line:#405263;--muted:#a5b6c7;--gold:#e3b977}
+body{background:#0c1723;color:var(--paper)}
+.sentinel-banner{background:#0a111b;border-bottom:1px solid #826c48;padding:.85rem clamp(1rem,4vw,2.8rem);display:flex;align-items:center;gap:1rem}
+.sentinel-mark{width:3.2rem;height:3.2rem;flex:none}
+.sentinel-banner p{margin:0;color:#bed0df;font-size:.85rem}
+.sentinel-banner strong{display:block;color:var(--paper);font:.98rem ui-monospace,monospace;letter-spacing:.04em}
+.sentinel-main{max-width:78rem;padding:clamp(1rem,3vw,2.4rem)}
+.sentinel-main h1{font:600 clamp(1.6rem,4vw,2.25rem) system-ui}
+.login-card{max-width:30rem;margin:clamp(1.65rem,7vh,5rem) auto;padding:clamp(1rem,4vw,2rem);background:#142233;border:1px solid var(--line);border-top:3px solid var(--gold)}
+.login-card h1{margin:.35rem 0 .9rem}.login-card p{color:var(--muted)}.login-card output{margin:.6rem 0 0;min-height:0}
+.login-card output:empty{display:none}
+.session-strip{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;background:#152434;border:1px solid var(--line);border-radius:.2rem;padding:.5rem .85rem;margin-bottom:1rem;color:#c3d3df;font:.86rem ui-monospace,monospace}
+.session-strip button{min-height:38px;padding:.35rem .6rem;background:#223545;color:var(--paper);font-size:.83rem;margin:0;border:1px solid var(--line)}
+.casedesk{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);gap:1.25rem}
+.sentinel-nav{background:#111f2b;border:1px solid var(--line);padding:.65rem;align-self:start;border-radius:.18rem}
+.sentinel-nav button{border:1px solid transparent;display:block;width:100%;text-align:left;color:#cad8e3;background:transparent;margin:.1rem 0;font:.92rem system-ui;min-height:44px}
+.sentinel-nav button[aria-pressed=true]{background:#22384c;border-color:#4a657b;color:#fff}
+.case-panel{min-width:0;background:#142331;border:1px solid var(--line);padding:clamp(.8rem,2.4vw,1.6rem);border-radius:.18rem}
+.case-panel h1{margin:.1rem 0 .65rem}.case-panel form{max-width:unset}
+.case-panel blockquote{padding:.7rem 1rem;margin:.35rem 0;background:#192e40;border-left:2px solid #67869d}
+.case-panel .auxiliary{margin:0}
+.case-footer{color:#9aafc0;font:.79rem system-ui;margin:1.5rem 0}
+@media(max-width:690px){.casedesk{grid-template-columns:minmax(0,1fr);gap:.55rem}.sentinel-nav{display:flex;gap:.2rem}.sentinel-nav button{min-width:0;overflow-wrap:anywhere;font-size:.83rem;text-align:center;padding:.45rem .45rem}.case-panel{padding:.85rem}}
+
+.instrument{border-top:1px solid var(--line);padding-top:.45rem}
+.instrument h2{margin:.8rem 0 .25rem}
+.provenance{color:#9eb3c5;font: .82rem/1.55 ui-monospace,monospace;margin:0 0 1.4rem}
+.tool-note{color:var(--muted);margin:0 0 .55rem}
+.tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.5rem .9rem}
+.tool-fields label{margin:.5rem 0 .05rem}.tool-fields input{margin:.3rem 0 .7rem}
+.picker,.counter{margin:.3rem 0;padding:.65rem;min-width:0}
+.picker button,.counter button,.transport button{font:600 .93rem system-ui;border:1px solid var(--line);background:#172e41;color:var(--paper);margin:.22rem .18rem .22rem 0;min-height:44px;padding:.5rem .65rem}
+.picker button[aria-pressed=true],.picker button:disabled{border-color:#d4ad70;color:#fff;background:#3b3a36}
+.picker ol{display:flex;flex-wrap:wrap;list-style:none;padding:0;gap:.42rem}
+.picker li{border:1px solid var(--line);font:.9rem ui-monospace,monospace;padding:.36rem .5rem;background:#0b1926}
+.counter input{width:4.1rem;text-align:center}.counter{display:flex;align-items:center;gap:.3rem}
+.video-instrument{background:#0b141c;border:1px solid var(--line);padding:.55rem;margin:0 0 .9rem}
+.video-instrument video{width:100%;max-height:52vh;display:block}
+.transport{display:flex;align-items:center;flex-wrap:wrap;gap:.18rem}
+.transport output{margin:.12rem 0 .12rem auto;font:.82rem ui-monospace,monospace}
+.readout{font:.95rem ui-monospace,monospace;margin:.45rem 0;min-height:1.25rem}
+.readout:empty{display:none}
+.access-result{--signal:#86dfc4;border:1px solid #466476;border-top:3px solid var(--signal);background:#0a1825;padding:clamp(.85rem,3vw,1.5rem);margin:1rem 0;overflow-wrap:anywhere;font: .94rem/1.5 ui-monospace,monospace}
+.access-result small{color:#a6c2d7;font:.76rem/1.6 ui-monospace,monospace;letter-spacing:.035em}
+.access-result>small span{display:inline-block}.case-footer a{white-space:nowrap}
+.access-result[data-case="09"] .entries{border-block:1px dashed #6890a2;padding:.35rem 0}
+.access-result[data-case="09"] dd{font-size:1.18rem}
+.access-result:is([data-case="11"],[data-case="13"]) .entries{padding-left:.9rem;border-left:1px solid #51828b}
+.access-result:is([data-case="11"],[data-case="13"]) dt{position:relative;color:var(--signal)}
+.access-result:is([data-case="11"],[data-case="13"]) dt:before{content:"";position:absolute;left:-1.17rem;top:.45rem;width:.48rem;height:.48rem;background:currentColor;border-radius:50%}
+.access-result[data-case="17"] strong{display:block;width:100%;margin-top:.4rem;font-size:1.2rem}
+.access-result h3{margin:.35rem 0 1rem;font:600 clamp(1.15rem,3vw,1.5rem)/1.25 system-ui}
+.access-result p{color:var(--signal);margin:1.15rem 0 0;border-top:1px dashed #4f7176;padding-top:.85rem;font:500 .98rem/1.55 system-ui}
+.entries{margin:0}.entries div,.reading,.fax-pair span{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;column-gap:.85rem;padding:.54rem 0}
+.entries div+div{border-top:1px solid #273949}.entries dt{color:#b3c4d4}.entries dd{margin:0;font-weight:600}
+.reading{background:#122f34;color:var(--signal);padding:.8rem;margin:.65rem 0;border-left:3px solid currentColor}
+.reading.alert{background:#391f29;color:#ffaba6}.reading strong{font-size:1.12rem}
+.strip,.fax-pair{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.42rem;margin:1rem 0}
+.strip span,.fax-pair>div{background:#142b3c;padding:.6rem .25rem;text-align:center;border:1px solid #3e5970}
+.strip small{display:block;margin-bottom:.4rem}
+.route span{position:relative;border-top:2px solid var(--gold)}
+.route span+span:before{content:"→";position:absolute;top:40%;left:-.8rem;background:#0a1825;color:var(--gold);width:1.16rem}
+.frames,.film{background:repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 0/100% 4px, repeating-linear-gradient(90deg,#6e899c 0 6px,transparent 6px 13px) 0 100%/100% 4px;background-repeat:no-repeat;padding:.6rem 0}
+.film span:nth-child(2){border:1px dashed #edb57a;color:#edb57a;background:transparent}
+.trace{display:block;margin:.6rem auto;color:var(--signal);width:100%;max-width:30rem;background:#102333}
+.mass{height:.55rem;background:#243c4e}.mass i{display:block;height:100%;background:var(--gold)}.mass~.mass i{background:var(--signal)}
+.fax-pair>div{padding:.55rem;font-size:.86rem}.fax-pair span{border-top:1px dashed #4c677a;color:var(--gold);margin-top:.45rem;padding:.4rem;gap:.3rem}
+#continue-warrant{display:inline-block;padding:.7rem 1rem;background:var(--gold);color:#0a1825;font-weight:650;text-decoration:none;border-radius:.2rem}
+#continue-warrant:hover{text-decoration:underline}
+.case-panel,.tool-fields>*{min-width:0}.case-panel h1,.provenance{overflow-wrap:anywhere}
+</style></head><body><div class="sentinel-banner"><img class="sentinel-mark" src="./nbci-seal-en.png" alt=""><p><strong>Bureau of Special Inquiry (BSI)</strong> Sentinel · Special Review Division</p></div><main class="sentinel-main"><form id="sentinel-login" class="login-card"><p>PC-14-0892</p><h1>Sentinel sign-in</h1><p>Use the dossier credentials issued in your liaison letter.</p><label for="sentinel-user">Username</label><input id="sentinel-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="sentinel-pass">Password</label><input id="sentinel-pass" name="password" type="password" autocomplete="current-password" required><button>Sign in</button><output id="sentinel-login-error" role="status"></output></form><div id="sentinel-workstation" hidden><div class="session-strip"><span>PC-14-0892 · Assigned role · Lead investigator</span><button id="sentinel-signout">End session</button></div><div class="casedesk"><nav class="sentinel-nav" aria-label="Sentinel tools"><button type="button" data-sentinel-pane="work" aria-controls="work" aria-pressed="true">Digital examination</button><button type="button" data-sentinel-pane="liaison" aria-controls="liaison" aria-pressed="false">Liaison records</button><button type="button" data-sentinel-pane="support" aria-controls="support" aria-pressed="false">Examination support</button></nav><div><section class="case-panel" id="work"><h1>Trace of the Missing Check</h1><form id="gate"><section class="instrument" data-instrument="serial"><h2>Linked source query</h2><p class="provenance">D-01 / D-02 · Quay Garage and check-cashing record</p><p class="tool-note">Input source · printed evidence dossier</p><div class="tool-fields"><div><label for="tool-terminal">Terminal number</label><input id="tool-terminal" name="terminal" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div><div><label for="tool-serial">Check serial number</label><input id="tool-serial" name="serial" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" spellcheck="false" required></div></div><output id="instrument-reading" class="readout" aria-live="polite"></output></section><button>Run examination</button><output id="gate-status" aria-live="polite"></output></form><section id="annex-0" hidden></section><p><a id="continue-warrant" href="./warrant.html" target="_top" hidden>Independent Prosecutor</a></p></section><section class="case-panel" id="liaison" hidden><p><button type="button" data-reveal="statement-0" aria-expanded="false">Teller · Check counterpart</button></p><blockquote id="statement-0" hidden>The machine captures its image at payment. The bank’s other copy is from initial intake.</blockquote><p><button type="button" data-reveal="statement-1" aria-expanded="false">Traffic desk · Fleet record</button></p><blockquote id="statement-1" hidden>The registry’s driver field is blank. The door repair has a separate shop counterpart.</blockquote></section><section class="case-panel" id="support" hidden><p><button type="button" data-reveal="help-0" aria-expanded="false">Source record</button></p><blockquote id="help-0" hidden>Return to the banking and transport exhibits.</blockquote><p><button type="button" data-reveal="help-1" aria-expanded="false">Comparison</button></p><blockquote id="help-1" hidden>Find the check serial in PC02-01 and the terminal ID in PC02-02.</blockquote><p><button type="button" data-reveal="help-2" aria-expanded="false">Intermediate observation</button></p><blockquote id="help-2" hidden>Compare the check serial on both copies of PC02-01.</blockquote></section></div></div></div><footer class="case-footer"><p>Velunoti · Fictional game session · <a href="https://www.etsy.com/shop/VelunotiStore" target="_blank" rel="noopener">VelunotiStore on Etsy</a></p></footer></main><script>
+const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[ıİ]/g,'i').toLowerCase();
+const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const names = value => value.split(/[;,\n]|\s+(?:and|ve)\s+/i).map(name).filter(Boolean).sort().join(',');
+const code = value => ascii(value).replace(/[^a-z0-9]/g,'');
+const refs = value => value.split(/[;,\n+]/).map(code).filter(Boolean);
+const key = value => ascii(value).trim().replace(/\s+/g,' ');
+const digest = async value => {
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
+};
+const data = {"annexes":[{"salt":"velunoti-annex/pc-14-0892/en/0","iv":"5f792dc5dc93535da2c5c3e9","files":["annex-0-0.js"],"check":"6dba77308243555a9aa265b68f884ed5e51a46beb48d07fdf5fdba47f20e728a"}],"number":2,"lang":"en","instrumentLabels":{"difference":"Difference","loss":"Loss","offset":"Clock offset","clock":"Converted time","total":"Total"},"sentinel":false,"good":"Examination record verified.","bad":"No matching return. Check the source values.","partial":"Verified vault banks","matches":"Check the outer credential and source references.","vaultFormat":"Enter the outer credential and four-digit references.","format":"Complete the examination fields.","failed":"The record could not be loaded. Try again."}; const scope = "pc-14-0892/en";const loginConfig = {"check":"d059bf840e5d71db1bc022540cd1bde3ab1db964ecba6cf247b2f711be222871","denied":"The username or password does not match the dossier access card."};
+const sessionKey = 'velunoti/sentinel-session/' + scope;
+const login = document.querySelector('#sentinel-login');
+const station = document.querySelector('#sentinel-workstation');
+const error = document.querySelector('#sentinel-login-error');
+const signOut = document.querySelector('#sentinel-signout');
+function enterWorkstation() {
+  login.hidden = true;
+  station.hidden = false;
+}
+try {
+  if (sessionStorage.getItem(sessionKey) === 'active') enterWorkstation();
+} catch {}
+login.addEventListener('submit', async event => {
+  event.preventDefault();
+  const fields = event.currentTarget.elements;
+  const username = fields.username.value.trim().toLowerCase();
+  const password = fields.password.value.trim();
+  if (await digest(username + ':' + password) !== loginConfig.check) {
+    error.textContent = loginConfig.denied;
+    fields.password.select();
+    return;
+  }
+  try { sessionStorage.setItem(sessionKey, 'active'); } catch {}
+  fields.password.value = '';
+  error.textContent = '';
+  enterWorkstation();
+  document.querySelector('[data-sentinel-pane]').focus();
+});
+signOut.addEventListener('click', () => {
+  try { sessionStorage.removeItem(sessionKey); } catch {}
+  if (document.body.dataset.embedded) {
+    try {
+      sessionStorage.removeItem(sessionKey);
+      sessionStorage.removeItem('velunoti/sentinel-audio/' + data.lang);
+    } catch {}
+    window.top.location.reload();
+  } else {
+    location.reload();
+  }
+});
+const paneChoices = [...document.querySelectorAll('[data-sentinel-pane]')];
+paneChoices.forEach(button => button.addEventListener('click', () => {
+  paneChoices.forEach(choice => {
+    const selected = choice === button;
+    choice.setAttribute('aria-pressed', String(selected));
+    document.getElementById(choice.dataset.sentinelPane).hidden = !selected;
+  });
+}));
+
+document.querySelectorAll('[data-reveal]').forEach(button => button.addEventListener('click', () => {
+  const note = document.getElementById(button.dataset.reveal);
+  note.hidden = !note.hidden;
+  button.setAttribute('aria-expanded', String(!note.hidden));
+}));
+
+const scopeKey = 'velunoti/' + scope;
+function readProgress() {
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try {
+      const saved = JSON.parse(storage.getItem(scopeKey) || 'null');
+      if (Array.isArray(saved)) return saved;
+    } catch {}
+  }
+  return [];
+}
+function writeProgress(progress) {
+  for (const storage of [window.localStorage, window.sessionStorage]) {
+    try { storage.setItem(scopeKey, JSON.stringify(progress)); } catch {}
+  }
+}
+function progressLink(tokens) {
+  return './warrant.html#' + tokens.map(t => t || '-').join('.');
+}
+
+const instrument = document.querySelector('[data-instrument]');
+const instrumentMode = instrument?.dataset.instrument;
+const reading = document.querySelector('#instrument-reading');
+const digits = value => value.replace(/[^0-9]/g, '');
+const sumNumber = value => digits(value) ? Number(digits(value)) : NaN;
+const decimal = value => {
+  const normalized = value.replace(/\s/g, '').replace(',', '.');
+  return /^\d{1,4}(?:\.\d)?$/.test(normalized) ? Number(normalized) : NaN;
+};
+const times = value => {
+  if (!/^\d\d:\d\d$/.test(value)) return NaN;
+  const [h, m] = value.split(':').map(Number);
+  return h < 24 && m < 60 ? h * 60 + m : NaN;
+};
+const hhmm = minutes => {
+  if (!Number.isFinite(minutes)) return '';
+  const t = ((minutes % 1440) + 1440) % 1440;
+  return String(Math.floor(t / 60)).padStart(2, '0') + String(t % 60).padStart(2, '0');
+};
+const duration = value => String(value).padStart(2, '0');
+const numberText = value => Number.isFinite(value) ? String(value).replace('.', data.lang === 'tr' ? ',' : '.') : '';
+const lookupValue = name => String(gate.elements.namedItem(name)?.value || '').trim();
+function readInstrument(update) {
+  const mode = instrumentMode;
+  const joined = (...names) => {
+    const parts = names.map(name => digits(lookupValue(name)));
+    return parts.every(Boolean) ? parts.join('') : '';
+  };
+  const feedback = (label, value, unit='') => {
+    if (update && reading) reading.textContent = value === '' ? '' : data.instrumentLabels[label] + '  ' + value + unit;
+  };
+  if (mode === 'lookup') return joined('locker');
+  if (mode === 'serial') {
+    const [base, end] = data.number === 2 ? ['terminal','serial'] : ['floor','receipt'];
+    const a = digits(lookupValue(base));
+    const b = digits(lookupValue(end));
+    return a && b.length >= 2 ? (base === 'floor' ? a.padStart(2,'0') : a) + b.slice(-2) : '';
+  }
+  if (mode === 'clock') {
+    const from = times(lookupValue('powerOff'));
+    const to = times(lookupValue('powerOn'));
+    const offset = (to - from + 1440) % 1440;
+    feedback('offset', numberText(offset), ' min');
+    return hhmm(times(lookupValue('event')) + offset);
+  }
+  if (mode === 'zone') {
+    const local = hhmm(times(lookupValue('pos')) - 60);
+    feedback('clock', local ? local.slice(0,2) + ':' + local.slice(2) + ' CST' : '');
+    const berth = digits(lookupValue('berth'));
+    return local && berth ? berth.padStart(2,'0') + local : '';
+  }
+  if (mode === 'video') {
+    const moment = digits(lookupValue('moment'));
+    const vessel = digits(lookupValue('vessel'));
+    return moment && vessel ? vessel.padStart(2,'0') + moment : '';
+  }
+  if (mode === 'frame' || mode === 'film') {
+    const selected = digits(lookupValue('frame'));
+    const clock = hhmm(times(lookupValue(mode === 'film' ? 'moment' : 'release')));
+    return selected && clock ? selected + (mode === 'film' ? clock : clock.slice(2)) : '';
+  }
+  if (mode === 'weight') {
+    const delta = sumNumber(lookupValue('exit')) - sumNumber(lookupValue('boarding'));
+    feedback('difference', numberText(delta), ' kg');
+    const vehicle = digits(lookupValue('vehicle'));
+    return delta > 0 && vehicle ? delta + vehicle : '';
+  }
+  if (mode === 'cash') {
+    const loss = sumNumber(lookupValue('entry')) - sumNumber(lookupValue('out'));
+    feedback('loss', numberText(loss), ' USD');
+    const seat = digits(lookupValue('seat'));
+    return loss > 0 && loss % 100 === 0 && seat ? seat.padStart(2,'0') + duration(loss / 100) : '';
+  }
+  if (mode === 'cargo') {
+    const delta = Math.round((decimal(lookupValue('weighed')) - decimal(lookupValue('declared'))) * 10);
+    feedback('difference', numberText(delta / 10), ' kg');
+    const tube = digits(lookupValue('tube'));
+    const exit = digits(lookupValue('exit'));
+    return delta > 0 && tube && exit ? tube.padStart(2,'0') + delta + exit : '';
+  }
+  if (mode === 'muster') {
+    const total = ['alive','deck','reefer'].reduce((v, name) => v + sumNumber(lookupValue(name)), 0);
+    feedback('total', numberText(total));
+    const rack = digits(lookupValue('rack'));
+    return total && rack ? total + rack : '';
+  }
+  if (mode === 'words') {
+    const cards = ['card1','card2','card3'].map(name => key(lookupValue(name).replace(/[,·;]+/g,' ')));
+    return cards.every(value => value.split(' ').length === 4) ? cards.join(' ') : '';
+  }
+  if (mode === 'faxes') {
+    const selected = lookupValue('sequence').split(',');
+    return selected.length === 6 ? selected.map(value => value.slice(-1)).join('') : '';
+  }
+  if (data.number === 7) return joined('row','lot');
+  if (data.number === 10) return joined('trailer','bay');
+  if (data.number === 11) return joined('stub','cab');
+  if (data.number === 16) return joined('envelope','transmittal');
+  return '';
+}
+function setupInstrument() {
+  if (!instrument) return;
+  instrument.querySelectorAll('[data-select]').forEach(button => button.addEventListener('click', () => {
+    gate.elements.namedItem(button.dataset.select).value = button.dataset.value;
+    instrument.querySelectorAll('[data-select]').forEach(item =>
+      item.setAttribute('aria-pressed', String(item === button)));
+    readInstrument(true);
+  }));
+  instrument.querySelectorAll('[data-count]').forEach(button => button.addEventListener('click', () => {
+    const input = gate.elements.namedItem(button.dataset.count);
+    const delta = Number(button.dataset.step);
+    input.value = String(Math.max(Number(input.min), Math.min(Number(input.max), Number(input.value) + delta)));
+    readInstrument(true);
+  }));
+  if (instrumentMode === 'faxes') {
+    const order = document.querySelector('#fax-order');
+    const seq = [];
+    const buttons = [...instrument.querySelectorAll('[data-fax]')];
+    function updateOrder() {
+      gate.elements.namedItem('sequence').value = seq.join(',');
+      order.replaceChildren(...seq.map(value => {
+        const item = document.createElement('li');
+        item.textContent = value;
+        return item;
+      }));
+      buttons.forEach(button => { button.disabled = seq.includes(button.dataset.fax); });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => { seq.push(button.dataset.fax); updateOrder(); }));
+    document.querySelector('#fax-undo').addEventListener('click', () => { seq.pop(); updateOrder(); });
+  }
+  const video = instrument.querySelector('video');
+  if (video) {
+    const clock = document.querySelector('#video-time');
+    const cue = () => {
+      const frame = Math.floor((43 + video.currentTime) * 10 + .005);
+      return {second: Math.floor(frame / 10) % 60, tenth:frame % 10, minute:frame < 600 ? 59 : 0};
+    };
+    const displayClock = () => {
+      const mark = cue();
+      clock.textContent = (mark.minute ? '23:59:' : '00:00:') + duration(mark.second) + '.' + mark.tenth;
+    };
+    video.addEventListener('timeupdate', displayClock);
+    video.addEventListener('loadedmetadata', displayClock);
+    document.querySelectorAll('[data-video-step]').forEach(button => button.addEventListener('click', () => {
+      video.pause();
+      video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + Number(button.dataset.videoStep)));
+    }));
+    document.querySelector('#video-mark').addEventListener('click', () => {
+      const mark = cue();
+      gate.elements.namedItem('moment').value = duration(mark.second) + '.' + mark.tenth;
+    });
+  }
+  instrument.querySelectorAll('input:not([type=hidden])').forEach(input => input.addEventListener('input', () => readInstrument(true)));
+}
+
+const active = new Map();
+const encoder = new TextEncoder();
+const bodyText = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
+const ivBytes = hex => Uint8Array.from(hex.match(/../g), pair => parseInt(pair, 16));
+window.velunotiAnnexPart = (group, index, value) => {
+  const parts = active.get(group);
+  if (parts) parts[index] = value;
+};
+function fetchPart(file) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = './' + file;
+    script.onload = () => { script.remove(); resolve(); };
+    script.onerror = () => { script.remove(); reject(new Error('Unable to read archive part')); };
+    document.head.appendChild(script);
+  });
+}
+const progress = readProgress();
+const opened = new Set();
+const next = document.querySelector('#continue-warrant');
+const gate = document.querySelector('#gate');
+const status = document.querySelector('#gate-status');
+let busy = false;
+async function openSeal(group, credential) {
+  const entry = data.annexes[group];
+  if (await digest(credential) !== entry.check) return false;
+  if (opened.has(group)) return true;
+  const parts = [];
+  active.set(group, parts);
+  try {
+    await Promise.all(entry.files.map(fetchPart));
+    const base = await crypto.subtle.importKey('raw', encoder.encode(credential), 'PBKDF2', false, ['deriveKey']);
+    const aes = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: encoder.encode(entry.salt),
+      iterations: 120000, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({name: 'AES-GCM', iv: ivBytes(entry.iv)}, aes, bodyText(parts.join('')));
+    const annex = JSON.parse(new TextDecoder().decode(plain));
+    progress[group] = await digest('velunoti-progress/' + scope + '/' + group + '/' + credential);
+    readProgress().forEach((saved, index) => {
+      if (saved && !progress[index]) progress[index] = saved;
+    });
+    writeProgress(progress);
+    if (data.sentinel) {
+      try { sessionStorage.setItem('velunoti/sentinel-audio/' + data.lang, credential); } catch {}
+    }
+    opened.add(group);
+    next.href = progressLink(progress);
+    next.hidden = opened.size !== data.annexes.length;
+    const section = document.querySelector('#annex-' + group);
+    section.innerHTML = annex.html;
+    section.hidden = false;
+    if (isVault && !next.hidden) document.querySelector('#vault-complete').hidden = false;
+    return true;
+  } finally {
+    active.delete(group);
+  }
+}
+const isVault = data.annexes.length === 3;
+const vaultFields = isVault
+  ? [document.querySelector('#outer'), ...Array.from({length: 18}, (_, i) => document.querySelector('#slot-' + i))]
+  : [];
+const entriesKey = scopeKey + '/vault-entries';
+function readVaultEntries() {
+  try {
+    const entries = JSON.parse(window.localStorage.getItem(entriesKey) || '[]');
+    return Array.isArray(entries) ? entries : [];
+  } catch { return []; }
+}
+function saveVaultEntries(entries) {
+  try { window.localStorage.setItem(entriesKey, JSON.stringify(entries)); } catch {}
+}
+function renderBankStatus() {
+  status.textContent = opened.size === 3 ? data.good : opened.size
+    ? data.partial + ' · ' + [...opened].sort().map(i => 'ABC'[i]).join(', ')
+    : data.matches;
+}
+async function checkVault(entries) {
+  const [outer, ...slots] = entries;
+  if (!outer) return;
+  await Promise.all(data.annexes.map((_, group) => {
+    const groupSlots = slots.slice(group * 6, group * 6 + 6);
+    if (groupSlots.length !== 6 || groupSlots.some(value => !/^\d{4}$/.test(value))) return false;
+    return openSeal(group, [outer, ...groupSlots].join(' '));
+  }));
+  renderBankStatus();
+}
+function vaultEntries() {
+  return vaultFields.map((field, i) => {
+    const value = code(field.value);
+    return i ? value.replace(/^hf/, '') : value;
+  });
+}
+if (isVault) {
+  const saved = readVaultEntries();
+  vaultFields.forEach((field, i) => {
+    field.value = typeof saved[i] === 'string' ? saved[i] : '';
+    field.addEventListener('input', () => saveVaultEntries(vaultEntries()));
+  });
+  if (saved.length === vaultFields.length && progress.length) {
+    busy = true;
+    checkVault(vaultEntries()).catch(() => { status.textContent = data.failed; })
+      .finally(() => { busy = false; });
+  }
+}
+if (data.sentinel) {
+  try {
+    const restored = sessionStorage.getItem('velunoti/sentinel-audio/' + data.lang);
+    if (restored) openSeal(0, restored).catch(() => { status.textContent = data.failed; });
+  } catch {}
+}
+gate.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (busy) return;
+  busy = true;
+  try {
+    if (isVault) {
+      const entries = vaultEntries();
+      saveVaultEntries(entries);
+      const [outer, ...slots] = entries;
+      if (!outer || slots.some(value => value && !/^\d{4}$/.test(value))) {
+        status.textContent = data.vaultFormat;
+        return;
+      }
+      await checkVault(entries);
+    } else {
+      const credential = readInstrument(false);
+      if (!credential) {
+        status.textContent = data.format;
+        return;
+      }
+      status.textContent = await openSeal(0, credential) ? data.good : data.bad;
+    }
+  } catch {
+    status.textContent = data.failed;
+  } finally {
+    busy = false;
+  }
+});
+
+
+setupInstrument();</script></body></html>

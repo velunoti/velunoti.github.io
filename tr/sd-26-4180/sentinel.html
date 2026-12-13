@@ -203,6 +203,10 @@
     }
     .mod-tab:focus-visible,#endSession:focus-visible{outline:2px solid var(--sentinel-gold);outline-offset:3px}
     
+    .case-footer{text-align:center;color:#aec1cd;font:.8rem system-ui;margin:1.4rem}
+    .case-footer a,#audioReturn a{color:#edc182}
+    #audioReturn{border-top:1px solid #426076;padding:.85rem;line-height:1.5}
+    
 #panePhone{max-width:27rem}
 #panePhone .phone-shell{position:relative;min-height:38rem;padding:1rem 1.25rem 1.5rem;border:4px solid #4d5c69;outline:1px solid #1b2433;background:radial-gradient(ellipse at 65% 19%,#2c4559 0%,#152637 36%,#0c1725 73%)}
 .phone-status{display:flex;align-items:center;justify-content:space-between;margin:.18rem .25rem .55rem;font:600 .77rem ui-monospace,monospace;color:#e8f0f3;letter-spacing:.04em}
@@ -329,7 +333,7 @@
                 <button class="play-btn" id="btnPlay2">▶ Dinle</button>
               </div>
               <div class="bars" id="bars2"></div>
-              <div class="transcript" id="t2Text"></div>
+              <div class="transcript" id="t2Text"></div><div id="audioReturn"><p id="audioRelease"></p><a id="audioWarrant" href="./warrant.html">Başsavcılık bağlantısı</a></div>
             </div>
           </div>
         </div>
@@ -367,7 +371,7 @@
 const lang = "tr";
 let currentChatId = null;
 
-const COPY = {"govSub":"Sentinel Dijital Adli Bilişim & Kanıt Sistemi","govWarn":"Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.","loginTitle":"Sentinel Terminali Girişi","loginSub":"#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.","lblUser":"ÖZEL AJAN KULLANICI ADI","lblPass":"TERMİNAL ŞİFRESİ","btnLogin":"OTURUMU DOĞRULA VE AÇ →","loginErr":"ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.","modPhone":"Telefon · E-02","modAudio":"Harici ses kayıtları","dispatchHeading":"Acil çağrı merkezi kaydı","witnessHeading":"Tanık Teslimi Kayıt","lockDate":"14 Ekim Çarşamba","pinPrompt":"Telefon parolası","phoneSubmit":"Telefonu aç","pinWrong":"Hatalı Parola. Tekrar Deneyin.","messages":"Mesajlar","homeBack":"← Ana ekran","subVoice":"Ses Kayıtları","subHealth":"Saat ve Wi-Fi","waSub":"Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun","audEye":"CİHAZ HAFIZASI","audTitle":"Ses Kayıtları","audSub":"Dört haneli uygulama parolası","audBtn":"AÇ →","audErr":"Uygulama parolası hatalı.","t1Eye":"KAYIT #A-01 · İLÇE ACİL ÇAĞRI MERKEZİ","t1Title":"14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead","t1Text":"OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.","t3Eye":"KAYIT #A-03 · MIGUEL TORRES'İN TELEFONU · OTEL LOUNGE · TANIK İFADESİYLE TESLİM EDİLDİ","t3Title":"14 Ekim 2026 · 21:44:18 — Harborview Lobi Barı","t3Text":"[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı."};
+const COPY = {"govSub":"Sentinel Dijital Adli Bilişim & Kanıt Sistemi","govWarn":"Kurgu oyun terminali · Dosyadaki oyun bilgileriyle açılır.","loginTitle":"Sentinel Terminali Girişi","loginSub":"#SD-26-4180 numaralı dosyadaki dijital delillere erişmek için Özel Ajan kullanıcı bilgilerinizi girin.","lblUser":"ÖZEL AJAN KULLANICI ADI","lblPass":"TERMİNAL ŞİFRESİ","btnLogin":"OTURUMU DOĞRULA VE AÇ →","loginErr":"ERİŞİM REDDEDİLDİ: Hatalı kullanıcı adı veya şifre.","modPhone":"Telefon · E-02","modAudio":"Tanık ve 911 kayıtları","dispatchHeading":"Acil çağrı merkezi kaydı","witnessHeading":"Tanık Teslimi Kayıt","lockDate":"14 Ekim Çarşamba","pinPrompt":"Telefon parolası","phoneSubmit":"Telefonu aç","pinWrong":"Hatalı Parola. Tekrar Deneyin.","messages":"Mesajlar","homeBack":"← Ana ekran","subVoice":"Ses Kayıtları","subHealth":"Saat ve Wi-Fi","waSub":"Adli Kopya · Router/Baz kaydı için mesajlardaki 'ⓘ Ağ Bilgisi' düğmesine dokunun","audEye":"CİHAZ HAFIZASI","audTitle":"Ses Kayıtları","audSub":"Dört haneli uygulama parolası","audBtn":"AÇ →","audErr":"Uygulama parolası hatalı.","t1Eye":"KAYIT #A-01 · İLÇE ACİL ÇAĞRI MERKEZİ","t1Title":"14 Ekim 2026 · 23:40:12 — Arayan: Dr. Nora Halstead","t1Text":"OPERATÖR: 911, adresiniz nedir?\nDR. NORA HALSTEAD: Harborview Grand Otel, Süit 408. Lütfen ambulans gönderin. Doktor Julian Mercer… Koltukta, buz gibi. Nefes almıyor. Metro Hastanesi’nde yoğun bakım nöbetindeydim. Saat 23.12’de bana veda mesajı attı. Hemen arabayla geldim, bakım şefine kapıyı açtırdım. Allah’ım, bilgisayarında intihar notu açık duruyor.","t3Eye":"KAYIT #A-03 · MIGUEL TORRES'İN TELEFONU · OTEL LOUNGE · TANIK İFADESİYLE TESLİM EDİLDİ","t3Title":"14 Ekim 2026 · 21:44:18 — Harborview Lobi Barı","t3Text":"[Bar uğultusu ve bardak sesleri.]\nDR. VICTOR STERLING: Yirmi iki yılımı verdim ben o bölüme. Julian cuma sabahı kurulda ameliyat yetkimi elimden aldıracakmış, öyle mi? Bir duble Macallan daha doldur!\nMIGUEL TORRES: Sakin olun, Doktor Sterling. Ayakta zor duruyorsunuz. Doktor Mercer yirmi dakika önce odasına çıktı. Arabanızın anahtarını bana verin. Sizi Northshore’daki evinize götürmesi için hemen bir Uber çağırıyorum.\nDR. STERLING: Tamam be, çağır şu arabayı."};
 
 let audioCtx = null;
 function beep(freq, dur) {
@@ -396,7 +400,7 @@ async function verifyAccessCode(value, expected) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("") === expected;
 }
 
-const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/0","iv":"b5d234f922ba72bb37fff75c","files":["sentinel-seal-0-0.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/1","iv":"23ddc2caf01b49c9fa5e4657","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js"],"check":"488a33f1de72566bba0d9255eb057f2b52e94d20d71ccc94e15c7e76ddb21db5"}];const sentinelLoadError = "Kayıt yüklenemedi. Yeniden deneyin.";
+const sentinelPackets = [{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/0","iv":"b5d234f922ba72bb37fff75c","files":["sentinel-seal-0-0.js"],"check":"7a36b30f042b6325afcbaa87198f012b6b99a7eadcae002b41b2c4d66c19b0d5"},{"salt":"velunoti-annex/sd-26-4180/tr/sentinel/1","iv":"bbf527dbecadebf4f2d07559","files":["sentinel-seal-1-0.js","sentinel-seal-1-1.js","sentinel-seal-1-2.js","sentinel-seal-1-3.js","sentinel-seal-1-4.js","sentinel-seal-1-5.js","sentinel-seal-1-6.js","sentinel-seal-1-7.js","sentinel-seal-1-8.js","sentinel-seal-1-9.js","sentinel-seal-1-10.js","sentinel-seal-1-11.js"],"check":"488a33f1de72566bba0d9255eb057f2b52e94d20d71ccc94e15c7e76ddb21db5"}];const sentinelLoadError = "Kayıt yüklenemedi. Yeniden deneyin.";
 const tracks = new Map();
 const pendingSeals = new Map();
 window.velunotiAnnexPart = (id, part, contents) => pendingSeals.get(id)?.set(part, contents);
@@ -430,6 +434,7 @@ async function loadSentinelExhibit(index, credential) {
     }
     Object.assign(COPY, exhibit.fields);
     renderAll();
+    if (index === 1) document.getElementById("audioRelease").textContent = exhibit.release;
     return true;
   } finally {
     pendingSeals.delete(index);
@@ -447,11 +452,14 @@ async function unlockSentinelExhibit(index, input, button, status, denied, locke
       if (index === 1) {
         const credential = input.value.trim();
         try {
-          sessionStorage.setItem('velunoti/sentinel-audio', credential);
+          sessionStorage.setItem('velunoti/sentinel-audio/' + lang, credential);
           const scope = 'sd-26-4180/' + lang;
           const digest = await crypto.subtle.digest('SHA-256',
             new TextEncoder().encode('velunoti-progress/' + scope + '/0/' + credential));
           const token = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+          document.getElementById('audioWarrant').href = './warrant.html#' + token;
+          const viewer = document.getElementById('sentinelExhibits');
+          if (viewer.getAttribute('src')) viewer.src = './exhibits.html';
           sessionStorage.setItem('velunoti/' + scope, JSON.stringify([token]));
           localStorage.setItem('velunoti/' + scope, JSON.stringify([token]));
         } catch {}
@@ -515,7 +523,7 @@ paintPIN();
 
 const LOGIN_DIGEST = "5197d3163db759cdba187d82b68c52917a06f35182069e4d62a07f9c83ec9ed0";
 
-const loginKey = 'velunoti/sentinel-session';
+const loginKey = 'velunoti/sentinel-session/sd-26-4180/' + lang;
 const sessionMarker = 'reviewer-408';
 const tabs = {Docs:'paneDocs', Phone:'panePhone', Audio:'paneAudio'};
 function showModule(selected) {
@@ -559,7 +567,7 @@ for (const tab of Object.keys(tabs)) {
 }
 document.getElementById('endSession').addEventListener('click', () => {
   sessionStorage.removeItem(loginKey);
-  sessionStorage.removeItem('velunoti/sentinel-audio');
+  sessionStorage.removeItem('velunoti/sentinel-audio/' + lang);
   location.reload();
 });
 if (sessionStorage.getItem(loginKey) === sessionMarker) beginSession();
@@ -742,5 +750,5 @@ function renderAll() {
 
 renderAll();
 </script>
-</body>
+<footer class="case-footer"><p>Velunoti · Kurgu oyun oturumu</p></footer></body>
 </html>

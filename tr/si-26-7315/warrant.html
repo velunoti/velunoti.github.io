@@ -15,8 +15,16 @@ input{font:inherit;color:inherit;background:#fffcfa;border:1px solid #796b70;bor
 button{margin-top:1.4rem;background:var(--wine);color:#fff;border:0;border-radius:.16rem;padding:.75rem 1.05rem;font:700 1rem system-ui;cursor:pointer}
 output{display:block;border-left:3px solid var(--wine);padding:.6rem .85rem;margin:1.15rem 0;background:var(--soft)}
 output:empty{display:none}a{color:var(--wine);text-underline-offset:.22em}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--court);outline-offset:3px}
+[hidden]{display:none!important}
+#result{white-space:pre-line}
+#closure{margin:1.6rem 0;border:1px solid #a7926a;border-top:4px solid #b69a64;background:#f9f7f0;padding:clamp(1rem,4vw,2rem);color:var(--court)}
+#closure small{font-weight:bold;letter-spacing:.06em}
+#closure h2{font:2rem Georgia,serif;margin:.45rem 0}
+#closure strong{display:block;font:600 1rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+#closure a{display:inline-block;background:var(--court);color:white;font-weight:bold;padding:.75rem 1rem;text-decoration:none;border-radius:.2rem}
+#closure a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);color:#574e56;font-size:.88rem;margin-top:2.1rem}
-</style></head><body><main><header><p>Bağımsız Başsavcılık</p><h1>Tutuklama talebi</h1><small>SI-26-7315</small></header><p class="assignment">Bu başvuru ekranı yalnızca dosyaya atanan Başdedektif için düzenlendi.</p><form id="request"><label for="names">Kayıp ve muhtemel ölüm dosyasındaki talepte kimin adı yer almalı?</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi birlikte destekleyen iki delilin numarası</label><p id="references-format">İki numarayı virgülle ayırın. Örnek: B-06, D-12.</p><input id="exhibit" name="exhibit" aria-describedby="references-format" required autocomplete="off" maxlength="85"><button id="submit-warrant" type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Delil arşivine dön</a></p><footer><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
+</style></head><body><main><header><p>Bağımsız Başsavcılık</p><h1>Tutuklama talebi</h1><small>SI-26-7315</small></header><p id="assignment" class="assignment">Bu başvuru ekranı yalnızca dosyaya atanan Başdedektif için düzenlendi.</p><form id="request"><label for="names">Kayıp ve muhtemel ölüm dosyasındaki talepte kimin adı yer almalı?</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Talebinizi birlikte destekleyen iki delilin numarası</label><p id="references-format">İki numarayı virgülle ayırın. Örnek: B-06, D-12.</p><input id="exhibit" name="exhibit" aria-describedby="references-format" required autocomplete="off" maxlength="85"><button id="submit-warrant" type="submit">Tutuklama talebini gönder</button><output id="result" aria-live="polite"></output></form><section id="closure" hidden tabindex="-1" aria-labelledby="closed-title"><small>Bureau of Special Inquiry (BSI)</small><h2 id="closed-title">Vaka Kapatıldı</h2><strong id="receipt"></strong><p>Başsavcılık tutuklama talebini onayladı. Artık üç sayfalık Açıklamalı Çözüm dosyasını veya mühürlü çözüm zarfını açabilirsiniz.</p></section><p><a href="./index.html">Delil arşivine dön</a></p><footer class="case-footer"><p>Velunoti · Kurgu oyun oturumu</p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -28,7 +36,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const scope = "si-26-7315/tr"; const warrant = {"names":["d085b6c62f8679a92c94a001ba5d0f28b2abc022a2865a3980451aeef855e72b"],"pairs":["3d387da2dd695e6e3f171990dd31505d89bde4d81674c0891dd99361c003a55e","c4c4c973a9a0fab52e76d1d8210541281f157f96bf78b9931cb7394fbe431e4c","6c18dac8b174f56a47c8da797f0643b590d0636ce1351ea44f72b5133797dc65"],"retry":"Üç başarısız deneme kaydedildi. Yeni başvuruya {minutes} dakika kaldı.","format":"İki farklı delil numarasını virgülle ayırarak girin.","received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Başvurudaki kişi ve ilişkilendirilen deliller birlikte doğrulanamadı. Dayanağınızı ve yazımı gözden geçirebilirsiniz.","grounds":"Delil çifti bu talebi birlikte desteklemiyor. İki ayrı kaynak kullanın.","number":"SI-26-7315-W01","required":["77138e516b162a88cfd3996117dbdb68947b26c655cdb628455e7a1a6643f697"],"locked":"Talep için önce ilgili kapalı eki açın."};
+const scope = "si-26-7315/tr"; const warrant = {"names":["d085b6c62f8679a92c94a001ba5d0f28b2abc022a2865a3980451aeef855e72b"],"pairs":["3d387da2dd695e6e3f171990dd31505d89bde4d81674c0891dd99361c003a55e","c4c4c973a9a0fab52e76d1d8210541281f157f96bf78b9931cb7394fbe431e4c","6c18dac8b174f56a47c8da797f0643b590d0636ce1351ea44f72b5133797dc65"],"retry":"Üç başarısız deneme kaydedildi. Yeni başvuruya {minutes} dakika kaldı.","format":"İki farklı delil numarasını virgülle ayırarak girin.","received":"Oyun içi tutuklama emri düzenlendi. İşlem no. ","declined":"Başvuru doğrulanamadı. Dosyayı yeniden inceleyebilirsiniz.","remaining":"10 dakikalık inceleme kilidi öncesi kalan hak: {count} / 3.","number":"SI-26-7315-W01","required":["77138e516b162a88cfd3996117dbdb68947b26c655cdb628455e7a1a6643f697"],"locked":"Talep için önce ilgili kapalı eki açın."};
 const scopeKey = 'velunoti/' + scope;
 function readProgress() {
   for (const storage of [window.localStorage, window.sessionStorage]) {
@@ -51,6 +59,7 @@ function progressLink(tokens) {
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 const button = document.querySelector('#submit-warrant');
+const closure = document.querySelector('#closure');
 const attemptKey = 'velunoti/warrant-attempts/' + scope.split('/')[0];
 let fallbackAttempts = {count: 0, until: 0};
 let unlockTimer;
@@ -88,7 +97,7 @@ function refreshLock() {
 
 request.addEventListener('submit', async event => {
   event.preventDefault();
-  if (submitting || refreshLock()) return;
+  if (submitting || request.hidden || refreshLock()) return;
   const submittedNames = names(request.elements.names.value);
   const cited = refs(request.elements.exhibit.value);
   submitting = true;
@@ -111,12 +120,19 @@ request.addEventListener('submit', async event => {
     const linked = warrant.pairs.includes(pair);
     if (linked && warrant.names.includes(person)) {
       saveAttempts({count: 0, until: 0});
-      result.textContent = warrant.received + warrant.number;
+      document.querySelector('#receipt').textContent = warrant.received + warrant.number;
+      result.textContent = '';
+      request.hidden = true;
+      document.querySelector('#assignment').hidden = true;
+      closure.hidden = false;
+      closure.focus();
       return;
     }
     const count = readAttempts().count + 1;
     saveAttempts({count, until: count >= 3 ? Date.now() + 10 * 60 * 1000 : 0});
-    result.textContent = linked ? warrant.declined : warrant.grounds;
+    if (count < 3) {
+      result.textContent = warrant.declined + '\n' + warrant.remaining.replace('{count}', String(3 - count));
+    }
   } finally {
     submitting = false;
     refreshLock();

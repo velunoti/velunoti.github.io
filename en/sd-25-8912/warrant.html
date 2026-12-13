@@ -15,8 +15,16 @@ input{font:inherit;color:inherit;background:#fffcfa;border:1px solid #796b70;bor
 button{margin-top:1.4rem;background:var(--wine);color:#fff;border:0;border-radius:.16rem;padding:.75rem 1.05rem;font:700 1rem system-ui;cursor:pointer}
 output{display:block;border-left:3px solid var(--wine);padding:.6rem .85rem;margin:1.15rem 0;background:var(--soft)}
 output:empty{display:none}a{color:var(--wine);text-underline-offset:.22em}a:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--court);outline-offset:3px}
+[hidden]{display:none!important}
+#result{white-space:pre-line}
+#closure{margin:1.6rem 0;border:1px solid #a7926a;border-top:4px solid #b69a64;background:#f9f7f0;padding:clamp(1rem,4vw,2rem);color:var(--court)}
+#closure small{font-weight:bold;letter-spacing:.06em}
+#closure h2{font:2rem Georgia,serif;margin:.45rem 0}
+#closure strong{display:block;font:600 1rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}
+#closure a{display:inline-block;background:var(--court);color:white;font-weight:bold;padding:.75rem 1rem;text-decoration:none;border-radius:.2rem}
+#closure a:hover{text-decoration:underline}
 footer{border-top:1px solid var(--line);color:#574e56;font-size:.88rem;margin-top:2.1rem}
-</style></head><body><main><header><p>Office of the Independent Prosecutor</p><h1>Warrant request</h1><small>SD-25-8912</small></header><p class="assignment">This filing desk is reserved for the lead investigator assigned to this case.</p><form id="request"><label for="names">Who should be named in the warrant request?</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Which two exhibit references jointly support your request?</label><p id="references-format">Separate the two references with a comma. Example: B-06, D-12.</p><input id="exhibit" name="exhibit" aria-describedby="references-format" required autocomplete="off" maxlength="85"><button id="submit-warrant" type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><p><a href="./index.html">Return to the evidence archive</a></p><footer><p>Velunoti · Fictional game session</p></footer></main><script>
+</style></head><body><main><header><p>Office of the Independent Prosecutor</p><h1>Warrant request</h1><small>SD-25-8912</small></header><p id="assignment" class="assignment">This filing desk is reserved for the lead investigator assigned to this case.</p><form id="request"><label for="names">Who should be named in the warrant request?</label><input id="names" name="names" required autocomplete="off" maxlength="200"><label for="exhibit">Which two exhibit references jointly support your request?</label><p id="references-format">Separate the two references with a comma. Example: B-06, D-12.</p><input id="exhibit" name="exhibit" aria-describedby="references-format" required autocomplete="off" maxlength="85"><button id="submit-warrant" type="submit">Submit warrant request</button><output id="result" aria-live="polite"></output></form><section id="closure" hidden tabindex="-1" aria-labelledby="closed-title"><small>Bureau of Special Inquiry (BSI)</small><h2 id="closed-title">Case Closed</h2><strong id="receipt"></strong><p>The prosecutor has approved the warrant. You may now open the sealed solution envelope or the three-page Solution and Explanation file.</p><a href="https://www.etsy.com/shop/VelunotiStore" target="_blank" rel="noopener">Explore More Cases on VelunotiStore (Etsy)</a></section><p><a href="./index.html">Return to the evidence archive</a></p><footer class="case-footer"><p>Velunoti · Fictional game session · <a href="https://www.etsy.com/shop/VelunotiStore" target="_blank" rel="noopener">VelunotiStore on Etsy</a></p></footer></main><script>
 const ascii = value => value.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .replace(/[ıİ]/g,'i').toLowerCase();
 const name = value => ascii(value).replace(/[^a-z0-9]/g,'');
@@ -28,7 +36,7 @@ const digest = async value => {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
 };
-const scope = "sd-25-8912/en"; const warrant = {"names":["f0520755a613f941252b2674627751bf34f8b7ef9fd1f3015480337351e7c601"],"pairs":["90196567374dd3762cc3824467de88b1455f721ff724c2f6e08f2272f409694e","189859579c6c69ead9c50f84242314c91926914689d77956afd2b906ddea9673","f34fa13e495f2b9a6d0480b1013e82b8f83e7b1821c7fafe7a42fb59f4fc8a41","aa45f8b228932982fc99ee3d3eb549d86293bf6187d8e890c4117843a2d18ea3"],"retry":"Three unsuccessful attempts recorded. You can submit again in {minutes} min.","format":"Enter two different exhibit references, separated by a comma.","received":"In-game arrest warrant issued. Receipt no. ","declined":"The clerk could not verify the subject and linked evidence together. Review the references and spelling.","grounds":"These references do not support this request together. Cite two independent sources.","number":"SD-25-8912-W01","required":["8e8d52fbb47994c5c7dd978b7d3104ae076bedf0cf3eff58b254e6d6a8dc72b1"],"locked":"Open the restricted annex before submitting."};
+const scope = "sd-25-8912/en"; const warrant = {"names":["f0520755a613f941252b2674627751bf34f8b7ef9fd1f3015480337351e7c601"],"pairs":["90196567374dd3762cc3824467de88b1455f721ff724c2f6e08f2272f409694e","189859579c6c69ead9c50f84242314c91926914689d77956afd2b906ddea9673","f34fa13e495f2b9a6d0480b1013e82b8f83e7b1821c7fafe7a42fb59f4fc8a41","aa45f8b228932982fc99ee3d3eb549d86293bf6187d8e890c4117843a2d18ea3"],"retry":"Three unsuccessful attempts recorded. You can submit again in {minutes} min.","format":"Enter two different exhibit references, separated by a comma.","received":"In-game arrest warrant issued. Receipt no. ","declined":"The application could not be verified. Please review the case file.","remaining":"Remaining attempts before 10-minute review lock: {count} of 3.","number":"SD-25-8912-W01","required":["8e8d52fbb47994c5c7dd978b7d3104ae076bedf0cf3eff58b254e6d6a8dc72b1"],"locked":"Open the restricted annex before submitting."};
 const scopeKey = 'velunoti/' + scope;
 function readProgress() {
   for (const storage of [window.localStorage, window.sessionStorage]) {
@@ -51,6 +59,7 @@ function progressLink(tokens) {
 const request = document.querySelector('#request');
 const result = document.querySelector('#result');
 const button = document.querySelector('#submit-warrant');
+const closure = document.querySelector('#closure');
 const attemptKey = 'velunoti/warrant-attempts/' + scope.split('/')[0];
 let fallbackAttempts = {count: 0, until: 0};
 let unlockTimer;
@@ -88,7 +97,7 @@ function refreshLock() {
 
 request.addEventListener('submit', async event => {
   event.preventDefault();
-  if (submitting || refreshLock()) return;
+  if (submitting || request.hidden || refreshLock()) return;
   const submittedNames = names(request.elements.names.value);
   const cited = refs(request.elements.exhibit.value);
   submitting = true;
@@ -111,12 +120,19 @@ request.addEventListener('submit', async event => {
     const linked = warrant.pairs.includes(pair);
     if (linked && warrant.names.includes(person)) {
       saveAttempts({count: 0, until: 0});
-      result.textContent = warrant.received + warrant.number;
+      document.querySelector('#receipt').textContent = warrant.received + warrant.number;
+      result.textContent = '';
+      request.hidden = true;
+      document.querySelector('#assignment').hidden = true;
+      closure.hidden = false;
+      closure.focus();
       return;
     }
     const count = readAttempts().count + 1;
     saveAttempts({count, until: count >= 3 ? Date.now() + 10 * 60 * 1000 : 0});
-    result.textContent = linked ? warrant.declined : warrant.grounds;
+    if (count < 3) {
+      result.textContent = warrant.declined + '\n' + warrant.remaining.replace('{count}', String(3 - count));
+    }
   } finally {
     submitting = false;
     refreshLock();
