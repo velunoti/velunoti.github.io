@@ -140,7 +140,7 @@ button{font-size:13px;padding:9px}
 #photos img{display:block;width:100%;max-height:320px;object-fit:contain}
 #felt{background:radial-gradient(ellipse,#1e5449,#102e2b);padding:20px 12px;text-align:center}
 #rack{display:flex;gap:6px;justify-content:center;margin:20px auto;min-height:74px;align-items:center}
-#rack button{width:min(17%,82px);padding:0;aspect-ratio:1;border:none;color:white;background-size:contain;background-color:transparent;border-radius:50%;text-shadow:0 1px 3px black;font:700 18px var(--mono);box-shadow:0 3px 0 #131b20,0 6px 12px #09161599}
+#rack button{width:min(17%,82px);padding:0;aspect-ratio:1;border:2px solid #f4e4bf;color:white;background-size:contain;background-color:transparent;border-radius:50%;text-shadow:0 1px 3px #000,0 0 4px #000;font:800 21px var(--mono);box-shadow:0 3px 0 #131b20,0 6px 12px #09161599}
 #rack button:hover{transform:translateY(-4px)}
 #bins,#seats{display:flex;justify-content:center;gap:6px}
 #bins span{width:29%;max-width:155px;border-top:1px solid #98b2a6;padding:12px 0 0;font:14px var(--mono)}
@@ -155,6 +155,10 @@ button{font-size:13px;padding:9px}
 .twins .dial{display:block;min-width:0;margin:0}
 .twins{grid-template-columns:repeat(2,minmax(0,1fr))}
 .twins canvas{margin-inline:auto}
+
+#rack button:disabled{opacity:1;box-shadow:inset 0 0 0 2px #192433,0 2px 5px #09161599;border-color:#bbd8c6}
+#rack button:disabled::after{content:'✓';position:absolute;right:-3px;bottom:-4px;font:700 12px/18px system-ui;width:18px;background:#f7e7bb;color:#132b28;text-shadow:none;border-radius:50%}
+#rack button{position:relative}
 </style></head>
 <body data-instrument="cage">
 <header><div class="railhead"><img class="sentinel-mark" src="./nbci-seal-tr.png" alt="">
@@ -363,7 +367,7 @@ function mount(images,packet){
     const chip=document.createElement('button');chip.textContent=labels[i];
     chip.style.backgroundImage='url('+images[i].src+')';
     chip.setAttribute('aria-label',labels[i]+' '+money(amount[i]));
-    chip.onclick=()=>{chip.disabled=true;chip.style.opacity=.12;totals[i]++;left--;update()};
+    chip.onclick=()=>{chip.disabled=true;chip.setAttribute('aria-label',chip.getAttribute('aria-label')+' ✓');totals[i]++;left--;update()};
     rack.insertBefore(chip,rack.children[Math.floor(left/2)]||null);left++;
    }
   });update()
